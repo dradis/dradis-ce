@@ -1,14 +1,15 @@
+$(document).on('dradis:datatable:load', '[data-behavior~=import-issues-results] [data-controller~=datatable]', (event) => {
+  if (!$('[data-behavior~=import-box]').length) return
+
+  const $table = $(event.currentTarget)
+  const table = $table.DataTable()
+  const query = $table.closest('[data-behavior~=import-issues-results]').attr('data-query') || ''
+  table.search(query).draw()
+  table.table().container().querySelector('[type=search]').focus()
+})
+
 document.addEventListener('turbo:load', () => {
   if ($('[data-behavior~=import-box]').length) {
-    if ($('[data-behavior~=import-issues-results]').length && $('[data-behavior=dradis-datatable]').length) {
-      const query = $('[data-behavior~=import-issues-results]').attr('data-query') || '';
-
-      const table = $('[data-behavior=dradis-datatable]').DataTable();
-      table.search(query).draw();
-
-      $('.dataTables_filter input').focus();
-    }
-
     // Clicking on 'add-issue' triggers a call to Issues#create
     $('[data-behavior~=import-issues-results]').on('click', '[data-behavior~=add-issue]', function (e) {
       const issueTitle = $(this).parents('tr').find('td:first-child').text();
