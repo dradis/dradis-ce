@@ -104,6 +104,9 @@ class LocalAutoSave {
           window.selectTagDropdown($tagDropdownItem);
         } else {
           element.value = item[1];
+          if (element instanceof HTMLSelectElement) {
+            element.dispatchEvent(new Event('combobox:select-updated', { bubbles: true }))
+          }
         }
 
         $(element).trigger('load-preview');
