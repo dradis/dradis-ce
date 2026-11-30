@@ -4,11 +4,22 @@
 # https://github.com/heartcombo/simple_form-bootstrap
 # Please submit feedback, changes and tests only there.
 
-# Uncomment this and change the path if necessary to include your own
-# components.
-# See https://github.com/heartcombo/simple_form#custom-components
-# to know more about custom components.
-# Dir[Rails.root.join('lib/components/**/*.rb')].each { |f| require f }
+module ComboboxInput
+  def combobox_input(wrapper_options)
+    return input(wrapper_options) if options[:combobox] == false
+
+    select_options = wrapper_options.merge(
+      class: "#{wrapper_options[:class]} d-none",
+      data: { combobox_target: 'select' }
+    )
+
+    template.render(layout: 'shared/combobox', locals: { multiple: input_html_options[:multiple] }) do
+      input(select_options)
+    end
+  end
+end
+
+SimpleForm.include_component(ComboboxInput)
 
 # Use this setup block to configure all options available in SimpleForm.
 SimpleForm.setup do |config|
@@ -114,7 +125,7 @@ SimpleForm.setup do |config|
     b.use :html5
     b.optional :readonly
     b.use :label, class: 'form-label'
-    b.use :input, class: 'form-select', error_class: 'is-invalid', data: { controller: 'combobox' }, valid_class: ''
+    b.use :combobox_input, class: 'form-select', error_class: 'is-invalid', valid_class: ''
     b.use :full_error, wrap_with: { class: 'invalid-feedback' }
     b.use :hint, wrap_with: { class: 'form-text' }
   end
@@ -221,7 +232,7 @@ SimpleForm.setup do |config|
     b.optional :readonly
     b.use :label, class: 'col-sm-3 col-form-label'
     b.wrapper :grid_wrapper, class: 'col-sm-9' do |ba|
-      ba.use :input, class: 'form-select', error_class: 'is-invalid', data: { controller: 'combobox' }, valid_class: ''
+      ba.use :combobox_input, class: 'form-select', error_class: 'is-invalid', valid_class: ''
       ba.use :full_error, wrap_with: { class: 'invalid-feedback' }
       ba.use :hint, wrap_with: { class: 'form-text' }
     end
@@ -340,7 +351,7 @@ SimpleForm.setup do |config|
   config.wrappers :floating_labels_select, class: 'form-floating mb-3' do |b|
     b.use :html5
     b.optional :readonly
-    b.use :input, class: 'form-select', error_class: 'is-invalid', data: { controller: 'combobox' }, valid_class: ''
+    b.use :combobox_input, class: 'form-select', error_class: 'is-invalid', valid_class: ''
     b.use :label
     b.use :full_error, wrap_with: { class: 'invalid-feedback' }
     b.use :hint, wrap_with: { class: 'form-text' }
