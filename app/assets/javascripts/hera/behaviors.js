@@ -108,7 +108,7 @@ document.addEventListener('turbo:load', function () {
 
   document.addEventListener('turbo:load', function () {
     initBehaviors(document.querySelector('body'));
-    $(document.body).data('behaviorsInitialized', true)
+    $(document.body).data('behaviorsInitialized', true);
   });
 
   // Native <turbo-frame> navigations (including loading="lazy") don't fire
