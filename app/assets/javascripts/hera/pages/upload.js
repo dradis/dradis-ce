@@ -5,7 +5,7 @@ document.addEventListener('turbo:load', function () {
         'Dradis::Plugins::Projects::Upload::Package',
         'Dradis::Plugins::Projects::Upload::Template',
       ];
-      const $stateSelect = $('[data-behavior~=state-select]')
+      const $stateSelect = $('[data-behavior~=state-select]');
 
       if (toolsWithInheritedState.includes($(this).val())) {
         $stateSelect
@@ -14,8 +14,8 @@ document.addEventListener('turbo:load', function () {
           .find('option:selected')
           .text('Imported from file');
       } else {
-        const $option = $stateSelect.find('option:selected')
-        const state = $option.val().replaceAll('_', ' ')
+        const $option = $stateSelect.find('option:selected');
+        const state = $option.val().replaceAll('_', ' ');
 
         $stateSelect
           .attr('disabled', false)
@@ -24,7 +24,7 @@ document.addEventListener('turbo:load', function () {
         $option.text(state.charAt(0).toUpperCase() + state.slice(1));
       }
 
-      $stateSelect[0]?.dispatchEvent(new Event('combobox:select-updated', { bubbles: true }))
+      $stateSelect[0]?.dispatchEvent(new Event('combobox:select-updated', { bubbles: true }));
     });
   }
 });
