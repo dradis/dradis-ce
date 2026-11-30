@@ -1,7 +1,7 @@
 $(document).on('dradis:datatable:bulkDelete', '[data-behavior~=issue-evidence-table]', (event) => {
-  const count = $(event.currentTarget).DataTable().rows().count()
-  $('[data-behavior~=evidence-count]').text(count)
-})
+  const count = $(event.currentTarget).DataTable().rows().count();
+  $('[data-behavior~=evidence-count]').text(count);
+});
 
 document.addEventListener('turbo:load', function () {
   if ($('body.issues.index').length) {

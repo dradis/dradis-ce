@@ -1,12 +1,12 @@
 $(document).on('dradis:datatable:load', '[data-behavior~=import-issues-results] [data-controller~=datatable]', (event) => {
-  if (!$('[data-behavior~=import-box]').length) return
+  if (!$('[data-behavior~=import-box]').length) return;
 
-  const $table = $(event.currentTarget)
-  const table = $table.DataTable()
-  const query = $table.closest('[data-behavior~=import-issues-results]').attr('data-query') || ''
-  table.search(query).draw()
-  table.table().container().querySelector('[type=search]').focus()
-})
+  const $table = $(event.currentTarget);
+  const table = $table.DataTable();
+  const query = $table.closest('[data-behavior~=import-issues-results]').attr('data-query') || '';
+  table.search(query).draw();
+  table.table().container().querySelector('[type=search]').focus();
+});
 
 document.addEventListener('turbo:load', () => {
   if ($('[data-behavior~=import-box]').length) {

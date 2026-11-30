@@ -9,8 +9,7 @@ export default class extends Controller {
 
   disconnect() {
     // DataTables wraps the table, which makes Stimulus disconnect and reconnect it.
-    if (this.element.isConnected && this.datatable?.wrapper.contains(this.element) &&
-        this.element.matches('[data-controller~=datatable]')) return
+    if (this.element.isConnected) return
 
     this.datatable?.destroy()
     this.datatable = null
