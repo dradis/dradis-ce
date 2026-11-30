@@ -4,7 +4,7 @@ export default class extends Controller {
   static values = { url: String }
 
   connect() {
-    this.request = $.ajax(this.urlValue, { credentials: 'include' })
+    this.request = $.ajax(this.urlValue)
     this.request
       .always(() => {
         this.request = null
