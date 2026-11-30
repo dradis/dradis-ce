@@ -53,7 +53,7 @@ export default class extends Controller {
     const $uploader = $(this.element)
     $uploader.off('.uploader')
 
-    if ($uploader.fileupload('instance')) {
+    if ($uploader.data('fileupload')) {
       $uploader.fileupload('destroy')
     }
   }
