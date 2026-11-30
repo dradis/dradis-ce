@@ -22,7 +22,7 @@ export default class extends Controller {
           }
         },
       })
-      .on('fileuploadadd', (e, data) => {
+      .on('fileuploadadd.uploader', (e, data) => {
         // data.$textarea is added to the input field owned by the editor and is
         // only present when the image button is clicked. Copying, or dragging does
         // not append the attribute.
@@ -42,13 +42,19 @@ export default class extends Controller {
           )
         }
       })
-      .on('fileuploaddone', (e, data) => {
+      .on('fileuploaddone.uploader', (e, data) => {
         if (data.replaceImagePlaceholder !== undefined) {
           $.each(data.files, data.replaceImagePlaceholder.bind(null, data))
         }
-        setTimeout(() => {
-          window.initBehaviors(this.element)
-        }, 100)
       })
+  }
+
+  disconnect() {
+    const $uploader = $(this.element)
+    $uploader.off('.uploader')
+
+    if ($uploader.fileupload('instance')) {
+      $uploader.fileupload('destroy')
+    }
   }
 }
