@@ -96,12 +96,8 @@ class LocalAutoSave {
         } else if (element.type === 'file') {
           element.value = '';
         } else if (element.name === 'issue[tag_list]') {
-          const $tagDropdownItem = $('[data-behavior~=tag-link]').filter(
-            function () {
-              return $(this).data('tag') === item[1];
-            }
-          );
-          window.selectTagDropdown($tagDropdownItem);
+          element.value = item[1]
+          element.dispatchEvent(new Event('change', { bubbles: true }))
         } else {
           element.value = item[1];
         }
