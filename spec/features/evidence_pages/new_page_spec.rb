@@ -19,7 +19,7 @@ describe 'Evidence new page' do
     end
 
     it 'shows existing nodes' do
-      within('[data-behavior~=combobox-container]:has(#evidence_node_ids)') do
+      within('[data-controller~=combobox]:has(#evidence_node_ids)') do
         find('.combobox').click
         expect(page).to have_text @node.label
       end
@@ -27,7 +27,7 @@ describe 'Evidence new page' do
 
     it 'creates an evidence with the selected template for selected node' do
       visit new_project_issue_evidence_path(current_project, @issue, template: 'simple_note')
-      within('[data-behavior~=combobox-container]:has(#evidence_node_ids)') do
+      within('[data-controller~=combobox]:has(#evidence_node_ids)') do
         find('.combobox').click
         find('.combobox-option', text: @node.label).click
       end
@@ -54,7 +54,7 @@ describe 'Evidence new page' do
 
     it 'assigns new nodes to the right parent' do
       fill_in 'evidence_node_list', with: "#{@node.label}\r\naaaa"
-      within('[data-behavior~=combobox-container]:has(#evidence_node_list_parent_id)') do
+      within('[data-controller~=combobox]:has(#evidence_node_list_parent_id)') do
         find('.combobox').click
         find('.combobox-option', text: @node.label).click
       end
@@ -84,7 +84,7 @@ describe 'Evidence new page' do
     end
 
     it 'creates evidence with the selected review state' do
-      within('[data-behavior~=combobox-container]:has(#evidence_node_ids)') do
+      within('[data-controller~=combobox]:has(#evidence_node_ids)') do
         find('.combobox').click
         find('.combobox-option', text: @node.label).click
       end
@@ -98,7 +98,7 @@ describe 'Evidence new page' do
     end
 
     it 'assigns the current user as the evidence author' do
-      within('[data-behavior~=combobox-container]:has(#evidence_node_ids)') do
+      within('[data-controller~=combobox]:has(#evidence_node_ids)') do
         find('.combobox').click
         find('.combobox-option', text: @node.label).click
       end
@@ -108,7 +108,7 @@ describe 'Evidence new page' do
 
     context 'invalid form', js: true do
       it 'displays an error when no nodes are selected' do
-        within('[data-behavior~=combobox-container]:has(#evidence_node_ids)') do
+        within('[data-controller~=combobox]:has(#evidence_node_ids)') do
       end
         click_button 'Create Evidence'
         expect(page).to have_text('A node must be selected.')
