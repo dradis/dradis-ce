@@ -19,22 +19,26 @@
 
   <div class="mb-3">
     <%= f.label :icon, 'Icon', class: 'form-label' %>
-    <%=
-      f.select :icon,
-        options_for_select(prompt_icons_collection, @prompt.icon),
-        {},
-        class: 'form-select', data: { controller: 'combobox' }
-    %>
+    <%= render layout: 'shared/combobox' do %>
+      <%=
+        f.select :icon,
+          options_for_select(prompt_icons_collection, @prompt.icon),
+          {},
+          class: 'form-select d-none', data: { combobox_target: 'select' }
+      %>
+    <% end %>
   </div>
 
   <div class="mb-3">
     <%= f.label :scope, 'Prompt Scope', class: 'form-label' %>
-    <%=
-      f.select :scope,
-        options_for_select(Dradis::Plugins::Echo::Prompt::SCOPES.map { |scope| [scope.to_s.titleize, scope] }, @prompt.scope),
-        {},
-        class: 'form-select', data: { controller: 'combobox' }
-    %>
+    <%= render layout: 'shared/combobox' do %>
+      <%=
+        f.select :scope,
+          options_for_select(Dradis::Plugins::Echo::Prompt::SCOPES.map { |scope| [scope.to_s.titleize, scope] }, @prompt.scope),
+          {},
+          class: 'form-select d-none', data: { combobox_target: 'select' }
+      %>
+    <% end %>
   </div>
 
   <div class="mb-3">
