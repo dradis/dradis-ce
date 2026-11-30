@@ -368,9 +368,15 @@ describe 'Issues pages' do
 
           it 'presents the table of hosts affected by a given issue', js: true do
             click_link 'Evidence'
-            expect(page).to have_selector('[data-behavior~=dradis-datatable]')
+            expect(page).to have_selector('[data-controller~=datatable]')
             expect(find('#evidence-tab')).to have_content('10.0.0.1')
             expect(find('#evidence-tab')).to have_content('10.0.0.2', count: 3)
+
+            page.execute_script("document.dispatchEvent(new Event('turbo:before-cache'))")
+            within '#evidence-tab' do
+              expect(page).to have_button('Columns', count: 1)
+              expect(page).to have_field('Search:', count: 1)
+            end
           end
 
           it 'presents the evidence of the other nodes on click', js: true do
