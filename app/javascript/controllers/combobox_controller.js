@@ -13,28 +13,14 @@ export default class extends Controller {
   }
 
   connect() {
-    this.connected = true
-    if (this.hasSelectTarget) this.setup()
-  }
-
-  disconnect() {
-    this.connected = false
-    this.resetMenu()
-  }
-
-  selectTargetConnected() {
-    if (this.connected) this.setup()
-  }
-
-  selectTargetDisconnected() {
-    if (this.connected) this.resetMenu()
-  }
-
-  setup() {
     this.resetMenu()
     this.renderOptions()
     this.renderSelection(true)
     this.dispatch('ready', { target: this.selectTarget })
+  }
+
+  disconnect() {
+    this.resetMenu()
   }
 
   syncFromSelect(event) {
