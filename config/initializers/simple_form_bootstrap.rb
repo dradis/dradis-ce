@@ -6,8 +6,6 @@
 
 module ComboboxInput
   def combobox_input(wrapper_options)
-    return input(wrapper_options) if options[:combobox] == false
-
     select_options = wrapper_options.merge(
       class: "#{wrapper_options[:class]} d-none",
       data: { combobox_target: 'select' }
