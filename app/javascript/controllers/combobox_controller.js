@@ -83,9 +83,6 @@ export default class extends Controller {
     this.controlTarget.classList.toggle('is-invalid', isInvalid)
     this.controlTarget.classList.toggle('disabled', select.disabled)
 
-    // Upload keeps the last displayed state while the select is disabled.
-    if (select.disabled && !initial) return
-
     const selected = Array.from(select.selectedOptions)
       .filter((option) => !option.disabled && !option.parentElement.matches('optgroup[disabled]'))
       .map((option) => option.value)
