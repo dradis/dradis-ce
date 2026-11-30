@@ -1,5 +1,8 @@
 class DradisDatatable {
   constructor(tableElement) {
+    this.restored = tableElement.hasAttribute('data-datatable-enhanced');
+    if (this.restored) this.unwrapRestoredTable(tableElement);
+
     this.$table = $(tableElement);
     this.$paths = this.$table.closest('[data-behavior~=datatable-paths]');
 
@@ -27,7 +30,7 @@ class DradisDatatable {
 
     // Only show default columns on first load
     const hiddenColumnIndexes = [];
-    if (localStorage.getItem(this.localStorageKey) === null) {
+    if (!this.restored && localStorage.getItem(this.localStorageKey) === null) {
       this.tableHeaders.forEach(function (column, index) {
         const columnName = column.textContent.trim();
 
@@ -119,6 +122,10 @@ class DradisDatatable {
         settings.oInstance.wrap("<div class='table-wrapper'></div>");
 
         const wrapper = settings.oInstance.closest('.dataTables_wrapper')[0];
+        that.wrapper = wrapper;
+        that.tableWrapper = settings.nTable.parentElement;
+        wrapper.dataset.behavior = 'datatable-wrapper';
+        settings.nTable.dataset.datatableEnhanced = '';
         const toolbar = wrapper.querySelector('.sticky-toolbar');
         const sentinel = document.createElement('div');
         toolbar.before(sentinel);
@@ -133,7 +140,8 @@ class DradisDatatable {
         ['25', '50', '100', 'All'],
       ],
       pageLength: 25,
-      stateSave: true,
+      // A restored table may have fewer columns. Keep the saved settings for a full load.
+      stateSave: !this.restored,
       stateDuration: 0, // https://datatables.net/reference/option/stateDuration#Default
       // https://datatables.net/reference/option/stateSaveCallback
       // DataTables will call stateSaveCallback() whenever a state change event
@@ -248,8 +256,6 @@ class DradisDatatable {
     this.setupValidation();
 
     this.$table.trigger('dradis:datatable:load');
-
-    this.unbindDataTable();
   }
 
   // DataTable uses indexes in the columns array (from saved state) to figure out the state of the column.
@@ -300,13 +306,55 @@ class DradisDatatable {
     return ids;
   }
 
-  unbindDataTable() {
-    const that = this;
+  destroy() {
+    this.stickyObserver?.disconnect();
+    // Select clears selected rows during teardown, after Buttons removes its controls.
+    this.dataTable.rows({ selected: true }).deselect();
 
-    document.addEventListener('turbo:before-cache', function () {
-      if (that.stickyObserver) that.stickyObserver.disconnect();
-      that.dataTable.destroy();
-    });
+    const [table] = this.$table;
+    if (this.wrapper.contains(table)) {
+      this.dataTable.destroy();
+    } else {
+      // A stream can put the replacement table inside the old wrapper.
+      this.wrapper.before(...this.tableWrapper.childNodes);
+      const position = document.createComment('');
+      table.before(position);
+      this.wrapper.remove();
+      this.dataTable.destroy();
+      table.classList.remove('dataTable');
+      position.replaceWith(table);
+    }
+
+    this.$table.off('.dt').removeData('validation-triggered');
+    delete table.dataset.datatableEnhanced;
+  }
+
+  unwrapRestoredTable(table) {
+    // A Turbo snapshot has the generated markup and the rows on the visible page.
+    table.closest('[data-behavior~=datatable-wrapper]')?.replaceWith(table);
+    table.classList.remove('dataTable', 'no-footer');
+    table.removeAttribute('aria-describedby');
+
+    for (const row of table.tHead.rows) {
+      for (const cell of row.cells) {
+        cell.classList.remove('sorting', 'sorting_asc', 'sorting_desc', 'sorting_disabled');
+        cell.removeAttribute('aria-sort');
+        cell.removeAttribute('aria-label');
+        cell.removeAttribute('aria-controls');
+        cell.removeAttribute('tabindex');
+      }
+    }
+
+    for (const body of table.tBodies) {
+      for (const row of Array.from(body.rows)) {
+        if (row.cells[0]?.classList.contains('dataTables_empty')) {
+          row.remove();
+        } else {
+          row.classList.remove('selected', 'odd', 'even');
+          for (const cell of row.cells) cell.classList.remove('sorting_1', 'sorting_2', 'sorting_3');
+        }
+      }
+    }
   }
 
   // As we already added table headers in the saved state object before saving it in
