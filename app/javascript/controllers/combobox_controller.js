@@ -91,15 +91,19 @@ export default class extends Controller {
 
   renderSelection(initial = false) {
     const select = this.selectTarget
-    const selected = Array.from(select.selectedOptions)
-      .filter((option) => !option.matches(':disabled'))
-      .map((option) => option.value)
-    const selectedRows = this.optionTargets.filter((row) => selected.includes(row.dataset.value))
     const isInvalid = select.classList.contains('is-invalid')
 
     this.element.classList.toggle('is-invalid', isInvalid)
     this.controlTarget.classList.toggle('is-invalid', isInvalid)
     this.controlTarget.classList.toggle('disabled', select.disabled)
+
+    // Upload keeps the last displayed state while the select is disabled.
+    if (select.disabled && !initial) return
+
+    const selected = Array.from(select.selectedOptions)
+      .filter((option) => !option.disabled && !option.parentElement.matches('optgroup[disabled]'))
+      .map((option) => option.value)
+    const selectedRows = this.optionTargets.filter((row) => selected.includes(row.dataset.value))
 
     for (const row of this.optionTargets) {
       const isSelected = selectedRows.includes(row)
