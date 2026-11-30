@@ -1,0 +1,71 @@
+<%
+  filter = local_assigns.fetch(:filter, true)
+  add_options = filter && local_assigns[:add_options]
+  multiple = local_assigns[:multiple]
+  remote_url = local_assigns[:remote_url]
+  suffix = local_assigns[:id] || "combobox-#{SecureRandom.hex(8)}"
+  menu_id = "#{suffix}-menu"
+  filter_id = "#{suffix}-filter"
+%>
+<div class="combobox-container" <%= tag.attributes(id: local_assigns[:id]) %>
+     data-controller="combobox"
+     data-combobox-add-options-value="<%= !!add_options %>"
+     data-combobox-remote-url-value="<%= remote_url %>"
+     data-action="focusout->combobox#leave change->combobox#syncSelection combobox:select-updated->combobox#syncFromSelect">
+  <%= yield %>
+  <div class="<%= class_names('combobox', multiple: multiple) %>"
+       tabindex="0" role="combobox" aria-expanded="false"
+       aria-owns="<%= menu_id %>" aria-controls="<%= menu_id %>"
+       aria-haspopup="listbox" aria-autocomplete="list"
+       data-combobox-target="control"
+       data-action="click->combobox#open keydown.enter->combobox#open keydown.space->combobox#open"></div>
+  <div class="combobox-menu" role="listbox" id="<%= menu_id %>"
+       <%= tag.attributes(aria: { multiselectable: true }) if multiple %>
+       data-combobox-target="menu">
+    <% if filter %>
+      <div class="d-flex flex-column pt-1">
+        <label class="visually-hidden" for="<%= filter_id %>">Filter options</label>
+        <input type="search" class="form-control mx-2 mb-2 w-auto" id="<%= filter_id %>"
+               placeholder="<%= local_assigns[:placeholder] || (add_options ? 'Filter or create options...' : 'Filter options...') %>"
+               data-combobox-target="filter" data-action="input->combobox#filterOptions">
+        <span class="d-block text-secondary text-center d-none pe-none" data-combobox-target="empty">No results.</span>
+        <% if add_options %>
+          <span class="combobox-option d-none" tabindex="0" data-combobox-target="addOption"
+                data-action="click->combobox#createOption keydown.enter->combobox#createOption keydown.space->combobox#createOption">
+            <i class="fa-solid fa-plus me-1"></i>
+            Create <strong data-combobox-target="addOptionLabel"></strong> option
+          </span>
+        <% end %>
+      </div>
+    <% end %>
+    <div data-combobox-target="options"></div>
+  </div>
+  <template data-combobox-target="optionTemplate">
+    <span class="combobox-option" role="option" tabindex="0" aria-selected="false"
+          data-combobox-target="option"
+          data-action="click->combobox#choose keydown.enter->combobox#choose keydown.space->combobox#choose keydown.up->combobox#moveFocus keydown.down->combobox#moveFocus"><i class="fa-fw me-1"></i></span>
+  </template>
+  <template data-combobox-target="groupTemplate">
+    <div class="combobox-optgroup"><span class="d-block px-2 py-1"></span></div>
+  </template>
+  <% if multiple %>
+    <template data-combobox-target="chipTemplate">
+      <div class="combobox-multi-option">
+        <span></span>
+        <div class="unselect-multi-option" data-action="click->combobox#removeChip:stop">
+          <i class="fa-solid fa-xmark"></i>
+          <span class="visually-hidden">Unselect option</span>
+        </div>
+      </div>
+    </template>
+  <% end %>
+  <% if remote_url.present? %>
+    <template data-combobox-target="spinnerTemplate">
+      <div class="py-2 text-center">
+        <div class="spinner-border text-primary">
+          <span class="visually-hidden">Loading</span>
+        </div>
+      </div>
+    </template>
+  <% end %>
+</div>
