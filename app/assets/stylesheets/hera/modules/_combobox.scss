@@ -38,7 +38,8 @@
 }
 
 select:has(+ .combobox) {
-  display: none;
+  // Bootstrap display utilities also use !important.
+  display: none !important;
 }
 
 .combobox.disabled {
