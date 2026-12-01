@@ -119,6 +119,7 @@ class DradisDatatable {
         settings.oInstance.wrap("<div class='table-wrapper'></div>");
 
         const wrapper = settings.oInstance.closest('.dataTables_wrapper')[0];
+        wrapper.dataset.behavior = 'datatable-wrapper';
         const toolbar = wrapper.querySelector('.sticky-toolbar');
         const sentinel = document.createElement('div');
         toolbar.before(sentinel);
@@ -248,8 +249,6 @@ class DradisDatatable {
     this.setupValidation();
 
     this.$table.trigger('dradis:datatable:load');
-
-    this.unbindDataTable();
   }
 
   // DataTable uses indexes in the columns array (from saved state) to figure out the state of the column.
@@ -300,13 +299,11 @@ class DradisDatatable {
     return ids;
   }
 
-  unbindDataTable() {
-    const that = this;
-
-    document.addEventListener('turbo:before-cache', function () {
-      if (that.stickyObserver) that.stickyObserver.disconnect();
-      that.dataTable.destroy();
-    });
+  destroy() {
+    this.stickyObserver?.disconnect();
+    // Select clears selected rows during teardown, after Buttons removes its controls.
+    this.dataTable.rows({ selected: true }).deselect();
+    this.dataTable.destroy();
   }
 
   // As we already added table headers in the saved state object before saving it in

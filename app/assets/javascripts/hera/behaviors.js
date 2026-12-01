@@ -65,13 +65,6 @@ document.addEventListener('turbo:load', function () {
     // Activate jQuery.Textile
     $(parentElement).find('.textile').textile();
 
-    // Activate DataTables
-    $(parentElement)
-      .find('[data-behavior~=dradis-datatable]')
-      .each(function () {
-        new DradisDatatable(this);
-      });
-
     // Activate Rich Toolbars for the editor
     $(parentElement)
       .find('[data-behavior~=rich-toolbar]')
@@ -92,9 +85,6 @@ document.addEventListener('turbo:load', function () {
       .each(function () {
         new LocalAutoSave(this);
       });
-
-    // Activate the issue tag dropdown
-    initTagInput(parentElement);
   }
 
   window.initBehaviors = initBehaviors;
