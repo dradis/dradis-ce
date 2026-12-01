@@ -65,7 +65,9 @@ export default class extends Controller {
 
     row.append(option.text)
     row.style.color = comboboxOptionColor || ''
-    if (option.hasAttribute('value')) row.dataset.value = option.value
+    // An option without a value is a prompt. A blank value keeps it from submitting its text.
+    if (!option.hasAttribute('value')) option.value = ''
+    row.dataset.value = option.value
 
     if (option.disabled) {
       row.classList.add('disabled')
@@ -167,7 +169,7 @@ export default class extends Controller {
 
     event.preventDefault()
     const select = this.selectTarget
-    const value = row.dataset.value ?? ''
+    const { value } = row.dataset
     if (select.multiple) {
       for (const option of select.options) {
         if (option.value === value) option.selected = !row.classList.contains('selected')
