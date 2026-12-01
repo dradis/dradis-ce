@@ -50,11 +50,6 @@ export default class extends Controller {
   }
 
   disconnect() {
-    const $uploader = $(this.element)
-    $uploader.off('.uploader')
-
-    if ($uploader.data('fileupload')) {
-      $uploader.fileupload('destroy')
-    }
+    $(this.element).off('.uploader').fileupload('destroy')
   }
 }
