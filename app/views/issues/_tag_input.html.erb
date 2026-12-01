@@ -5,12 +5,12 @@
     <button class="btn dropdown-toggle" data-bs-toggle="dropdown" type="button">
       <% if @issue.tags.any? %>
         <span class="tag" data-tag-input-target="label" style="color: <%= @issue.tags.first.color %>">
-          <i class="fa-solid fa-tag fa-fw"></i>
+          <i class="fa-solid fa-tag fa-fw me-1"></i>
           <%= @issue.tags.first.display_name %>
         </span>
       <% else %>
         <span class="tag" data-tag-input-target="label" style="color: var(--untagged-color)">
-          <i class="fa-solid fa-tag fa-fw"></i>
+          <i class="fa-solid fa-tag fa-fw me-1"></i>
           No tag
         </span>
       <% end %>
