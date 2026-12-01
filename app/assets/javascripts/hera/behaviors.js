@@ -85,9 +85,6 @@ document.addEventListener('turbo:load', function () {
       .each(function () {
         new LocalAutoSave(this);
       });
-
-    // Activate the issue tag dropdown
-    initTagInput(parentElement);
   }
 
   window.initBehaviors = initBehaviors;
