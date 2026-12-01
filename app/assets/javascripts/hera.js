@@ -50,7 +50,6 @@
 //= require hera/modules/activities_poller
 //= require hera/modules/configurations
 //= require hera/modules/export
-//= require hera/modules/fileupload
 //= require hera/modules/issues
 //= require hera/modules/nodes
 //= require hera/modules/project_board_colors
