@@ -69,16 +69,14 @@
           <%= label_tag "add_nodes_list", 'To create multiple nodes, add one node name per line:', class: 'form-label' %>
           <%= text_area_tag "nodes[list]", "", rows: 3, class: 'mb-3 nodes_list form-control', id: 'add_nodes_list', data: { behavior: 'nodes-list' } %>
           <%= label_tag "add_nodes_icon", 'Icon', class: 'form-label' %>
-          <%= render layout: 'shared/combobox' do %>
-            <%= select_tag(
-              "nodes[type_id]",
-              options_for_select(node_types_collection),
-              include_blank: false,
-              class: 'form-select d-none',
-              id: 'add_nodes_icon',
-              data: { behavior: 'nodes-icon', combobox_target: 'select' })
-            %>
-          <% end %>
+          <%= select_tag(
+            "nodes[type_id]",
+            options_for_select(node_types_collection),
+            include_blank: false,
+            class: 'form-select',
+            id: 'add_nodes_icon',
+            data: { behavior: 'nodes-icon', controller: 'combobox' })
+          %>
         <% end %>
       </div>
 

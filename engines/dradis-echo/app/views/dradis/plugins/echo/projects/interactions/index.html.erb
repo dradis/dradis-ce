@@ -30,17 +30,15 @@
         <div class="row" data-controller="dradis--plugins--echo--prompt-selector">
           <div class="col-12 mb-3">
             <p class="form-label">Saved Prompts</p>
-            <%= render layout: 'shared/combobox' do %>
-              <select class="form-select d-none" data-combobox-target="select">
-                <% @prompts.each do |prompt| %>
-                  <option
-                    data-combobox-option-icon="fa-solid <%= prompt.icon %>"
-                    value="<%= echo.preview_project_interaction_path(current_project, prompt.id, type: @type, record: @record.id) %>">
-                    <%= prompt.title %>
-                  </option>
-                <% end %>
-              </select>
-            <% end %>
+            <select class="form-select" data-controller="combobox">
+              <% @prompts.each do |prompt| %>
+                <option
+                  data-combobox-option-icon="fa-solid <%= prompt.icon %>"
+                  value="<%= echo.preview_project_interaction_path(current_project, prompt.id, type: @type, record: @record.id) %>">
+                  <%= prompt.title %>
+                </option>
+              <% end %>
+            </select>
           </div>
 
           <div class="col-12">

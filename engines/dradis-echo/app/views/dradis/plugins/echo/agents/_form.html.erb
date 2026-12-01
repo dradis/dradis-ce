@@ -53,12 +53,10 @@
 
   <div class="mb-3">
     <%= f.label :provider_id, 'Provider', class: 'form-label' %>
-    <%= render layout: 'shared/combobox' do %>
-      <%= f.select :provider_id,
-            @providers.map { |p| [p.name, p.id] },
-            { include_blank: 'Select a provider' },
-            class: 'form-select d-none', required: true, data: { combobox_target: 'select' } %>
-    <% end %>
+    <%= f.select :provider_id,
+          @providers.map { |p| [p.name, p.id] },
+          { include_blank: 'Select a provider' },
+          class: 'form-select', required: true, data: { controller: 'combobox' } %>
   </div>
 
   <div class="mb-3">
