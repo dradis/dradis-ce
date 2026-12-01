@@ -5,12 +5,8 @@ export default class extends Controller {
     $(this.element)
       .fileupload({
         autoUpload: true,
-        dropZone: () => {
-          return $('[data-behavior~=drop-zone]')
-        },
-        pasteZone: () => {
-          return $('[data-behavior~=drop-zone]')
-        },
+        dropZone: $(document),
+        pasteZone: $(document),
         singleFileUploads: true,
         destroy: function (e, data) {
           if (
