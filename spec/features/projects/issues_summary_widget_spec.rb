@@ -89,9 +89,9 @@ describe 'Issues Summary widget', js: true do
     end
 
     def choose_grouping(label)
-      within('[data-controller~=combobox]') do
-        find('[data-combobox-target~=control]').click
-        find('[data-combobox-target~=option]', text: label, exact_text: true).click
+      within('.issues-grouping-selector') do
+        find('[data-behavior~=combobox]').click
+        find('[data-behavior~=combobox-option]', text: label, exact_text: true).click
       end
     end
 
@@ -109,7 +109,7 @@ describe 'Issues Summary widget', js: true do
       expect(page).to have_css('[data-behavior~=issue-chart-legend-item]', text: 'Unassigned', count: 2)
 
       visit project_path(current_project)
-      expect(page).to have_css('[data-combobox-target~=control]', text: 'Risk')
+      expect(page).to have_css('[data-behavior~=combobox]', text: 'Risk')
       expect(page).to have_css(risk_group)
 
       choose_grouping('Tags')
@@ -126,12 +126,12 @@ describe 'Issues Summary widget', js: true do
       visit project_path(current_project)
 
       expect(page).to have_css('[data-issues-summary-target="group"]', text: 'Unassigned')
-      expect(page).not_to have_css('[data-combobox-target~=control]')
+      expect(page).not_to have_css('[data-behavior~=combobox]')
     end
 
     it 'loads and changes grouping when browser storage is unavailable' do
       visit project_path(current_project)
-      expect(page).to have_css('[data-combobox-target~=control]')
+      expect(page).to have_css('[data-behavior~=combobox]')
       page.execute_script(<<~JS)
         Storage.prototype.getItem = Storage.prototype.setItem = () => { throw new Error('Storage unavailable'); };
         const frame = document.querySelector('[data-controller="issues-summary"]');
