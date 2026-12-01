@@ -96,8 +96,10 @@ class LocalAutoSave {
         } else if (element.type === 'file') {
           element.value = '';
         } else if (element.name === 'issue[tag_list]') {
-          element.value = item[1]
-          element.dispatchEvent(new Event('change', { bubbles: true }))
+          const tagExists = Array.from(this.target.querySelectorAll('[data-tag-input-target~="link"]'))
+            .some(link => link.dataset.tag === item[1]);
+          element.value = tagExists ? item[1] : '';
+          element.dispatchEvent(new Event('change', { bubbles: true }));
         } else {
           element.value = item[1];
         }
