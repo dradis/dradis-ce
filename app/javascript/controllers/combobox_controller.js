@@ -13,6 +13,7 @@ export default class extends Controller {
   }
 
   connect() {
+    if (this.selectTarget.multiple) this.menuTarget.setAttribute('aria-multiselectable', 'true')
     this.resetMenu()
     this.renderOptions()
     this.renderSelection(true)

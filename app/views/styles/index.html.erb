@@ -551,7 +551,7 @@
     </div>
     <div class="mb-3">
       <label class="form-label">Multi-select & User-defined Option Example</label>
-      <%= render layout: 'shared/combobox', locals: { add_options: true, multiple: true } do %>
+      <%= render layout: 'shared/combobox', locals: { add_options: true } do %>
         <select class="form-select d-none" data-combobox-target="select" multiple>
           <option value="1">Filterable option</option>
           <option value="2">Search for me</option>
@@ -584,7 +584,7 @@
 
   <div class="style-code-wrapper collapse" id="combobox-code">
     <%= highlight_code(%q(
-render layout: 'shared/combobox', locals: { multiple: true, add_options: true } do
+render layout: 'shared/combobox', locals: { add_options: true } do
   select_tag 'items[]',
     options_for_select([['First option', '1'], ['Second option', '2']]),
     multiple: true,

@@ -44,7 +44,7 @@
             <% if @nodes.any? %>
               <div class="mb-3">
                 <%= f.label :node_ids, class: 'visually-hidden' %>
-                <%= render layout: 'shared/combobox', locals: { multiple: true } do %>
+                <%= render layout: 'shared/combobox' do %>
                   <%= f.collection_select :node_ids, @nodes_for_add_evidence, :id, :label, {}, { class: 'form-select d-none', multiple: 'multiple', data: { combobox_target: 'select' } } %>
                 <% end %>
               </div>

@@ -11,7 +11,7 @@ module ComboboxInput
       data: { combobox_target: 'select' }
     )
 
-    template.render(layout: 'shared/combobox', locals: { multiple: input_html_options[:multiple] }) do
+    template.render(layout: 'shared/combobox') do
       input(select_options)
     end
   end
