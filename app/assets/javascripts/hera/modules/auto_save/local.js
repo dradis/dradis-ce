@@ -104,8 +104,8 @@ class LocalAutoSave {
           window.selectTagDropdown($tagDropdownItem);
         } else {
           element.value = item[1];
-          if (element instanceof HTMLSelectElement) {
-            element.dispatchEvent(new Event('combobox:select-updated', { bubbles: true }));
+          if (element instanceof HTMLSelectElement && element.matches('[data-controller~=combobox]')) {
+            element.dispatchEvent(new Event('change', { bubbles: true }));
           }
         }
 
