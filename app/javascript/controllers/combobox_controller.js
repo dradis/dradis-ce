@@ -13,6 +13,14 @@ export default class extends Controller {
     const config = (select.dataset.comboboxConfig || '').split(/\s+/)
     if (config.includes('no-combobox')) return
 
+    // Turbo snapshots can contain a copy of the generated control and menu.
+    const previousControl = select.nextElementSibling
+    if (previousControl?.matches('[data-behavior~=combobox]')) {
+      const previousMenu = previousControl.nextElementSibling
+      if (previousMenu?.matches('[data-behavior~=combobox-menu]')) previousMenu.remove()
+      previousControl.remove()
+    }
+
     this.addOptions = this.hasAddOptionsValue ? this.addOptionsValue : config.includes('add-options')
     this.remoteUrl = this.remoteUrlValue || (config.includes('remote-filter') ? select.dataset.url : '')
     this.buildControl()
@@ -74,7 +82,6 @@ export default class extends Controller {
     const suffix = Math.random().toString(36).slice(2)
     this.control = this.createElement('div', 'combobox')
     this.control.dataset.behavior = 'combobox'
-    this.control.dataset.turboTemporary = ''
     this.control.setAttribute('role', 'combobox')
     this.control.setAttribute('aria-expanded', 'false')
     this.control.setAttribute('aria-controls', `combobox-menu-${suffix}`)
@@ -82,7 +89,6 @@ export default class extends Controller {
 
     this.menu = this.createElement('div', 'combobox-menu')
     this.menu.dataset.behavior = 'combobox-menu'
-    this.menu.dataset.turboTemporary = ''
     this.menu.id = `combobox-menu-${suffix}`
     this.menu.setAttribute('role', 'listbox')
     if (this.element.multiple) this.menu.setAttribute('aria-multiselectable', 'true')
