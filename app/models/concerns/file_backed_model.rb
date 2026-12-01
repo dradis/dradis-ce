@@ -20,6 +20,8 @@ module FileBackedModel
       attr_accessor :content, :filename, :updated_at
 
       validates_presence_of :name
+      # allow_blank: a blank name is already reported by validates_presence_of
+      # above; without it the field shows both errors at once.
       validates_format_of :name, with: /\A\w+[\w\s]*\z/, allow_blank: true, message: 'needs to be simple: please use letters, numbers and spaces'
     end
   end
