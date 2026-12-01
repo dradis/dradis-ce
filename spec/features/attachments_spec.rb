@@ -29,6 +29,34 @@ describe 'Describe attachments' do
       expect(File.exist?(Attachment.pwd.join(@node.id.to_s, 'rails.png'))).to be true
     end
 
+    it 'inserts an image into the note editor after the attachment box is replaced' do
+      note = create(:note, node: @node)
+      visit edit_project_node_note_path(current_project, @node, note)
+
+      page.execute_script <<~JS
+        const editor = document.querySelector('[data-rich-toolbar-uploader]')
+        const uploader = document.querySelector(editor.dataset.richToolbarUploader)
+        uploader.id = 'attachment-box-stream-test'
+        const replacement = uploader.cloneNode(true)
+        replacement.dataset.streamTest = ''
+        Turbo.renderStreamMessage(
+          `<turbo-stream action="replace" target="${uploader.id}"><template>${replacement.outerHTML}</template></turbo-stream>`
+        )
+      JS
+
+      expect(page).to have_css('[data-stream-test]', visible: :all)
+      click_link 'Source'
+      editor = find_field('Note source input').ancestor('[data-behavior~=editor-field]')
+      within(editor) do
+        find(:file_field, visible: :all).set(Rails.root.join('spec/fixtures/files/rails.png'))
+      end
+
+      expect(page).to have_field('Note source input', with: %r{/projects/\d+/nodes/#{@node.id}/attachments/rails\.png!}, wait: 10)
+      expect(page).to have_css('.files a.filename[title="rails.png"]', count: 1, visible: :all)
+      # Wait for the preview to request the image before the file is removed
+      expect(page).to have_css('img[src$="/rails.png"]', visible: :all, wait: 10) { |image| image['complete'] == 'true' }
+    end
+
     it 'auto-renames the upload if an attachment with the same name already exists' do
       node_attachments = Attachment.pwd.join(@node.id.to_s)
       FileUtils.rm_rf(node_attachments)
