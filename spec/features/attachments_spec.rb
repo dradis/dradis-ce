@@ -52,6 +52,7 @@ describe 'Describe attachments' do
       end
 
       expect(page).to have_field('Note source input', with: %r{/projects/\d+/nodes/#{@node.id}/attachments/rails\.png!})
+      expect(page).to have_css('.files a.filename[title="rails.png"]', count: 1, visible: :all)
     end
 
     it 'auto-renames the upload if an attachment with the same name already exists' do
