@@ -65,13 +65,6 @@ document.addEventListener('turbo:load', function () {
     // Activate jQuery.Textile
     $(parentElement).find('.textile').textile();
 
-    // Activate DataTables
-    $(parentElement)
-      .find('[data-behavior~=dradis-datatable]')
-      .each(function () {
-        new DradisDatatable(this);
-      });
-
     // Activate Rich Toolbars for the editor
     $(parentElement)
       .find('[data-behavior~=rich-toolbar]')
