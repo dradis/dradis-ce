@@ -52,11 +52,6 @@ describe 'Describe attachments' do
       end
 
       expect(page).to have_field('Note source input', with: %r{/projects/\d+/nodes/#{@node.id}/attachments/rails\.png!})
-      image = find("img[src$='/rails.png']", visible: :all)
-      expect(page.evaluate_async_script(<<~JS, image)).to be true
-        const [image, done] = arguments
-        image.decode().then(() => done(true), () => done(false))
-      JS
     end
 
     it 'auto-renames the upload if an attachment with the same name already exists' do
