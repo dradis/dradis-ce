@@ -62,6 +62,7 @@ shared_examples 'a form with local auto save' do |klass, action|
           expect(page.find("input#card_assignee_ids_#{@first_user.id}")).to be_checked
         elsif klass == Evidence
           expect(page).to have_select('evidence_issue_id', selected: @issue_1.title, visible: false)
+          expect(page).to have_css('#evidence_issue_id + .combobox', text: @issue_1.title)
         elsif klass == Issue
           expect(page).to have_button(@tag_1.display_name)
         end
