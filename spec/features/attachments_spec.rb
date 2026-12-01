@@ -51,8 +51,10 @@ describe 'Describe attachments' do
         find(:file_field, visible: :all).set(Rails.root.join('spec/fixtures/files/rails.png'))
       end
 
-      expect(page).to have_field('Note source input', with: %r{/projects/\d+/nodes/#{@node.id}/attachments/rails\.png!})
+      expect(page).to have_field('Note source input', with: %r{/projects/\d+/nodes/#{@node.id}/attachments/rails\.png!}, wait: 10)
       expect(page).to have_css('.files a.filename[title="rails.png"]', count: 1, visible: :all)
+      # Wait for the preview to request the image before the file is removed
+      expect(page).to have_css('img[src$="/rails.png"]', visible: :all, wait: 10) { |image| image['complete'] == 'true' }
     end
 
     it 'auto-renames the upload if an attachment with the same name already exists' do
