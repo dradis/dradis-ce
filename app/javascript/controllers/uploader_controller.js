@@ -46,6 +46,7 @@ export default class extends Controller {
   }
 
   disconnect() {
-    $(this.element).off('.uploader').fileupload('destroy')
+    // Keep the done handler so an upload in progress can still insert its link
+    $(this.element).off('fileuploadadd.uploader').fileupload('destroy')
   }
 }
