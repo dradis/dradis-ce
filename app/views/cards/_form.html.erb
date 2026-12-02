@@ -16,10 +16,11 @@
       input_html: {
         class: 'textile',
         data: {
-          behavior: 'rich-toolbar drop-zone',
+          behavior: 'drop-zone',
+          controller: 'textile editor-toolbar',
           paths: editor_paths,
-          'rich-toolbar': 'defaults field image',
-          'rich-toolbar-uploader': '[data-behavior~=jquery-upload]',
+          editor_toolbar_buttons_value: 'defaults field image',
+          editor_toolbar_uploader_value: '[data-behavior~=jquery-upload]',
         },
         label: false,
         rows: 20
