@@ -1,3 +1,4 @@
+export default function (DradisDatatable) {
 DradisDatatable.prototype.setupMergeButtonToggle = function() {
   if (this.$paths.data('table-merge-url') === undefined) {
     return;
@@ -16,4 +17,6 @@ DradisDatatable.prototype.mergeSelected = function() {
   if (url !== undefined) {
     location.href = url + '?ids=' + this.rowIds(this.dataTable.rows({selected: true}));
   }
+}
+
 }

@@ -62,153 +62,25 @@ document.addEventListener('turbo:load', function () {
 // Behaviors that get reinitialized on fetch
 (function ($, window) {
   function initBehaviors(parentElement) {
-    // Activate jQuery.Textile
-    $(parentElement).find('.textile').textile();
-
-    // Activate DataTables
-    $(parentElement)
-      .find('[data-behavior~=dradis-datatable]')
-      .each(function () {
-        new DradisDatatable(this);
-      });
-
-    // Activate Rich Toolbars for the editor
-    $(parentElement)
-      .find('[data-behavior~=rich-toolbar]')
-      .each(function () {
-        new EditorToolbar($(this));
-
-        // Activate QuoteSelector after Rich toolbars
-        // This can be globally scoped because the QuoteSelector does not allow
-        // double binding
-        $('[data-behavior~=content-textile]').each(function () {
-          new QuoteSelector(this);
-        });
-      });
-
     // Activate local auto save
     $(parentElement)
       .find('[data-behavior~=local-auto-save]')
       .each(function () {
         new LocalAutoSave(this);
       });
-
-    // Release the record lock when the Cancel link is used to leave an edit form
-    $(parentElement)
-      .find('[data-behavior~=record-locking]')
-      .each(function () {
-        new RecordLocking(this);
-      });
-
-    // Activate the issue tag dropdown
-    initTagInput(parentElement);
-
-    // Activate the state dropdown
-    initStateButton(parentElement);
-
-    // Fetch content
-    $(parentElement)
-      .find('[data-behavior~=fetch]')
-      .each(function () {
-        var that = this;
-        $.ajax(that.dataset.path, { credentials: 'include' })
-          .then(function (response) {
-            return response;
-          })
-          .then(function (html) {
-            $(that).html(html);
-            $(that).trigger('dradis:fetch');
-            initBehaviors(that);
-          });
-      });
-
-    // Init Bootstrap tooltips with 1ms delay for tooltips within <script type='text/x-tmpl'>
-    setTimeout(function () {
-      const tooltipTriggerList = document.querySelectorAll(
-        '[data-bs-toggle="tooltip"]'
-      );
-      [...tooltipTriggerList].map(
-        (tooltipTriggerEl) => new bootstrap.Tooltip(tooltipTriggerEl)
-      );
-    }, 1);
-
-    // Initialize clipboard.js
-    const clipboard = new Clipboard(
-      parentElement.querySelectorAll('[data-clipboard-text]')
-    );
-
-    clipboard.on('success', function (e) {
-      const $copyBtn = $(e.trigger);
-      e.clearSelection();
-      $copyBtn.tooltip({
-        placement: 'bottom',
-        title: 'Copied to clipboard!',
-        trigger: 'manual',
-      });
-      $copyBtn.tooltip('show');
-      setTimeout(function () {
-        $copyBtn.tooltip('hide');
-      }, 1000);
-    });
-
-    clipboard.on('error', function (e) {
-      const actionKey = e.action === 'cut' ? 'X' : 'C',
-        $copyBtn = $(e.trigger);
-      let actionMsg;
-
-      if (/Mac/i.test(navigator.userAgent)) {
-        actionMsg = 'Press ⌘-' + actionKey + ' to ' + e.action;
-      } else {
-        actionMsg = 'Press Ctrl-' + actionKey + ' to ' + e.action;
-      }
-
-      $copyBtn.tooltip({
-        placement: 'bottom',
-        title: actionMsg,
-        trigger: 'manual',
-      });
-      $copyBtn.tooltip('show');
-      setTimeout(function () {
-        $copyBtn.tooltip('hide');
-      }, 1000);
-    });
-
-    // Initialize ComboBox
-    $(parentElement)
-      .find('select:not(.custom-select)')
-      .each(function () {
-        new ComboBox($(this));
-      });
-
-    // Render Liquid dynamic content
-    initLiquidAsync(parentElement);
-
-    // Sortable lists
-    $('[data-behavior~=ui-sortable]').sortable({
-      axis: 'y',
-      containment: 'parent',
-      cursor: 'grabbing',
-      handle: '.fa-grip-vertical',
-      update: function () {
-        $.post(
-          $(this).data('sort-url'),
-          $(this).sortable('serialize', { key: 'sorted_ids[]' })
-        );
-      },
-    });
-
-    window.initBehaviors = initBehaviors;
   }
+
+  window.initBehaviors = initBehaviors;
 
   document.addEventListener('turbo:load', function () {
     initBehaviors(document.querySelector('body'));
+    $(document.body).data('behaviorsInitialized', true);
   });
 
   // Native <turbo-frame> navigations (including loading="lazy") don't fire
   // turbo:load. Turbo repaints between swapping the frame contents and firing
   // turbo:frame-load, so initialize behaviors as part of the swap itself to
-  // avoid painting uninitialized markup (e.g. a native select before its
-  // ComboBox replaces it).
+  // avoid painting uninitialized markup.
   document.addEventListener('turbo:before-frame-render', function (event) {
     const render = event.detail.render;
 
@@ -233,20 +105,5 @@ document.addEventListener('turbo:load', function () {
       );
       if (targetElement) initBehaviors(targetElement);
     };
-  });
-
-  // Because this is an event and not a data-driven behavior, we can leave it
-  // out of initBehaviors and attach the listener to document directly.
-  //
-  // In particular we're after jquery.textile forms that get rendered post page
-  // load via ajax.
-  $(document).on('textile:formLoaded', '.textile-form', function (event) {
-    // We trigger a single formLoaded event for the containing form, but we
-    // have to attach EditorToolbar to individual textareas within it.
-    $(event.target)
-      .find('[data-behavior~=rich-toolbar]')
-      .each(function () {
-        new EditorToolbar($(this));
-      });
   });
 })($, window);

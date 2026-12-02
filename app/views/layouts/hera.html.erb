@@ -47,7 +47,7 @@
       } 
     ) do %>
 
-    <header class="sticky-top">
+    <header class="sticky-top" data-behavior="page-header">
       <%= render 'layouts/hera/navbar/main_nav' %>
       <%= yield(:sub_nav) if content_for?(:sub_nav) %>
     </header>

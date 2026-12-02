@@ -2,7 +2,7 @@
 
 To initialize:
 
-new EditorToolbar($target);
+new EditorToolbar($target, opts);
 
 Where `$target` is a jQuery object that is an input (with type = text) or textarea element.
 
@@ -11,7 +11,7 @@ Each of these input and/or textarea elements will have the Editor Toolbar added.
 */
 
 class EditorToolbar {
-  constructor($target) {
+  constructor($target, opts) {
     if (!$target.is('textarea')) {
       console.log("Can't initialize a rich toolbar on anything but a textarea");
       return;
@@ -23,10 +23,7 @@ class EditorToolbar {
     }
 
     this.$target = $target;
-    this.opts = {
-      include: $target.data('rich-toolbar').split(' '),
-      uploader: $target.data('rich-toolbar-uploader'),
-    };
+    this.opts = opts;
 
     if (
       this.opts.include.includes('image') &&
@@ -42,6 +39,12 @@ class EditorToolbar {
   }
 
   init() {
+    // A Turbo snapshot can hold the toolbar from an earlier setup.
+    const $previousField = this.$target.closest('[data-behavior~=editor-field]');
+    if ($previousField.length) {
+      $previousField.replaceWith(this.$target);
+    }
+
     this.$target.wrap(
       '<div class="editor-field" data-behavior="editor-field"><div class="textarea-container"></div></div>',
     );
@@ -62,6 +65,10 @@ class EditorToolbar {
     }
 
     this.behaviors();
+  }
+
+  destroy() {
+    this.scrollListener?.abort();
   }
 
   addUploader() {
@@ -138,11 +145,13 @@ class EditorToolbar {
 
     // toolbar sticky positioning
     this.$target.on('focus', function () {
+      window.lastActiveEditor = that;
+
       const $inputElement = $(this),
         $toolbarElement = $inputElement.parent().prev(),
         $editorField = $inputElement.parents('[data-behavior~=editor-field]'),
         inputMinHeightForStickyToolbar = 40,
-        headerHeight = $('header').outerHeight();
+        headerHeight = $('[data-behavior~=page-header]').outerHeight();
 
       $toolbarElement.css({ opacity: 1, visibility: 'visible' });
 
@@ -155,7 +164,9 @@ class EditorToolbar {
       }
 
       // adjust position on scroll to make toolbar always appear at the top of the textarea
-      $(window).on('scroll.editor-toolbar', function () {
+      that.scrollListener?.abort();
+      that.scrollListener = new AbortController();
+      window.addEventListener('scroll', function () {
         const parentOffsetTop = $editorField.offset().top;
 
         // keep toolbar at the top of text area when scrolling
@@ -168,7 +179,7 @@ class EditorToolbar {
           // reset the toolbar to the default position and appearance
           $editorField.removeClass('sticky-toolbar');
         }
-      });
+      }, { signal: that.scrollListener.signal });
     });
 
     // reset position and hide toolbar once focus is lost

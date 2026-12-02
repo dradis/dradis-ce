@@ -1,6 +1,8 @@
+export default function (DradisDatatable) {
 $(document).on('preInit.dt', function (e, settings) {
-  var $paths = $('[data-behavior~=datatable-paths]');
-  if ($paths.data('table-state-url') == undefined) {
+  const $table = $(settings.nTable);
+  const $paths = $table.closest('[data-behavior~=datatable-paths]');
+  if (!$table.data('state-icons') || !$paths.data('table-state-url')) {
     return;
   }
 
@@ -20,8 +22,9 @@ $(document).on('preInit.dt', function (e, settings) {
 });
 
 $(document).on('init.dt', function (e, settings) {
-  var $paths = $('[data-behavior~=datatable-paths]');
-  if ($paths.data('table-state-url') == undefined) {
+  const $table = $(settings.nTable);
+  const $paths = $table.closest('[data-behavior~=datatable-paths]');
+  if (!$table.data('state-icons') || !$paths.data('table-state-url')) {
     return;
   }
 
@@ -33,21 +36,19 @@ $(document).on('init.dt', function (e, settings) {
       DradisDatatable.prototype.toggleStateBtn.call(api, selectedCount !== 0);
     }.bind(api)
   );
-
-  $('[data-behavior~=datatable-state-button]').click(
-    DradisDatatable.prototype.reenableTooltip
-  )
 });
 
 DradisDatatable.prototype.setupStateButtons = function () {
-  var states = $('[data-behavior~=dradis-datatable]').data('state-icons'),
-    stateButtons = [],
-    api = this;
+  const api = this;
+  const $table = $(api.table().node());
+  const states = $table.data('state-icons');
+  const canPublish = $table.data('can-publish');
+  const stateButtons = [];
 
   states.forEach(function (state) {
     const publishDisabled =
       state[0] === 'Published' &&
-      !$('[data-can-publish]').data('can-publish');
+      !canPublish;
 
     let attrs;
 
@@ -62,7 +63,7 @@ DradisDatatable.prototype.setupStateButtons = function () {
       action: DradisDatatable.prototype.updateRecordState.call(
         api,
         state[0].toLowerCase().replaceAll(' ', '_'),
-        $('[data-can-publish]').data('can-publish')
+        canPublish
       ),
       attr: attrs,
       className: publishDisabled ? 'disabled' : null,
@@ -83,7 +84,7 @@ DradisDatatable.prototype.updateRecordState = function (newState, canPublish) {
   var api = this;
 
   return function () {
-    var $paths = $('[data-behavior~=datatable-paths]');
+    const $paths = $(api.table().node()).closest('[data-behavior~=datatable-paths]');
     var selectedRows = this.rows({ selected: true });
 
     $.ajax({
@@ -119,10 +120,4 @@ DradisDatatable.prototype.toggleStateBtn = function (isShown) {
   $(stateBtn[0].node).toggleClass('d-none', !isShown);
 };
 
-DradisDatatable.prototype.reenableTooltip = function (e) {
-  var button = $(this).siblings('.dt-button-collection:first').find('.dt-button.disabled');
-
-  if (button.length) {
-    window.initBehaviors(button.html());
-  }
-};
+}

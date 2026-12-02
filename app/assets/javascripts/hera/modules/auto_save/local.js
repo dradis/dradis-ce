@@ -96,14 +96,15 @@ class LocalAutoSave {
         } else if (element.type === 'file') {
           element.value = '';
         } else if (element.name === 'issue[tag_list]') {
-          const $tagDropdownItem = $('[data-behavior~=tag-link]').filter(
-            function () {
-              return $(this).data('tag') === item[1];
-            }
-          );
-          window.selectTagDropdown($tagDropdownItem);
+          const tagExists = Array.from(this.target.querySelectorAll('[data-tag-input-target~="link"]'))
+            .some(link => link.dataset.tag === item[1]);
+          element.value = tagExists ? item[1] : '';
+          element.dispatchEvent(new Event('change', { bubbles: true }));
         } else {
           element.value = item[1];
+          if (element instanceof HTMLSelectElement && element.matches('[data-controller~=combobox]')) {
+            element.dispatchEvent(new Event('change', { bubbles: true }));
+          }
         }
 
         $(element).trigger('load-preview');

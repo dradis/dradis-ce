@@ -30,16 +30,7 @@
 //= require hera/modules/mentions
 //= require hera/modules/notifications
 //= require hera/modules/rtp_validation
-//= require hera/modules/state_button
 //= require hera/modules/subscriptions
-
-//= require hera/modules/datatable/main
-//= require hera/modules/datatable/checkbox
-//= require hera/modules/datatable/delete
-//= require hera/modules/datatable/merge
-//= require hera/modules/datatable/state
-//= require hera/modules/datatable/tag
-//= require hera/modules/datatable/validate
 
 //= require hera/vendor/jquery.breadcrumbs
 //= require hera/vendor/jquery.treemodal
@@ -49,15 +40,11 @@
 //= require hera/engines
 
 //= require hera/modules/activities_poller
-//= require hera/modules/combobox
 //= require hera/modules/configurations
 //= require hera/modules/export
-//= require hera/modules/fileupload
 //= require hera/modules/issues
-//= require hera/modules/liquid_async
 //= require hera/modules/nodes
 //= require hera/modules/project_board_colors
-//= require hera/modules/record_locking
 //= require hera/modules/search
 //= require hera/modules/sidebar
 //= require hera/modules/try_pro
