@@ -2,8 +2,8 @@
   local: false,
   html: {
     data: {
-      behavior: 'local-auto-save',
-      auto_save_key: "comment-#{@comment.id}"
+      controller: 'local-auto-save',
+      local_auto_save_key_value: "comment-#{@comment.id}"
     }
   } do |f| %>
 
@@ -24,6 +24,7 @@
                 class: 'cancel-link',
                 remote: true,
                 data: {
-                  behavior: 'cancel-comment clear-local-auto-save'
+                  action: 'local-auto-save#clear',
+                  behavior: 'cancel-comment'
                 } %>
 <% end %>

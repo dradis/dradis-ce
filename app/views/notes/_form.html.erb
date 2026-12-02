@@ -1,8 +1,8 @@
 <%= simple_form_for [current_project, @node, @note],
   html: {
     data: {
-      behavior: 'local-auto-save',
-      auto_save_key: @auto_save_key
+      controller: 'local-auto-save',
+      local_auto_save_key_value: @auto_save_key
     }
   } do |f| %>
 
@@ -36,8 +36,7 @@
       @form_cancel_path,
       class: 'cancel-link',
       data: {
-        action: ('record-locking#release' if @note.persisted?),
-        behavior: 'clear-local-auto-save',
+        action: class_names('local-auto-save#clear', 'record-locking#release': @note.persisted?),
         controller: ('record-locking' if @note.persisted?),
         record_locking_path_value: (project_node_note_editing_session_path(current_project, @node, @note) if @note.persisted?)
       }

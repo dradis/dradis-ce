@@ -1,8 +1,8 @@
 <%= simple_form_for [current_project, @node, @evidence],
   html: {
     data: {
-      behavior: 'local-auto-save',
-      auto_save_key: @auto_save_key
+      controller: 'local-auto-save',
+      local_auto_save_key_value: @auto_save_key
     }
   } do |f| %>
 
@@ -40,8 +40,7 @@
       link_to 'Cancel',
       @form_cancel_path,
       data: {
-        action: ('record-locking#release' if @evidence.persisted?),
-        behavior: 'clear-local-auto-save',
+        action: class_names('local-auto-save#clear', 'record-locking#release': @evidence.persisted?),
         controller: ('record-locking' if @evidence.persisted?),
         record_locking_path_value: (project_node_evidence_editing_session_path(current_project, @node, @evidence) if @evidence.persisted?)
       }

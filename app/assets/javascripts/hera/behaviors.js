@@ -61,14 +61,8 @@ document.addEventListener('turbo:load', function () {
 
 // Behaviors that get reinitialized on fetch
 (function ($, window) {
-  function initBehaviors(parentElement) {
-    // Activate local auto save
-    $(parentElement)
-      .find('[data-behavior~=local-auto-save]')
-      .each(function () {
-        new LocalAutoSave(this);
-      });
-  }
+  // Nothing is left to set up here. Slice 12 removes this and its callers.
+  function initBehaviors() {}
 
   window.initBehaviors = initBehaviors;
 
