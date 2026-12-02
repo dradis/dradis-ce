@@ -2,8 +2,9 @@
   local: false,
   class: 'mt-3',
   data: {
-    behavior: 'add-comment local-auto-save',
-    auto_save_key: "comment-#{dom_id(@commentable)}"
+    behavior: 'add-comment',
+    controller: 'local-auto-save',
+    local_auto_save_key_value: "comment-#{dom_id(@commentable)}"
   } do |f| %>
 
   <%= f.label :content, "Add a comment", class: 'form-label' %>
