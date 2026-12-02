@@ -40,7 +40,7 @@ class EditorToolbar {
 
   init() {
     // A Turbo snapshot can hold the toolbar from an earlier setup.
-    var $previousField = this.$target.closest('[data-behavior~=editor-field]');
+    const $previousField = this.$target.closest('[data-behavior~=editor-field]');
     if ($previousField.length) {
       $previousField.replaceWith(this.$target);
     }

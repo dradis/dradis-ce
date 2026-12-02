@@ -76,7 +76,7 @@
       // Add wrapper div with toolbar and inner container (see defaults.tpl)
 
       // A Turbo snapshot can hold the editor from an earlier setup.
-      var $previousWrap = this.$element.closest('[data-behavior~=textile-wrap]');
+      const $previousWrap = this.$element.closest('[data-behavior~=textile-wrap]');
       if ($previousWrap.length) {
         this.resetFullscreen($previousWrap);
         $previousWrap.replaceWith(this.$element);
