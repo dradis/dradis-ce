@@ -30,7 +30,7 @@
         // HTML templates
         tpl: {
           fields: '<div class="textile-form h-100 col-12 col-lg-6"></div>',
-          wrap: '<div class="textile-wrap" data-behavior="textile-wrap"><ul class="textile-toolbar"></ul><div class="textile-inner row"></div></div>',
+          wrap: '<div class="textile-wrap" data-behavior="textile-wrap"><ul class="textile-toolbar"></ul><div class="textile-inner row" data-behavior="textile-inner"></div></div>',
           preview: '<div class="col-12 col-lg-6"><div class="textile-preview loading-indicator">Loading...</div></div>',
           help: '<div class="textile-help col-12 loading-indicator">Loading...</div>'
         }
@@ -75,29 +75,34 @@
     _buildContainer: function() {
       // Add wrapper div with toolbar and inner container (see defaults.tpl)
 
-      // container
-      this.options.$wrap = $(this.options.tpl.wrap);
-      this.$element.parent().append( this.options.$wrap );
+      // The toolbar may already have wrapped the source textarea.
+      const sourceContent = this.$element.closest('[data-behavior~=editor-field]')[0] || this.$element[0];
+      const previousWrap = sourceContent.closest('[data-behavior~=textile-wrap]');
+      if (previousWrap) {
+        this.resetFullscreen($(previousWrap));
+        previousWrap.replaceWith(sourceContent);
+      }
 
-      // move textarea to container
-      this.$source = this.$element.wrap('<div class="col-12 col-lg-6"></div>').parent();
-      $('.textile-inner', this.options.$wrap).append(this.$source);
-      this.$source.hide();
+      this.options.$wrap = $(this.options.tpl.wrap);
+      $(sourceContent).before(this.options.$wrap);
+      const inner = this.options.$wrap.find('[data-behavior~=textile-inner]');
+      this.$source = $('<div class="col-12 col-lg-6"></div>').append(sourceContent).hide();
+      inner.append(this.$source);
 
       // add Form
       this.options.$fields = $(this.options.tpl.fields);
-      $('.textile-inner', this.options.$wrap).append(this.options.$fields);
+      inner.append(this.options.$fields);
       this._loadFields(this.$element.val(), this._fieldValues);
 
       // add Preview to container and load
       this.options.$preview = $(this.options.tpl.preview);
-      $('.textile-inner', this.options.$wrap).append(this.options.$preview);
+      inner.append(this.options.$preview);
       this.options.$preview.children(':first').addClass('textile-preview');
       this._loadPreview({ text: this.$element.val() });
 
       // add Help to container and hide
       this.options.$help = $(this.options.tpl.help);
-      $('.textile-inner', this.options.$wrap).append(this.options.$help);
+      inner.append(this.options.$help);
       this.options.$help.hide();
 
       // toolbar
@@ -108,23 +113,40 @@
 
       this._setDefaultView();
     },
+    destroy: function() {
+      clearTimeout(this._typingTimer);
+      this.$element.off('.textile').removeData('plugin_textile').removeAttr('data-textile-editor-id');
+      this.$form.off('submit', this.submitHandler);
+      this.resetFullscreen(this.options.$wrap);
+
+      // A stream can replace the source textarea inside the editor.
+      this.options.$wrap[0].replaceWith(...this.$source[0].childNodes);
+      this.options.$wrap.remove();
+    },
+    resetFullscreen: function($wrap) {
+      if ($wrap.is('[data-behavior~=textile-fullscreen]')) {
+        $('[data-behavior~=view-content]').css('z-index', 'auto');
+      }
+    },
     _bindBehaviors: function() {
       // Sync preview
       // on keyup, start the countdown
-      this.$element.on('textchange load-preview', function() {
+      this.$element.on('textchange.textile load-preview.textile', function() {
         clearTimeout(this._typingTimer);
         this._typingTimer = setTimeout(this._onKeyPressPreview.bind(this, 'text'), this._doneTypingInterval);
       }.bind(this));
 
       // When auto-save populates data into source view refresh the form
-      this.$element.on('load-preview', function() {
+      this.$element.on('load-preview.textile', function() {
         this._loadFields(this.$element.val(), this._fieldValues);
       }.bind(this));
 
       // The Fields view only syncs to the submitted source textarea on a
       // debounce. Flush it on submit, or a save within _doneTypingInterval
       // silently drops the edit.
-      this.$element.closest('form').on('submit', (evt) => this._onSubmit(evt));
+      this.$form = this.$element.closest('form');
+      this.submitHandler = (event) => this._onSubmit(event);
+      this.$form.on('submit', this.submitHandler);
 
       // Bind all form element actions within container
       this.bindFieldGroup(this.options.$fields);

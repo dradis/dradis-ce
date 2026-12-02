@@ -62,9 +62,6 @@ document.addEventListener('turbo:load', function () {
 // Behaviors that get reinitialized on fetch
 (function ($, window) {
   function initBehaviors(parentElement) {
-    // Activate jQuery.Textile
-    $(parentElement).find('.textile').textile();
-
     // Activate Rich Toolbars for the editor
     $(parentElement)
       .find('[data-behavior~=rich-toolbar]')
