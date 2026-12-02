@@ -102,6 +102,9 @@ class LocalAutoSave {
           element.dispatchEvent(new Event('change', { bubbles: true }));
         } else {
           element.value = item[1];
+          if (element instanceof HTMLSelectElement && element.matches('[data-controller~=combobox]')) {
+            element.dispatchEvent(new Event('change', { bubbles: true }));
+          }
         }
 
         $(element).trigger('load-preview');
