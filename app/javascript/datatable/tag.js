@@ -1,3 +1,4 @@
+export default function (DradisDatatable) {
 DradisDatatable.prototype.setupTagButtons = function () {
   if (this.$table.data('tags') === undefined) {
     return [];
@@ -100,3 +101,5 @@ DradisDatatable.prototype.setupTagButtonToggle = function () {
     }.bind(this)
   );
 };
+
+}

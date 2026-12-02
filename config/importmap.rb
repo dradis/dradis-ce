@@ -9,3 +9,4 @@ pin 'datatables'
 pin 'stupidtable'
 
 pin_all_from 'app/javascript/controllers', under: 'controllers'
+pin_all_from 'app/javascript/datatable', under: 'datatable'

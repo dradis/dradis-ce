@@ -1,3 +1,4 @@
+export default function (DradisDatatable) {
 DradisDatatable.prototype.bulkDelete = function () {
   var that = this;
   var destroyConfirmation =
@@ -121,3 +122,5 @@ DradisDatatable.prototype.showConsole = function (jobId) {
   ConsoleUpdater.parsing = true;
   setTimeout(ConsoleUpdater.updateConsole, 1000);
 };
+
+}
