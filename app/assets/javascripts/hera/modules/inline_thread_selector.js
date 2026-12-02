@@ -5,7 +5,7 @@
   an "Add Comment" popover button. On click, builds a new thread
   form and injects it into the Turbo Frame panel.
 
-  Follows the QuoteSelector pattern (see quote_selector.js).
+  Follows the QuoteSelector pattern (see quote_selector_controller.js).
 
   Usage:
     new InlineThreadSelector(containerElement, coordinator);
