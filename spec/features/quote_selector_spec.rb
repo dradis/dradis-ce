@@ -1,0 +1,49 @@
+require 'rails_helper'
+
+describe 'Quote Text', js: true do
+  before do
+    login_to_project_as_user
+    allow_any_instance_of(Project).to receive(:reviewers).and_return(User.all)
+  end
+
+  let(:issue) do
+    create(:issue,
+      node: current_project.issue_library,
+      state: :ready_for_review,
+      text: "#[Title]#\nQuoted issue\n\n#[Description]#\nText to quote"
+    )
+  end
+
+  # Select the paragraph and release the mouse, as a user does.
+  def select_text(text)
+    paragraph = find('[data-behavior~=content-textile] p', text: text)
+    paragraph.execute_script(<<~JS)
+      const range = document.createRange()
+      range.selectNodeContents(this)
+      window.getSelection().removeAllRanges()
+      window.getSelection().addRange(range)
+      this.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }))
+    JS
+  end
+
+  it 'quotes the selected text in the comment box on the Issue page' do
+    visit project_issue_path(current_project, issue)
+    # Wait for the comment editor and Quote Text to connect.
+    expect(page).to have_css('[data-behavior~=add-comment] [data-behavior~=editor-toolbar]', visible: :all)
+    expect(page).to have_css('[data-behavior~=selection-quote-button]', visible: :all)
+    select_text('Text to quote')
+    find('[data-behavior~=selection-quote-button]').click
+
+    # The quote affix starts with a line break.
+    comment_box = find('[data-behavior~=add-comment] textarea')
+    expect(comment_box.value.lstrip).to start_with('bq. Text to quote')
+  end
+
+  it 'does not offer Quote Text on the QA issue page' do
+    visit project_qa_issue_path(current_project, issue)
+    expect(page).to have_css('[data-behavior~=inline-threads-container]')
+    select_text('Text to quote')
+
+    expect(page).to have_no_css('[data-behavior~=selection-quote-button]', visible: :all)
+  end
+end
