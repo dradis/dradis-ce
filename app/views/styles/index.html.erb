@@ -1264,15 +1264,15 @@
   <div class="style-example">
     <label class="mb-3" for="toolbar-textarea">Click the below textarea to reveal the rich toolbar.</label>
     <div class="d-flex justify-content-center mb-3">
-      <textarea class="form-control" id="toolbar-textarea" data-behavior="rich-toolbar" data-rich-toolbar="defaults" placeholder="This is an auto-expanding textarea with a rich toolbar"></textarea>
+      <textarea class="form-control" id="toolbar-textarea" data-controller="editor-toolbar" data-editor-toolbar-buttons-value="defaults" placeholder="This is an auto-expanding textarea with a rich toolbar"></textarea>
     </div>
     <p>Configuration options:</p>
     <ul>
-      <li><em>data-rich-toolbar: block-code | bold | field<sup>*</sup> | highlight code | inline-code | italic | link | list-ol | list-ul | quote | table | image<sup>*</sup></em></li>
+      <li><em>data-editor-toolbar-buttons-value: block-code | bold | field<sup>*</sup> | highlight code | inline-code | italic | link | list-ol | list-ul | quote | table | image<sup>*</sup></em></li>
     </ul>
     <p><sup>*</sup> omitted from this example</p>
 
-    <p>As of Nov 2025, instead of adding the individual styles, you can use <code>data-rich-toolbar="defaults"</code> to include all of them (excl. field and image).</p>
+    <p>As of Nov 2025, instead of adding the individual styles, you can use <code>data-editor-toolbar-buttons-value="defaults"</code> to include all of them (excl. field and image).</p>
   </div>
 
   <div class="style-code-wrapper collapse" id="toolbar-code">
@@ -1280,15 +1280,16 @@
 <!-- Default styles -->
 <textarea 
   class="form-control" 
-  data-behavior="rich-toolbar" 
-  data-rich-toolbar="defaults">
+  data-controller="editor-toolbar"
+  data-editor-toolbar-buttons-value="defaults">
 </textarea>
 
 <!-- All styles -->
 <textarea 
   class="form-control" 
-  data-behavior="rich-toolbar" 
-  data-rich-toolbar="defaults fields image">
+  data-controller="editor-toolbar"
+  data-editor-toolbar-buttons-value="defaults field image"
+  data-editor-toolbar-uploader-value="[data-behavior~=jquery-upload]">
 </textarea>', 'html').html_safe %>
   </div>
 </div>

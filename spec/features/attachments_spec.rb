@@ -34,8 +34,8 @@ describe 'Describe attachments' do
       visit edit_project_node_note_path(current_project, @node, note)
 
       page.execute_script <<~JS
-        const editor = document.querySelector('[data-rich-toolbar-uploader]')
-        const uploader = document.querySelector(editor.dataset.richToolbarUploader)
+        const editor = document.querySelector('[data-editor-toolbar-uploader-value]')
+        const uploader = document.querySelector(editor.dataset.editorToolbarUploaderValue)
         uploader.id = 'attachment-box-stream-test'
         const replacement = uploader.cloneNode(true)
         replacement.dataset.streamTest = ''

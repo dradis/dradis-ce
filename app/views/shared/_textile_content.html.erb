@@ -2,7 +2,7 @@
 
 <%= content_tag :div, class: 'content-textile', data: {
   behavior: 'content-textile',
-  controller: 'liquid-async',
+  controller: (local_assigns.fetch(:quote_selector, true) ? 'liquid-async quote-selector' : 'liquid-async'),
   liquid_async_content_value: content,
   liquid_async_url_value: preview_path
 } do %>

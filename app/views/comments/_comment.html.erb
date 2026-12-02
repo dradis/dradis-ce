@@ -36,7 +36,7 @@
           </span>
         </div>
       </div>
-      <div class="content content-textile" data-behavior="content-textile">
+      <div class="content content-textile" data-behavior="content-textile" data-controller="quote-selector">
         <% if comment.inline_thread_id? %>
           <blockquote>
             <%= comment.inline_thread.quoted_text.chomp %>
