@@ -1,18 +1,11 @@
 <% field_row = render partial: 'field', locals: { index: @index } %>
-{
-  const fieldGroup = $('<%= escape_javascript(field_row) %>')
+var fieldGroup = $('<%= escape_javascript(field_row) %>');
 
-  // Add the field to the editor whose Add field link was clicked.
-  // Without an editor id, use the first editor on the page.
-<% if @editor_id.present? %>
-  const editor = $('[data-textile-editor-id="<%= escape_javascript(@editor_id.to_s) %>"]')
-<% else %>
-  const editor = $('[data-textile-editor-id]').first()
-<% end %>
-  const textile = editor.data('plugin_textile')
+// Add the field to the editor whose Add field link was clicked, as a page can
+// have several. Without an editor id, use the first editor on the page.
+var $editor = $('[data-textile-editor-id="<%= escape_javascript(@editor_id.to_s) %>"]');
+if (!$editor.length) { $editor = $('.textile').first(); }
+var textile = $editor.data('plugin_textile');
 
-  if (textile) {
-    $('[data-behavior~=textile-form-body]', textile.options.$fields).append(fieldGroup)
-    textile.bindFieldGroup(fieldGroup)
-  }
-}
+$('[data-behavior~=textile-form-body]', textile.options.$fields).append(fieldGroup);
+textile.bindFieldGroup(fieldGroup);
