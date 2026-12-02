@@ -62,13 +62,6 @@ document.addEventListener('turbo:load', function () {
 // Behaviors that get reinitialized on fetch
 (function ($, window) {
   function initBehaviors(parentElement) {
-    // Activate Rich Toolbars for the editor
-    $(parentElement)
-      .find('[data-behavior~=rich-toolbar]')
-      .each(function () {
-        new EditorToolbar($(this));
-      });
-
     // Activate local auto save
     $(parentElement)
       .find('[data-behavior~=local-auto-save]')
@@ -112,20 +105,5 @@ document.addEventListener('turbo:load', function () {
       );
       if (targetElement) initBehaviors(targetElement);
     };
-  });
-
-  // Because this is an event and not a data-driven behavior, we can leave it
-  // out of initBehaviors and attach the listener to document directly.
-  //
-  // In particular we're after jquery.textile forms that get rendered post page
-  // load via ajax.
-  $(document).on('textile:formLoaded', '.textile-form', function (event) {
-    // We trigger a single formLoaded event for the containing form, but we
-    // have to attach EditorToolbar to individual textareas within it.
-    $(event.target)
-      .find('[data-behavior~=rich-toolbar]')
-      .each(function () {
-        new EditorToolbar($(this));
-      });
   });
 })($, window);

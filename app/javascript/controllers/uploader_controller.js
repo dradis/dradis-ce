@@ -27,8 +27,8 @@ export default class extends Controller {
             ? $(e.originalEvent.target)
             : data.$textarea
 
-        if ($textarea.is('[data-behavior~=rich-toolbar]')) {
-          const editorToolbar = $textarea.data('editorToolbar')
+        const editorToolbar = $textarea.data('editorToolbar')
+        if (editorToolbar) {
           data.replaceImagePlaceholder =
             editorToolbar.replaceImagePlaceholder.bind(editorToolbar)
 

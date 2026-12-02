@@ -264,7 +264,6 @@
             .html(result);
           this.bindFieldGroup(this.options.$fields);
           this._initReorderableFields();
-          this.options.$fields.trigger('textile:formLoaded');
         }.bind(this)
       });
     },

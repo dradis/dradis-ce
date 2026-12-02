@@ -137,7 +137,7 @@ class QuoteSelector {
     const editor = window.lastActiveEditor;
     if (editor?.$target.is(':visible')) return editor;
 
-    return $('[data-behavior~=rich-toolbar]:visible').data('editorToolbar');
+    return $('[data-controller~=editor-toolbar]:visible').data('editorToolbar');
   }
 
   clear() {
