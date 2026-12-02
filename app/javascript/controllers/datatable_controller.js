@@ -368,6 +368,15 @@ export default class extends Controller {
   connect() {
     if (this.datatable || $.fn.dataTable.isDataTable(this.element)) return
 
+    // Turbo snapshots can contain the wrapper from the previous page.
+    const wrapper = this.element.closest('[data-behavior~=datatable-wrapper]')
+    if (wrapper) {
+      this.element.querySelectorAll('[data-behavior~=select-checkbox]').forEach((cell) => {
+        cell.parentElement.classList.remove('selected')
+        cell.parentElement.removeAttribute('aria-selected')
+      })
+      wrapper.replaceWith(this.element)
+    }
     this.datatable = new DradisDatatable(this.element)
   }
 
