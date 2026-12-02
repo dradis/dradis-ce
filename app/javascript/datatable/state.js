@@ -1,3 +1,4 @@
+export default function (DradisDatatable) {
 $(document).on('preInit.dt', function (e, settings) {
   const $table = $(settings.nTable);
   const $paths = $table.closest('[data-behavior~=datatable-paths]');
@@ -118,3 +119,5 @@ DradisDatatable.prototype.toggleStateBtn = function (isShown) {
   var stateBtn = this.buttons('stateBtn:name');
   $(stateBtn[0].node).toggleClass('d-none', !isShown);
 };
+
+}
