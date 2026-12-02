@@ -54,6 +54,8 @@ class SubscriptionsController < AuthenticatedController
       subscribable_type: subscription_params[:subscribable_type],
       subscribable_id: subscription_params[:subscribable_id]
     )
-    subscription&.destroy
+    return unless subscription
+
+    subscription.destroy
   end
 end
