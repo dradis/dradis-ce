@@ -95,13 +95,20 @@ export default class extends Controller {
   // Only show a quote button if:
   //  - there is a selection
   //  - the selection starts and ends within a content-textile container
-  //  - show the quote button for only the selection container
+  //  - show the quote button for only the selection start container
   validSelection(selection) {
     if (selection.isCollapsed) return false
 
-    return [selection.anchorNode, selection.focusNode].every((node) => {
-      const container = node.parentElement?.closest(QUOTEABLE_SELECTOR)
-      return container === this.element && !container.parentElement?.closest(QUOTEABLE_SELECTOR)
-    })
+    const start = this.quoteableContainer(selection.anchorNode)
+    const end = this.quoteableContainer(selection.focusNode)
+    return start === this.element && !!end
+  }
+
+  // The content-textile container of a node, unless it is nested in another one.
+  quoteableContainer(node) {
+    const container = node.parentElement?.closest(QUOTEABLE_SELECTOR)
+    if (!container || container.parentElement?.closest(QUOTEABLE_SELECTOR)) return null
+
+    return container
   }
 }
