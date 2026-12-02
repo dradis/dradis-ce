@@ -25,7 +25,7 @@ class DradisDatatable {
   init() {
     const that = this;
 
-    // Disable ability to toggle column visibility that has data-column-visible="false"
+    // Columns with data-column-visible="false" cannot be toggled.
     const columnVisibleIndexes = [];
     this.tableHeaders.forEach(function (column, index) {
       if (column.dataset.columnVisible != 'false') {
@@ -45,7 +45,6 @@ class DradisDatatable {
       });
     }
 
-    // Assign the instantiated DataTable as a DradisDatatable property
     this.dataTable = this.$table.DataTable({
       autoWidth: false,
       buttons: {
@@ -145,54 +144,7 @@ class DradisDatatable {
       stateSave: true,
       stateDuration: 0, // https://datatables.net/reference/option/stateDuration#Default
       // https://datatables.net/reference/option/stateSaveCallback
-      // DataTables will call stateSaveCallback() whenever a state change event
-      // happens (paging, searching, sorting, showing/hiding columns, etc).
-      //
-      // This function stores the current state of the DataTable in localStorage.
-      //
-      // This function is also called immediately after stateLoadCallback() on
-      // page load.
-      //
-      // Example data:
-      // {
-      //   "time": 1636113289042,
-      //   "start": 0,
-      //   "length": 25,
-      //   "order": [
-      //     [
-      //       0,
-      //       "asc"
-      //     ]
-      //   ],
-      //   "search": {
-      //     "search": "sasd",
-      //     "smart": true,
-      //     "regex": false,
-      //     "caseInsensitive": true
-      //   },
-      //   "columns": [
-      //     // Column 1
-      //     {
-      //       "visible": false,
-      //       "search": {
-      //         "search": "",
-      //         "smart": true,
-      //         "regex": false,
-      //         "caseInsensitive": true
-      //       }
-      //     },
-      //     // Column 2
-      //     {
-      //       "visible": true,
-      //       "search": {
-      //         "search": "",
-      //         "smart": true,
-      //         "regex": false,
-      //         "caseInsensitive": true
-      //       }
-      //     }
-      //   ]
-      // }
+      // Stores the state in localStorage, with the column headers added.
       stateSaveCallback: function (_settings, savedStateData) {
         const newSavedStateData =
           that.addTableHeadersToSavedStateData(savedStateData);
@@ -202,31 +154,7 @@ class DradisDatatable {
         );
       },
       // https://datatables.net/reference/option/stateLoadCallback
-      // DataTables will call stateLoadCallback() on page load.
-      //
-      // It restores the DataTable's previously saved state (think sort state, paginated state,
-      // search term, column visibility state, etc) that is stored in localStorage as an object
-      // (see stateSaveCallback for example data).
-      //
-      // This function then returns the saved state object and DataTables will then use the it
-      // to display sort state, paginated state, search term, column visibility state, etc, accordingly.
-      //
-      // If there's no saved state, this function must return null.
-      //
-      // If the length of columns array (from the saved state, see above for example)
-      // doesn't match the number of columns that was initialized with DataTable (from the page),
-      // DataTable will reset it, causing the previously saved state to be gone.
-      //
-      // This scenario happens when columns are added or removed from the table but
-      // did not trigger stateSaveCallback().
-      //
-      // Example scenario:
-      // After a new field is added to an issue, the new field will show up as a column in issues#index.
-      // But this new column's state isn't present in the saved state object,
-      // causing it to reset everything.
-      //
-      // To prevent a reset from happening, we just have to ensure that the number of columns on the page
-      // matches the length of columns array in the saved state object.
+      // The saved column count must match the page, or DataTables resets the saved state.
       stateLoadCallback: function (_settings) {
         const localStorageData = JSON.parse(
           localStorage.getItem(that.localStorageKey)
@@ -259,10 +187,8 @@ class DradisDatatable {
     this.$table.trigger('dradis:datatable:load');
   }
 
-  // DataTable uses indexes in the columns array (from saved state) to figure out the state of the column.
-  // We cannot reliably know from the saved state object which index in the saved state's columns array
-  // came from which table column on the page, so we add the table's column header
-  // in the data before saving it in localStorage.
+  // Saved state only has column indexes, so we store each header with it to
+  // match columns after the table changes.
   addTableHeadersToSavedStateData(data) {
     this.tableHeaders.forEach(function (th, index) {
       data.columns[index].header = th.textContent;
@@ -300,8 +226,7 @@ class DradisDatatable {
       .ids()
       .toArray()
       .map(function (id) {
-        // The dom id for <tr> is in the following format: <tr id="item_name-id"></tr>,
-        // so we split it by the delimiter to get the id number.
+        // Row ids look like "item_name-id".
         return id.split('-')[1];
       });
     return ids;
@@ -314,25 +239,14 @@ class DradisDatatable {
     this.dataTable.destroy();
   }
 
-  // As we already added table headers in the saved state object before saving it in
-  // localStorage (see addTableHeadersToSavedStateData()), we can use it to
-  // identify if a column (on the page) is new, existing or removed.
-  //
-  // If a table column is a new column, its header will not be present in the saved state
-  // object, so we assign a blank state to the column state with default visibility = false.
-  //
-  // If a table column is an existing column, its header will be present in the saved state
-  // object, so we return the existing column state.
-
-  // Old columns are automatically removed, because we are iterating the columns
-  // on the page, and not columns inside the saved state object.
+  // Compares the saved column headers with the page, so new columns start hidden
+  // and removed columns are dropped.
   rebuildSavedStateColumnsFromLocalStorage(localStorageData) {
     const containsHeader = localStorageData.columns.some(function (column) {
       return 'header' in column;
     });
 
-    // Return localStorageData if none of the columns contain the header property,
-    // so that we don't show a page without columns.
+    // Old saved state has no headers, so keep it as is.
     if (!containsHeader) {
       return localStorageData;
     }
