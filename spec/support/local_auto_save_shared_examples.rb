@@ -49,7 +49,7 @@ shared_examples 'a form with local auto save' do |klass, action|
       fill_in "#{form_object_name}_#{model_attribute[:name]}", with: model_attribute[:value]
     end
 
-    # debounceTimer is 0 in test env, see local.js
+    # debounceTimer is 0 in test env, see local_auto_save_controller.js
   end
 
   context 'when form is not saved' do
@@ -131,7 +131,7 @@ shared_examples 'a form with local auto save' do |klass, action|
             fill_in "#{form_object_name}_#{model_attribute[:name]}", with: model_attribute[:value]
           end
 
-          # debounceTimer is 0 in test env, see local.js
+          # debounceTimer is 0 in test env, see local_auto_save_controller.js
         end
       end
 
