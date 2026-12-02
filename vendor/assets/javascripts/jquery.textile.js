@@ -30,7 +30,7 @@
         // HTML templates
         tpl: {
           fields: '<div class="textile-form h-100 col-12 col-lg-6"></div>',
-          wrap: '<div class="textile-wrap" data-behavior="textile-wrap"><ul class="textile-toolbar"></ul><div class="textile-inner row" data-behavior="textile-inner"></div></div>',
+          wrap: '<div class="textile-wrap" data-behavior="textile-wrap"><ul class="textile-toolbar"></ul><div class="textile-inner row"></div></div>',
           preview: '<div class="col-12 col-lg-6"><div class="textile-preview loading-indicator">Loading...</div></div>',
           help: '<div class="textile-help col-12 loading-indicator">Loading...</div>'
         }
@@ -75,34 +75,36 @@
     _buildContainer: function() {
       // Add wrapper div with toolbar and inner container (see defaults.tpl)
 
-      // The toolbar may already have wrapped the source textarea.
-      const sourceContent = this.$element.closest('[data-behavior~=editor-field]')[0] || this.$element[0];
-      const previousWrap = sourceContent.closest('[data-behavior~=textile-wrap]');
-      if (previousWrap) {
-        this.resetFullscreen($(previousWrap));
-        previousWrap.replaceWith(sourceContent);
+      // A Turbo snapshot can hold the editor from an earlier setup.
+      var $previousWrap = this.$element.closest('[data-behavior~=textile-wrap]');
+      if ($previousWrap.length) {
+        this.resetFullscreen($previousWrap);
+        $previousWrap.replaceWith(this.$element);
       }
 
+      // container
       this.options.$wrap = $(this.options.tpl.wrap);
-      $(sourceContent).before(this.options.$wrap);
-      const inner = this.options.$wrap.find('[data-behavior~=textile-inner]');
-      this.$source = $('<div class="col-12 col-lg-6"></div>').append(sourceContent).hide();
-      inner.append(this.$source);
+      this.$element.parent().append( this.options.$wrap );
+
+      // move textarea to container
+      this.$source = this.$element.wrap('<div class="col-12 col-lg-6"></div>').parent();
+      $('.textile-inner', this.options.$wrap).append(this.$source);
+      this.$source.hide();
 
       // add Form
       this.options.$fields = $(this.options.tpl.fields);
-      inner.append(this.options.$fields);
+      $('.textile-inner', this.options.$wrap).append(this.options.$fields);
       this._loadFields(this.$element.val(), this._fieldValues);
 
       // add Preview to container and load
       this.options.$preview = $(this.options.tpl.preview);
-      inner.append(this.options.$preview);
+      $('.textile-inner', this.options.$wrap).append(this.options.$preview);
       this.options.$preview.children(':first').addClass('textile-preview');
       this._loadPreview({ text: this.$element.val() });
 
       // add Help to container and hide
       this.options.$help = $(this.options.tpl.help);
-      inner.append(this.options.$help);
+      $('.textile-inner', this.options.$wrap).append(this.options.$help);
       this.options.$help.hide();
 
       // toolbar
