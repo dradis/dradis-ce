@@ -16,10 +16,8 @@ class QuoteSelector {
       return;
     }
 
-    // Only assign a quote selector if we have a rich text editor to quote too
-    if ($('[data-behavior~=rich-toolbar]').length === 0) {
-      return;
-    }
+    // Remove the button copied into a Turbo snapshot.
+    this.$content.children('[data-behavior~=selection-quote-button]').remove();
 
     this.init();
   }
@@ -38,7 +36,7 @@ class QuoteSelector {
 
     // Async liquid render replaces the content, including the quote button, so
     // we append the quote button to record's content after rendering liquid.
-    this.$content.on('dradis:liquid-rendered', () => {
+    this.$content.on('dradis:liquid-rendered.quote-selector', () => {
       this.appendQuoteBtn();
     });
 
@@ -50,20 +48,23 @@ class QuoteSelector {
     this.$content.data('quoteSelector', this);
   }
 
+  destroy() {
+    this.listeners?.abort();
+    this.$content.off('.quote-selector').removeData('quoteSelector');
+    this.$quoteBtn?.remove();
+  }
+
   behaviors() {
     var that = this;
-
-    // Use the only editor we can find if there's only one.
-    window.lastActiveEditor = $('[data-behavior~=rich-toolbar]:visible').data(
-      'editorToolbar'
-    );
+    this.listeners = new AbortController();
+    const { signal } = this.listeners;
 
     // Get the selected text positions so we can place the quote box above it
-    $(document).on('mouseup', function () {
+    document.addEventListener('mouseup', function () {
       var selectionObj = document.getSelection(),
         quoteableSelector = '[data-behavior~=content-textile]';
 
-      if (isValidSelection(selectionObj, quoteableSelector)) {
+      if (isValidSelection(selectionObj, quoteableSelector) && that.editor()) {
         var selectionPosition = selectionObj
             .getRangeAt(0)
             .getBoundingClientRect(),
@@ -103,42 +104,40 @@ class QuoteSelector {
           return false;
         }
       }
-    });
+    }, { signal });
 
     // Clear the quote box and selection
-    $(document).on('mousedown', function (e) {
+    document.addEventListener('mousedown', function (e) {
       if (
         !$(e.target).parent().is('[data-behavior~=selection-quote-button]') &&
         !e.shiftKey
       ) {
         that.clear();
       }
-    });
+    }, { signal });
 
     // Use event delegation on $content rather than direct binding on the
     // button element. jQuery's .html() (used by liquid_async.js) calls
     // cleanData() on child elements, stripping any directly-bound handlers.
     // Delegated handlers survive because they live on the parent.
-    this.$content.on('click', '[data-behavior~=selection-quote-button]', function () {
-      var selectionText = document.getSelection().toString(),
-        affix,
-        editor;
+    this.$content.on('click.quote-selector', '[data-behavior~=selection-quote-button]', function () {
+      const selectionText = document.getSelection().toString();
+      const editor = that.editor();
 
-      if (window.lastActiveEditor.$editorField.is('visible')) {
-        editor = window.lastActiveEditor;
-      } else {
-        editor = $('[data-behavior~=rich-toolbar]:visible').data(
-          'editorToolbar'
-        );
-      }
-
-      affix = editor.affixesLibrary('quote', selectionText);
+      const affix = editor.affixesLibrary('quote', selectionText);
       editor.injectSyntax(affix);
 
       editor.$target[0].scrollIntoView({ behavior: 'smooth' });
 
       that.clear();
     });
+  }
+
+  editor() {
+    const editor = window.lastActiveEditor;
+    if (editor?.$target.is(':visible')) return editor;
+
+    return $('[data-behavior~=rich-toolbar]:visible').data('editorToolbar');
   }
 
   clear() {
