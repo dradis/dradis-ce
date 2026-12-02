@@ -392,6 +392,10 @@ pre {
 
 .required-input {
   color: var(--text-error);
+
+  .text-muted & {
+    color: inherit;
+  }
 }
 
 ::selection,
