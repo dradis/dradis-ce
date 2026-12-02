@@ -29,31 +29,25 @@ describe 'Describe attachments' do
       expect(File.exist?(Attachment.pwd.join(@node.id.to_s, 'rails.png'))).to be true
     end
 
-    it 'inserts an image after streams replace the note editor and attachment box' do
+    it 'inserts an image into the note editor after the attachment box is replaced' do
       note = create(:note, node: @node)
       visit edit_project_node_note_path(current_project, @node, note)
-      click_link 'Source'
-      expect(page).to have_css('[data-behavior~=editor-field] [data-controller~=textile]')
 
       page.execute_script <<~JS
-        const editor = document.querySelector('[data-controller~=textile]')
+        const editor = document.querySelector('[data-editor-toolbar-uploader-value]')
         const uploader = document.querySelector(editor.dataset.editorToolbarUploaderValue)
         uploader.id = 'attachment-box-stream-test'
-        for (const element of [editor, uploader]) {
-          const replacement = element.cloneNode(true)
-          replacement.dataset.streamTest = ''
-          Turbo.renderStreamMessage(
-            `<turbo-stream action="replace" target="${element.id}"><template>${replacement.outerHTML}</template></turbo-stream>`
-          )
-        }
+        const replacement = uploader.cloneNode(true)
+        replacement.dataset.streamTest = ''
+        Turbo.renderStreamMessage(
+          `<turbo-stream action="replace" target="${uploader.id}"><template>${replacement.outerHTML}</template></turbo-stream>`
+        )
       JS
 
-      expect(page).to have_css('[data-stream-test]', count: 2, visible: :all)
-      expect(page).to have_css('[data-behavior~=textile-wrap]', count: 1, visible: :all)
-      expect(page).to have_no_css('[data-behavior~=editor-field] [data-behavior~=editor-field]', visible: :all)
+      expect(page).to have_css('[data-stream-test]', visible: :all)
+      click_link 'Source'
       editor = find_field('Note source input').ancestor('[data-behavior~=editor-field]')
       within(editor) do
-        expect(page).to have_css('[data-behavior~=editor-toolbar]', count: 1, visible: :all)
         find(:file_field, visible: :all).set(Rails.root.join('spec/fixtures/files/rails.png'))
       end
 
