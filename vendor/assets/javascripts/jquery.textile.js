@@ -117,13 +117,7 @@
     },
     destroy: function() {
       clearTimeout(this._typingTimer);
-      this.$element.off('.textile').removeData('plugin_textile').removeAttr('data-textile-editor-id');
-      this.$form.off('submit', this.submitHandler);
       this.resetFullscreen(this.options.$wrap);
-
-      // A stream can replace the source textarea inside the editor.
-      this.options.$wrap[0].replaceWith(...this.$source[0].childNodes);
-      this.options.$wrap.remove();
     },
     resetFullscreen: function($wrap) {
       if ($wrap.is('[data-behavior~=textile-fullscreen]')) {
@@ -133,22 +127,20 @@
     _bindBehaviors: function() {
       // Sync preview
       // on keyup, start the countdown
-      this.$element.on('textchange.textile load-preview.textile', function() {
+      this.$element.on('textchange load-preview', function() {
         clearTimeout(this._typingTimer);
         this._typingTimer = setTimeout(this._onKeyPressPreview.bind(this, 'text'), this._doneTypingInterval);
       }.bind(this));
 
       // When auto-save populates data into source view refresh the form
-      this.$element.on('load-preview.textile', function() {
+      this.$element.on('load-preview', function() {
         this._loadFields(this.$element.val(), this._fieldValues);
       }.bind(this));
 
       // The Fields view only syncs to the submitted source textarea on a
       // debounce. Flush it on submit, or a save within _doneTypingInterval
       // silently drops the edit.
-      this.$form = this.$element.closest('form');
-      this.submitHandler = (event) => this._onSubmit(event);
-      this.$form.on('submit', this.submitHandler);
+      this.$element.closest('form').on('submit', (evt) => this._onSubmit(evt));
 
       // Bind all form element actions within container
       this.bindFieldGroup(this.options.$fields);

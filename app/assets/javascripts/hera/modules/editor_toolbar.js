@@ -39,19 +39,15 @@ class EditorToolbar {
   }
 
   init() {
-    // Turbo snapshots can contain a toolbar without its events or jQuery data.
-    const textarea = this.$target[0];
-    const previousField = textarea.closest('[data-behavior~=editor-field]');
-    if (previousField) {
-      previousField.replaceWith(textarea);
-      textarea.style.height = '';
+    // A Turbo snapshot can hold the toolbar from an earlier setup.
+    var $previousField = this.$target.closest('[data-behavior~=editor-field]');
+    if ($previousField.length) {
+      $previousField.replaceWith(this.$target);
     }
-    this.originalHeight = textarea.style.height;
 
     this.$target.wrap(
       '<div class="editor-field" data-behavior="editor-field"><div class="textarea-container"></div></div>',
     );
-    this.$textareaContainer = this.$target.parent();
     this.$editorField = this.$target.parents('[data-behavior~=editor-field]');
     this.$editorField.prepend(
       '<div class="editor-toolbar" data-behavior="editor-toolbar"></div>',
@@ -72,15 +68,7 @@ class EditorToolbar {
   }
 
   destroy() {
-    if (!this.$editorField) return;
-
     this.scrollListener?.abort();
-    this.$target.off('.editor-toolbar').removeData('editorToolbar');
-    this.$target[0].style.height = this.originalHeight;
-
-    // A stream can replace the textarea inside the wrapper.
-    this.$editorField[0].replaceWith(...this.$textareaContainer[0].childNodes);
-    this.$editorField.remove();
   }
 
   addUploader() {
@@ -106,14 +94,14 @@ class EditorToolbar {
   behaviors() {
     var that = this;
 
-    this.$target.on('click.editor-toolbar change.editor-toolbar keyup.editor-toolbar select.editor-toolbar', function () {
+    this.$target.on('click change keyup select', function () {
       that.updateSelectionButtons();
       that.updateCodeBlockButtons();
     });
 
     // Handler for setting the correct textarea height on keyboard input, on focus,
     // when focus is lost, or when content is inserted programmatically
-    this.$target.on('blur.editor-toolbar focus.editor-toolbar textchange.editor-toolbar input.editor-toolbar', this.setHeight);
+    this.$target.on('blur focus textchange input', this.setHeight);
 
     // Handler for setting the correct textarea heights on load (for current values)
     this.$target.each(this.setHeight);
@@ -131,7 +119,7 @@ class EditorToolbar {
     });
 
     // keyboard shortcuts
-    this.$target.on('keydown.editor-toolbar', function (e) {
+    this.$target.keydown(function (e) {
       var key = e.which || e.keyCode, // for cross-browser compatibility
         selector;
 
@@ -156,7 +144,7 @@ class EditorToolbar {
     });
 
     // toolbar sticky positioning
-    this.$target.on('focus.editor-toolbar', function () {
+    this.$target.on('focus', function () {
       window.lastActiveEditor = that;
 
       const $inputElement = $(this),
@@ -195,7 +183,7 @@ class EditorToolbar {
     });
 
     // reset position and hide toolbar once focus is lost
-    this.$target.on('blur.editor-toolbar', function () {
+    this.$target.on('blur', function () {
       const $toolbarElement = $(this).parent().prev();
 
       $toolbarElement.css({ opacity: 0, visibility: 'hidden' });
