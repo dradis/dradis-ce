@@ -1,5 +1,5 @@
 $(document).on('preInit.dt', function (e, settings) {
-  var $paths = $('[data-behavior~=datatable-paths]');
+  var $paths = $(settings.nTable).closest('[data-behavior~=datatable-paths]');
   if ($paths.data('table-state-url') == undefined) {
     return;
   }
@@ -20,7 +20,7 @@ $(document).on('preInit.dt', function (e, settings) {
 });
 
 $(document).on('init.dt', function (e, settings) {
-  var $paths = $('[data-behavior~=datatable-paths]');
+  var $paths = $(settings.nTable).closest('[data-behavior~=datatable-paths]');
   if ($paths.data('table-state-url') == undefined) {
     return;
   }
@@ -40,14 +40,15 @@ $(document).on('init.dt', function (e, settings) {
 });
 
 DradisDatatable.prototype.setupStateButtons = function () {
-  var states = $('[data-behavior~=dradis-datatable]').data('state-icons'),
+  var $table = $(this.table().node()),
+    states = $table.data('state-icons'),
+    canPublish = $table.data('can-publish'),
     stateButtons = [],
     api = this;
 
   states.forEach(function (state) {
     const publishDisabled =
-      state[0] === 'Published' &&
-      !$('[data-can-publish]').data('can-publish');
+      state[0] === 'Published' && !canPublish;
 
     let attrs;
 
@@ -62,7 +63,7 @@ DradisDatatable.prototype.setupStateButtons = function () {
       action: DradisDatatable.prototype.updateRecordState.call(
         api,
         state[0].toLowerCase().replaceAll(' ', '_'),
-        $('[data-can-publish]').data('can-publish')
+        canPublish
       ),
       attr: attrs,
       className: publishDisabled ? 'disabled' : null,
@@ -83,7 +84,7 @@ DradisDatatable.prototype.updateRecordState = function (newState, canPublish) {
   var api = this;
 
   return function () {
-    var $paths = $('[data-behavior~=datatable-paths]');
+    var $paths = $(this.table().node()).closest('[data-behavior~=datatable-paths]');
     var selectedRows = this.rows({ selected: true });
 
     $.ajax({

@@ -19,7 +19,8 @@
   <% if @sorted_evidence.any? %>
     <div data-behavior="datatable-paths"
         data-table-destroy-url="<%= multiple_destroy_project_node_evidence_index_path(@node.project, @node) %>"
-        data-table-close-console-url="<%= project_node_path(@node.project, @node, tab: "evidence-tab") %>">
+        data-table-close-console-url="<%= project_node_path(@node.project, @node, tab: "evidence-tab") %>"
+        data-table-state-url="<%= multiple_update_project_qa_node_evidence_index_path(@node.project, @node) %>">
       <%= render 'nodes/items_table/table',
                 columns: @evidence_columns,
                 items: @sorted_evidence %>
