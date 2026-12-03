@@ -10,13 +10,29 @@ describe 'upload requests' do
 
   after { FileUtils.rm_rf(Attachment.pwd.join(@uploads_node.id.to_s)) }
 
+  describe 'POST #create' do
+    let(:file) { fixture_file_upload(Rails.root.join('spec/fixtures/files/projects/with_v1_methodologies.xml')) }
+
+    it 'renders a console that starts the import' do
+      post project_upload_manager_path(@project), params: {
+        file: file,
+        uploader: 'Dradis::Plugins::Projects::Upload::Template'
+      }, as: :turbo_stream
+
+      expect(response.media_type).to eq Mime[:turbo_stream]
+      expect(response.body).to include('data-upload-target="console"')
+      expect(response.body).to include(project_upload_parse_path(@project))
+      # Read by the CSV plugin to open its column mapper
+      expect(response.body).to include('data-behavior="attachment"')
+    end
+  end
+
   describe 'POST #parse' do
     let(:uploader) { 'Dradis::Plugins::Projects::Upload::Template' }
     let(:state) { nil }
     let(:send_request) do
       post project_upload_parse_path(@project), params: {
         file: 'temp',
-        format: :js,
         state: state,
         uploader: uploader
       }
@@ -78,7 +94,7 @@ describe 'upload requests' do
 
         def final_state
           broadcasts = capture_turbo_stream_broadcasts(ConsoleLogger.stream_name(item_id)) do
-            post project_upload_parse_path(@project), params: { file: 'temp', format: :js, item_id: item_id, uploader: uploader }
+            post project_upload_parse_path(@project), params: { file: 'temp', item_id: item_id, uploader: uploader }
           end
           broadcasts.last.at_css('[data-state]')['data-state']
         end

@@ -11,14 +11,14 @@
   </ol>
 <% end %>
 
-<div class="row p-0">
+<div class="row p-0" data-controller="upload">
   <div class="col-lg-6 col-xl-5 mb-4">
     <div class="content-container mb-0 h-100">
       <h4 class="header-underline">Upload Output Files</h4>
       <p class="mt-4">Use the form below to upload output files from other tools.</p>
 
       <div class="mt-4">
-        <%= form_tag project_upload_manager_path(current_project, format: :js), multipart: true, data: { behavior: 'new-upload', parse_url: project_upload_parse_path(current_project) } do %>
+        <%= form_tag project_upload_manager_path(current_project), multipart: true, data: { upload_target: 'form' } do %>
           <div class="mb-5 mt-4 pt-2">
             <%= label_tag :uploader do %>
               <h5>1. Tool you are uploading output from</h5>
@@ -36,19 +36,16 @@
               <h5>3. Upload tool output file</h5>
             <% end %>
             <div>
-              <label class="visually-hidden" data-behavior="file-label">Choose file</label>
-              <%= file_field_tag 'file', class: 'form-control', data: { behavior: 'file-input' } %>
-              <%= hidden_field_tag 'item_id', nil, id: false, data: { behavior: 'item-id' } %>
-              <%= hidden_field_tag 'attachment', nil, id: false, data: { behavior: 'attachment' } %>
-              <%= hidden_field_tag 'format', 'js' %>
+              <label class="visually-hidden" data-upload-target="label">Choose file</label>
+              <%= file_field_tag 'file', class: 'form-control', data: { action: 'change->upload#submit' } %>
             </div>
           </div>
         <% end %>
 
         <p>Upload progress:</p>
         <div class="progress mb-2">
-          <div class="progress-bar progress-bar-striped" data-behavior="progress-bar">
-            <div class="percent" data-behavior="percent">0%</div>
+          <div class="progress-bar progress-bar-striped" data-upload-target="bar">
+            <div class="percent" data-upload-target="percent">0%</div>
           </div>
         </div>
 
@@ -60,11 +57,11 @@
     <div class="content-container mb-0 h-100">
       <h4 class="header-underline">Output console</h4>
       <p class="mb-0">
-        <span data-behavior="filename">No file uploaded yet</span>
-        <span data-behavior="filesize"></span>
-        <span class="d-none" data-behavior="spinner"><%= image_tag 'loading.gif', alt: 'loading spinner' %></span>
+        <span data-upload-target="filename">No file uploaded yet</span>
+        <span data-upload-target="filesize" id="upload_filesize"></span>
+        <span class="d-none" data-upload-target="spinner"><%= image_tag 'loading.gif', alt: 'loading spinner' %></span>
       </p>
-      <div data-behavior="upload-console">
+      <div id="upload_console">
         <%= render 'consoles/console' %>
       </div>
     </div>
