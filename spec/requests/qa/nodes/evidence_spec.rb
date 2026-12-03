@@ -40,6 +40,16 @@ describe 'Node evidence state updates' do
     expect(events).to be_empty
   end
 
+  it 'rejects an invalid state' do
+    patch multiple_update_project_qa_node_evidence_index_path(current_project, node), params: {
+      ids: [evidence.id], state: 'unknown'
+    }
+
+    expect(response).to redirect_to(project_node_path(current_project, node, tab: 'evidence-tab'))
+    expect(evidence.reload).to be_draft
+    expect(events).to be_empty
+  end
+
   it 'does not publish when the user is not a reviewer' do
     allow_any_instance_of(Project).to receive(:reviewers).and_return(User.where(id: create(:user).id))
 
