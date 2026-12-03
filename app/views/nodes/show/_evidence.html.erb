@@ -22,10 +22,8 @@
         data-table-close-console-url="<%= project_node_path(@node.project, @node, tab: "evidence-tab") %>"
         data-table-state-url="<%= multiple_update_project_qa_node_evidence_index_path(@node.project, @node) %>">
       <%= render 'nodes/items_table/table',
-                can_publish: can?(:publish, current_project),
                 columns: @evidence_columns,
-                items: @sorted_evidence,
-                state_icons: state_icons %>
+                items: @sorted_evidence %>
     </div>
   <% else %>
     <%= render 'shared/empty_state',

@@ -4,11 +4,11 @@
 <div class="table-wrapper">
   <table class="table table-striped"
     data-behavior="dradis-datatable"
-    data-can-publish="<%= local_assigns[:can_publish] %>"
+    data-can-publish="<%= can?(:publish, current_project) %>"
     data-default-columns="<%= default_columns.to_json %>"
     data-item-name="<%= class_name %>"
     data-local-storage-key="project.ce.<%= dom_id(current_project) %>.<%= class_name.pluralize %>_datatable"
-    data-state-icons="<%= local_assigns[:state_icons]&.to_json %>"
+    data-state-icons="<%= state_icons.to_json %>"
     >
     <% cache ["#{dom_class(items.first).pluralize}-table", columns, items.map(&:id), items.map(&:updated_at).map(&:to_i).sort.last] do %>
       <thead>
