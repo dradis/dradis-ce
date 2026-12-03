@@ -5,6 +5,8 @@
   - Tabs: remember the last selected tab when revisiting a view
   - [entity]:
     - [future tense verb] [feature]
+  - Show don't gate:
+    - Gateway
   - Upgraded gems:
     - msgpack, sanitize, websocket-driver
   - Bugs fixes:
