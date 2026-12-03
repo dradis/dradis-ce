@@ -23,6 +23,7 @@ class UploadJob < ApplicationJob
     # Importers return false to reject a file; nil or anything else is success
     if importer.import(file: file) == false
       logger.fail!
+      tracker.update_state(state: :failed, message: 'The importer rejected the file.')
     else
       logger.complete!
     end

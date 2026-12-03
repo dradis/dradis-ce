@@ -37,10 +37,11 @@ describe UploadJob do
     expect(final_state { perform }).to eq 'completed'
   end
 
-  it 'broadcasts the failed state when the importer rejects the file' do
+  it 'broadcasts the failed state and marks the job failed when the importer rejects the file' do
     allow(importer).to receive(:import).and_return(false)
 
     expect(final_state { perform }).to eq 'failed'
+    expect(tracker).to have_received(:update_state).with(state: :failed, message: 'The importer rejected the file.')
   end
 
   it 'broadcasts the failed state when the import raises' do
