@@ -140,6 +140,10 @@ Rails.application.routes.draw do
       resources :issues, only: [:edit, :index, :show, :update], concerns: [:multiple_update, :previewable] do
         resources :evidence, only: [:edit, :index, :show, :update], controller: 'issues/evidence', concerns: [:multiple_update, :previewable]
       end
+
+      resources :nodes, only: [] do
+        resources :evidence, only: [], concerns: :multiple_update, controller: 'nodes/evidence'
+      end
     end
 
     get 'search' => 'search#index'
