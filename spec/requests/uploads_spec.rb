@@ -25,6 +25,14 @@ describe 'upload requests' do
       # Read by the CSV plugin to open its column mapper
       expect(response.body).to include('data-behavior="attachment"')
     end
+
+    it 'rejects a request without a file' do
+      post project_upload_manager_path(@project), params: {
+        uploader: 'Dradis::Plugins::Projects::Upload::Template'
+      }, as: :turbo_stream
+
+      expect(response).to have_http_status(:unprocessable_entity)
+    end
   end
 
   describe 'POST #parse' do

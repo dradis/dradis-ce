@@ -11,7 +11,7 @@ import { Turbo } from '@hotwired/turbo-rails'
 export default class extends Controller {
   static targets = [
     'bar', 'console', 'failedLine', 'failedStatus', 'filename', 'filesize',
-    'form', 'label', 'percent', 'spinner'
+    'form', 'label', 'output', 'percent', 'spinner', 'uploadFailed'
   ]
 
   consoleTargetConnected() {
@@ -63,11 +63,15 @@ export default class extends Controller {
   }
 
   submit({ target }) {
+    // Clearing the file input fires change too
+    if (!target.files.length) return
+
     const fileName = target.value.split('\\').pop()
     this.filenameTarget.textContent = fileName
     this.labelTarget.textContent = fileName
     this.filesizeTarget.textContent = ''
     this.spinnerTarget.classList.remove('d-none')
+    this.barTarget.classList.remove('bg-danger', 'bg-success')
     this.barTarget.classList.add('bg-primary')
     this.setProgress(0)
 
@@ -77,8 +81,11 @@ export default class extends Controller {
     request.upload.addEventListener('progress', ({ loaded, total }) => {
       this.setProgress(Math.ceil((loaded / total) * 100))
     })
+    request.addEventListener('error', () => this.uploadFailed())
     request.addEventListener('load', () => {
-      if (request.status !== 200) return
+      // Errors and redirects (which XHR follows to a full HTML page) aren't streams
+      const isStream = request.getResponseHeader('Content-Type')?.startsWith('text/vnd.turbo-stream.html')
+      if (request.status !== 200 || !isStream) return this.uploadFailed()
 
       Turbo.renderStreamMessage(request.responseText)
       this.spinnerTarget.classList.add('d-none')
@@ -86,5 +93,11 @@ export default class extends Controller {
       this.setProgress(100)
     })
     request.send(new FormData(this.formTarget))
+  }
+
+  uploadFailed() {
+    this.spinnerTarget.classList.add('d-none')
+    this.barTarget.classList.replace('bg-primary', 'bg-danger')
+    this.outputTarget.replaceChildren(this.uploadFailedTarget.content.cloneNode(true))
   }
 }

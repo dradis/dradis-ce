@@ -19,6 +19,8 @@ class UploadController < AuthenticatedController
   # TODO: this would overwrite an existing file with the same name.
   # See AttachmentsController#create
   def create
+    return head :unprocessable_entity if upload_params[:file].blank?
+
     filename = CGI::escape upload_params[:file].original_filename
     # add the file as an attachment
     @attachment = Attachment.new(filename, node_id: current_project.plugin_uploads_node.id)

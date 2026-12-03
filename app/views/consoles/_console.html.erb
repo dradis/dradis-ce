@@ -1,4 +1,4 @@
-<%# locals: (state: :idle, uid: nil) %>
+<%# locals: (message: nil, state: :idle, uid: nil) %>
 <div class="console" data-controller="console">
   <%= turbo_stream_from ConsoleLogger.stream_name(uid), data: { console_target: 'source' } if uid %>
 
@@ -21,5 +21,6 @@
     <% if state.to_sym == :idle %>
       <p class="console-placeholder">Output will appear here once the job starts.</p>
     <% end %>
+    <%= render 'consoles/line', text: message if message %>
   <% end %>
 </div>

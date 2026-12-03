@@ -61,9 +61,12 @@
         <span data-upload-target="filesize" id="upload_filesize"></span>
         <span class="d-none" data-upload-target="spinner"><%= image_tag 'loading.gif', alt: 'loading spinner' %></span>
       </p>
-      <div id="upload_console">
+      <div data-upload-target="output" id="upload_console">
         <%= render 'consoles/console' %>
       </div>
+      <template data-upload-target="uploadFailed">
+        <%= render 'consoles/console', message: 'The file could not be uploaded. Please try again, or check the server logs.', state: :failed %>
+      </template>
     </div>
   </div>
 </div>
