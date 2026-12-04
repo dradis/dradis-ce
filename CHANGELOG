@@ -4,6 +4,7 @@
   - Methodologies: show task counts and last update, and tidy up the board layout
   - Tables: add per-column filters, shown with a Filters toggle next to Columns
   - Tabs: remember the last selected tab when revisiting a view
+  - Upload: show the import's output live, with a clear working, complete or failed status
   - [entity]:
     - [future tense verb] [feature]
   - Upgraded gems:
