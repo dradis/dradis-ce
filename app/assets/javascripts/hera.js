@@ -31,14 +31,6 @@
 //= require hera/modules/rtp_validation
 //= require hera/modules/subscriptions
 
-//= require hera/modules/datatable/main
-//= require hera/modules/datatable/checkbox
-//= require hera/modules/datatable/delete
-//= require hera/modules/datatable/merge
-//= require hera/modules/datatable/state
-//= require hera/modules/datatable/tag
-//= require hera/modules/datatable/validate
-
 //= require hera/vendor/jquery.breadcrumbs
 //= require hera/vendor/jquery.treemodal
 //= require hera/vendor/jquery.treenav
