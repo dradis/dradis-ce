@@ -9,13 +9,7 @@ module EventPublisher
   #
   # Returns nil
   def publish_event(name, payload)
-    ActiveSupport::Notifications.instrument(
-      name,
-      payload.merge(
-        event_id: payload[:event_id].presence || SecureRandom.uuid,
-        occurred_at: payload[:occurred_at].presence || Time.current.utc.iso8601(6)
-      ).merge(event_action_payload)
-    )
+    ActiveSupport::Notifications.instrument(name, event_payload(payload))
   end
 
   def event_action_payload
@@ -27,5 +21,16 @@ module EventPublisher
         name: current_user.name
       }
     }
+  end
+
+  private
+
+  def event_payload(payload)
+    occurrence = {
+      event_id: payload[:event_id].presence || SecureRandom.uuid,
+      occurred_at: payload[:occurred_at].presence || Time.current.utc.iso8601(6)
+    }
+
+    payload.merge(event_action_payload, occurrence)
   end
 end
