@@ -1,10 +1,14 @@
 require 'rails_helper'
 
 describe 'Restoring project files' do
+  include Warden::Test::Helpers
+
   before do
     login_to_project_as_user
     login_as(@logged_in_as) # the console's ActionCable connection needs a real Warden session
   end
+
+  after { Warden.test_reset! }
 
   context 'with v1 methodologies data' do
     before do
