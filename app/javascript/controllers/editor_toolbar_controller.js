@@ -75,7 +75,6 @@ export default class extends Controller {
   }
 
   addUploader() {
-    var that = this;
     this.$fileField = $(
       '<input type="file" name="editor-toolbar-' +
         Math.random().toString(36) +
@@ -83,48 +82,48 @@ export default class extends Controller {
     );
     this.$editorToolbar.append(this.$fileField);
 
-    this.$fileField.bind('change', function (e) {
-      $(that.opts.uploader).fileupload('add', {
-        files: this.files,
-        $textarea: that.$target,
+    this.$fileField.bind('change', (e) => {
+      $(this.opts.uploader).fileupload('add', {
+        files: e.currentTarget.files,
+        $textarea: this.$target,
       });
 
       // Clear the $fileField so it never submit unexpected filedata
-      $(this).val('');
+      $(e.currentTarget).val('');
     });
   }
 
   behaviors() {
-    var that = this;
-
-    this.$target.on('click change keyup select', function () {
-      that.updateSelectionButtons();
-      that.updateCodeBlockButtons();
+    this.$target.on('click change keyup select', () => {
+      this.updateSelectionButtons();
+      this.updateCodeBlockButtons();
     });
 
     // Handler for setting the correct textarea height on keyboard input, on focus,
     // when focus is lost, or when content is inserted programmatically
-    this.$target.on('blur focus textchange input', this.setHeight);
+    this.$target.on('blur focus textchange input', (e) => this.setHeight(e));
 
     // Handler for setting the correct textarea heights on load (for current values)
-    this.$target.each(this.setHeight);
+    this.setHeight();
 
     // when a toolbar button is clicked
-    this.$editorToolbar.find('[data-btn]').click(function () {
-      if ($(this).is('[data-btn~=image')) {
-        that.$fileField.click();
-      } else {
-        const cursorInfo = that.cursorInfo();
-        const affix = that.affixesLibrary($(this).data('btn'), cursorInfo.text);
+    this.$editorToolbar.find('[data-btn]').click((e) => {
+      const $button = $(e.currentTarget);
 
-        that.injectSyntax(affix);
+      if ($button.is('[data-btn~=image')) {
+        this.$fileField.click();
+      } else {
+        const cursorInfo = this.cursorInfo();
+        const affix = this.affixesLibrary($button.data('btn'), cursorInfo.text);
+
+        this.injectSyntax(affix);
       }
     });
 
     // keyboard shortcuts
-    this.$target.keydown(function (e) {
-      var key = e.which || e.keyCode, // for cross-browser compatibility
-        selector;
+    this.$target.keydown((e) => {
+      const key = e.which || e.keyCode; // for cross-browser compatibility
+      let selector;
 
       if (e.metaKey || e.ctrlKey) {
         switch (key) {
@@ -141,16 +140,16 @@ export default class extends Controller {
 
         if (selector !== undefined) {
           e.preventDefault();
-          that.$editorToolbar.find(selector).click();
+          this.$editorToolbar.find(selector).click();
         }
       }
     });
 
     // toolbar sticky positioning
-    this.$target.on('focus', function () {
-      window.lastActiveEditor = that;
+    this.$target.on('focus', (e) => {
+      window.lastActiveEditor = this;
 
-      const $inputElement = $(this),
+      const $inputElement = $(e.currentTarget),
         $toolbarElement = $inputElement.parent().prev(),
         $editorField = $inputElement.parents('[data-behavior~=editor-field]'),
         inputMinHeightForStickyToolbar = 40,
@@ -167,9 +166,9 @@ export default class extends Controller {
       }
 
       // adjust position on scroll to make toolbar always appear at the top of the textarea
-      that.scrollListener?.abort();
-      that.scrollListener = new AbortController();
-      window.addEventListener('scroll', function () {
+      this.scrollListener?.abort();
+      this.scrollListener = new AbortController();
+      window.addEventListener('scroll', () => {
         const parentOffsetTop = $editorField.offset().top;
 
         // keep toolbar at the top of text area when scrolling
@@ -182,12 +181,12 @@ export default class extends Controller {
           // reset the toolbar to the default position and appearance
           $editorField.removeClass('sticky-toolbar');
         }
-      }, { signal: that.scrollListener.signal });
+      }, { signal: this.scrollListener.signal });
     });
 
     // reset position and hide toolbar once focus is lost
-    this.$target.on('blur', function () {
-      const $toolbarElement = $(this).parent().prev();
+    this.$target.on('blur', (e) => {
+      const $toolbarElement = $(e.currentTarget).parent().prev();
 
       $toolbarElement.css({ opacity: 0, visibility: 'hidden' });
     });
@@ -271,15 +270,15 @@ export default class extends Controller {
     ];
 
     if (
-      e.originalEvent !== undefined &&
+      e?.originalEvent !== undefined &&
       shrinkEvents.includes(e.originalEvent.inputType)
     ) {
       // shrink the text area when content is being removed
-      $(this).css({ height: '1px' });
+      this.$target.css({ height: '1px' });
     }
 
     // expand the textarea to fix the content
-    $(this).css({ height: this.scrollHeight + 2 });
+    this.$target.css({ height: this.element.scrollHeight + 2 });
   }
 
   // Splices the content where it needs to go in the textarea
@@ -296,15 +295,15 @@ export default class extends Controller {
   }
 
   setCursor(affix, cursorInfo) {
-    var adjustedPrefixLength =
-        affix.prefix.length * affix.selection.split('\n').length,
-      adjustedSuffixLength =
-        affix.suffix.length * affix.selection.split('\n').length;
+    const adjustedPrefixLength =
+      affix.prefix.length * affix.selection.split('\n').length;
+    const adjustedSuffixLength =
+      affix.suffix.length * affix.selection.split('\n').length;
 
     // post-injection cursor location
     if (cursorInfo.hasSelection()) {
       // text was selected, place cursor after the injected string
-      var position =
+      const position =
         adjustedPrefixLength + cursorInfo.end + adjustedSuffixLength;
       this.$target[0].setSelectionRange(position, position);
     } else {
@@ -331,10 +330,10 @@ export default class extends Controller {
   }
 
   insertImagePlaceholder(index, file) {
-    var affix = this.affixesLibrary('image-placeholder', file.name);
+    const affix = this.affixesLibrary('image-placeholder', file.name);
     this.insert(affix.asString());
 
-    var position =
+    const position =
       this.$target.val().indexOf(affix.asString()) + affix.asString().length;
 
     this.$target.focus();
@@ -552,21 +551,21 @@ class Affix {
   }
 
   withSelection() {
-    var lines = this.selection.split('\n');
+    let lines = this.selection.split('\n');
 
     lines = lines.reduce(
-      function (text, selection, index) {
+      (text, selection, index) => {
         return index == 0
           ? this.wrapped(selection)
           : text + '\n' + this.wrapped(selection);
-      }.bind(this),
+      },
       '',
     );
 
     // Account for accidental empty line selections before/after a group
-    var wordSplit = this.selection.split(' '),
-      first = wordSplit[0],
-      last = wordSplit[this.selection.length - 1];
+    const wordSplit = this.selection.split(' ');
+    const first = wordSplit[0];
+    const last = wordSplit[this.selection.length - 1];
     if (first == '\n') lines.unshift(first);
     if (last == '\n') lines.push(last);
 
