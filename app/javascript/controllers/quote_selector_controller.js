@@ -3,9 +3,9 @@ import { Controller } from '@hotwired/stimulus'
 const BUTTON_SELECTOR = '[data-behavior~=selection-quote-button]'
 const QUOTEABLE_SELECTOR = '[data-behavior~=content-textile]'
 
-// Psuedo element downward chevron under quote button
+// Pseudo-element downward chevron under quote button
 const CHEVRON_OFFSET_Y = 8
-// Psuedo element downward chevron left offset from button left side
+// Pseudo-element downward chevron left offset from button left side
 const CHEVRON_OFFSET_X = 15
 
 export default class extends Controller {
