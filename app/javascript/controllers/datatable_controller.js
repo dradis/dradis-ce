@@ -1,5 +1,6 @@
 import { Controller } from '@hotwired/stimulus'
 import checkbox from 'datatable/checkbox'
+import columnFilters from 'datatable/column_filters'
 import bulkDelete from 'datatable/delete'
 import merge from 'datatable/merge'
 import state from 'datatable/state'
@@ -44,6 +45,8 @@ class DradisDatatable {
         }
       });
     }
+
+    this.buildColumnFilters();
 
     this.dataTable = this.$table.DataTable({
       autoWidth: false,
@@ -109,6 +112,15 @@ class DradisDatatable {
             className: 'btn',
             columns: columnVisibleIndexes,
           },
+          {
+            action: () => this.setColumnFiltersVisibility(this.$columnFilters.hasClass('d-none')),
+            attr: {
+              'aria-pressed': false,
+            },
+            name: 'columnFiltersBtn',
+            text: '<i class="fa-solid fa-filter me-1 fa-fw"></i>Filters: Off',
+            titleAttr: 'Filter rows by column',
+          },
         ],
       },
       columnDefs: [
@@ -140,6 +152,8 @@ class DradisDatatable {
         [25, 50, 100, -1],
         ['25', '50', '100', 'All'],
       ],
+      // Keep sorting on the headings row, not the column filters row below it
+      orderCellsTop: true,
       pageLength: 25,
       stateSave: true,
       stateDuration: 0, // https://datatables.net/reference/option/stateDuration#Default
@@ -179,6 +193,7 @@ class DradisDatatable {
 
   behaviors() {
     this.setupCheckboxListeners();
+    this.setupColumnFilters();
     this.setupMergeButtonToggle();
     this.setupTagButtonToggle();
     this.setupBulkDeleteButtonToggle();
@@ -237,6 +252,7 @@ class DradisDatatable {
     // Select clears selected rows during teardown, after Buttons removes its controls.
     this.dataTable.rows({ selected: true }).deselect();
     this.dataTable.destroy();
+    this.$columnFilters.remove();
   }
 
   // Compares the saved column headers with the page, so new columns start hidden
@@ -272,6 +288,7 @@ class DradisDatatable {
 }
 
 checkbox(DradisDatatable)
+columnFilters(DradisDatatable)
 bulkDelete(DradisDatatable)
 merge(DradisDatatable)
 state(DradisDatatable)
@@ -289,6 +306,7 @@ export default class extends Controller {
         cell.parentElement.classList.remove('selected')
         cell.parentElement.removeAttribute('aria-selected')
       })
+      this.element.querySelector('[data-behavior~=column-filters]')?.remove()
       wrapper.replaceWith(this.element)
     }
     this.datatable = new DradisDatatable(this.element)
