@@ -1,19 +1,29 @@
 import { Controller } from '@hotwired/stimulus'
 
-class EditorToolbar {
-  constructor($target, opts) {
-    if (!$target.is('textarea')) {
+export default class extends Controller {
+  static values = { buttons: String, uploader: String }
+
+  connect() {
+    // Set up after Textile, as before. Textile moves its source textarea,
+    // which connects this controller again.
+    if (this.element.matches('[data-controller~=textile]') && !$(this.element).data('plugin_textile')) return
+
+    if (!this.element.matches('textarea')) {
       console.log("Can't initialize a rich toolbar on anything but a textarea");
       return;
     }
 
-    // Only ever add a toolbar to a textarea once
-    if ($target.data('editorToolbar') !== undefined) {
+    // Only ever add a toolbar to a textarea once. Wrapping the textarea
+    // connects this controller again.
+    if ($(this.element).data('editorToolbar') !== undefined) {
       return;
     }
 
-    this.$target = $target;
-    this.opts = opts;
+    this.$target = $(this.element);
+    this.opts = {
+      include: this.buttonsValue.split(' '),
+      uploader: this.hasUploaderValue ? this.uploaderValue : undefined,
+    };
 
     if (
       this.opts.include.includes('image') &&
@@ -57,7 +67,10 @@ class EditorToolbar {
     this.behaviors();
   }
 
-  destroy() {
+  disconnect() {
+    // Wrapping a textarea makes Stimulus disconnect and reconnect it.
+    if (this.element.isConnected && this.element.matches('[data-controller~=editor-toolbar]')) return
+
     this.scrollListener?.abort();
   }
 
@@ -101,8 +114,8 @@ class EditorToolbar {
       if ($(this).is('[data-btn~=image')) {
         that.$fileField.click();
       } else {
-        var cursorInfo = that.$target.cursorInfo(),
-          affix = that.affixesLibrary($(this).data('btn'), cursorInfo.text);
+        const cursorInfo = that.cursorInfo();
+        const affix = that.affixesLibrary($(this).data('btn'), cursorInfo.text);
 
         that.injectSyntax(affix);
       }
@@ -199,7 +212,7 @@ class EditorToolbar {
   updateCodeBlockButtons() {
     const codeBlockButtons = '[data-btn~=highlight]';
     const $buttons = this.$editorField.find(codeBlockButtons);
-    const cursorInfo = this.$target.cursorInfo();
+    const cursorInfo = this.cursorInfo();
     const lines = this.$target.val().split('\n');
     const newlineLength = 1;
     const blockLevelPattern = /^(bc\.\.?|bq\.\.?|p\.|#|\*)/;
@@ -243,6 +256,11 @@ class EditorToolbar {
     $buttons.addClass('disabled');
   }
 
+  cursorInfo() {
+    const { selectionEnd, selectionStart, value } = this.element;
+    return new CursorInfo(selectionStart, selectionEnd, value.substring(selectionStart, selectionEnd));
+  }
+
   setHeight(e) {
     const shrinkEvents = [
       'deleteContentForward',
@@ -267,8 +285,8 @@ class EditorToolbar {
   // Splices the content where it needs to go in the textarea
   // vs injectSyntax() which takes an Affix and manages pre/post cursor positioning
   insert(text) {
-    var cursorInfo = this.$target.cursorInfo(),
-      elementText = this.$target.val();
+    const cursorInfo = this.cursorInfo();
+    const elementText = this.$target.val();
 
     this.$target.val(
       elementText.slice(0, cursorInfo.start) +
@@ -303,7 +321,7 @@ class EditorToolbar {
   // Triggers the textchange event for rendering and local cache updating.
   injectSyntax(affix) {
     this.$target.focus(); // bring focus back to $target from the toolbar
-    var cursorInfo = this.$target.cursorInfo(); // Save the original position
+    const cursorInfo = this.cursorInfo(); // Save the original position
 
     this.insert(affix.asString());
     this.setCursor(affix, cursorInfo);
@@ -583,38 +601,5 @@ class CursorInfo {
 
   hasSelection() {
     return !(this.start == this.end);
-  }
-}
-
-$.fn.cursorInfo = function () {
-  return this.map(function () {
-    var startIndex = this.selectionStart,
-      endIndex = this.selectionEnd,
-      selectedText = $(this).val().substring(startIndex, endIndex);
-
-    return new CursorInfo(startIndex, endIndex, selectedText);
-  })[0];
-};
-
-export default class extends Controller {
-  static values = { buttons: String, uploader: String }
-
-  connect() {
-    // Set up after Textile, as before. Textile moves its source textarea,
-    // which connects this controller again.
-    if (this.element.matches('[data-controller~=textile]') && !$(this.element).data('plugin_textile')) return
-
-    this.toolbar ??= new EditorToolbar($(this.element), {
-      include: this.buttonsValue.split(' '),
-      uploader: this.hasUploaderValue ? this.uploaderValue : undefined,
-    })
-  }
-
-  disconnect() {
-    // Wrapping a textarea makes Stimulus disconnect and reconnect it.
-    if (this.element.isConnected && this.element.matches('[data-controller~=editor-toolbar]')) return
-
-    this.toolbar?.destroy()
-    this.toolbar = null
   }
 }
