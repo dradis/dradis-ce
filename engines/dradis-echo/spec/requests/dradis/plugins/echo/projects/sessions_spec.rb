@@ -47,6 +47,8 @@ describe 'Echo sessions' do
       expect(session.user).to eq(user)
       expect(session.record).to eq(issue)
       expect(session).to be_reply_pending
+      expect(JSON.parse(session.initial_input.delete_prefix("Record context:\n")))
+        .to include('content' => issue.content)
 
       message = session.messages.first
       expect(message.role).to eq('user')

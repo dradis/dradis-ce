@@ -1,6 +1,7 @@
 module Dradis::Plugins::Echo
   class ReplyJob < ApplicationJob
     queue_as :dradis_project
+    discard_on ActiveJob::DeserializationError
 
     # How often, at most, to touch the streaming message so Session's stuck-
     # generation reclaim can tell a live-but-slow stream from a dead one without
