@@ -8,7 +8,7 @@
   - [entity]:
     - [future tense verb] [feature]
   - Upgraded gems:
-    - msgpack, sanitize, websocket-driver
+    - msgpack, rack, sanitize, websocket-driver
   - Bugs fixes:
     - Alerts: tone down alerts in dark mode and keep their links readable
     - Uploads: report failed background uploads as failed in the API
