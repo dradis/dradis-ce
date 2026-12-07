@@ -1,6 +1,8 @@
 module EventPublisher
   # Fires an event using ActiveSupport::Notifications and passes the payload,
-  # action, and user as the event payloads.
+  # action, user, and occurrence metadata as the event payloads.
+  # Retain event_id and occurred_at when replaying an occurrence; a call without
+  # them publishes a new occurrence. Delivery retries should reuse this payload.
   #
   # name: String. Name of the event
   # payload: Hash. Payload to publish along with the event
@@ -9,7 +11,10 @@ module EventPublisher
   def publish_event(name, payload)
     ActiveSupport::Notifications.instrument(
       name,
-      payload.merge(event_action_payload)
+      payload.merge(
+        event_id: payload[:event_id].presence || SecureRandom.uuid,
+        occurred_at: payload[:occurred_at].presence || Time.current.utc.iso8601(6)
+      ).merge(event_action_payload)
     )
   end
 
