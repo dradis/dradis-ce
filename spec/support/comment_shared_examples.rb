@@ -70,6 +70,25 @@ shared_examples 'a page with a comments feed' do |commentable_factory|
           content = page.find_field('comment[content]').value
           expect(content).to eq 'test comment'
         end
+
+        it 'restores the draft after a Turbo stream replaces the form' do
+          fill_in 'comment[content]', with: 'test comment draft'
+
+          page.execute_script <<~JS
+            const form = document.querySelector('form[data-behavior~=add-comment]')
+            form.id = 'comment-form-stream-test'
+            const replacement = form.cloneNode(true)
+            replacement.dataset.streamTest = ''
+            replacement.querySelector('textarea').textContent = ''
+            Turbo.renderStreamMessage(
+              `<turbo-stream action="replace" target="${form.id}"><template>${replacement.outerHTML}</template></turbo-stream>`
+            )
+          JS
+
+          within 'form[data-stream-test]' do
+            expect(page).to have_field('comment[content]', with: 'test comment draft')
+          end
+        end
       end
 
       context 'when comment is saved' do
