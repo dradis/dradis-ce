@@ -1,7 +1,14 @@
 require 'rails_helper'
 
 describe 'Restoring project files' do
-  before { login_to_project_as_user }
+  include Warden::Test::Helpers
+
+  before do
+    login_to_project_as_user
+    login_as(@logged_in_as) # the console's ActionCable connection needs a real Warden session
+  end
+
+  after { Warden.test_reset! }
 
   context 'with v1 methodologies data' do
     before do
@@ -20,7 +27,7 @@ describe 'Restoring project files' do
         disabled: false
 
       expect(page).to have_text('Processing V1 Methodologies...', wait: 120)
-      expect(page).to have_text('Worker process completed', wait: 120)
+      expect(page).to have_text('Complete.', wait: 120)
 
       expect(current_project.boards.count).to eq 1
       expect(current_project.boards.first.name).to eq 'OWASPv4 Methodology'
