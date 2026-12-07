@@ -233,11 +233,7 @@ document.addEventListener('turbo:load', function () {
       const targetElement = document.getElementById(
         streamElement.getAttribute('target')
       );
-      if (!targetElement) return;
-      // Console lines are plain text; re-initializing on every line slows long jobs
-      if (targetElement.matches('[data-console-target~=lines]')) return;
-
-      initBehaviors(targetElement);
+      if (targetElement) initBehaviors(targetElement);
     };
   });
 

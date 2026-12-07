@@ -10,8 +10,8 @@ import { Turbo } from '@hotwired/turbo-rails'
 // is listening, so it can't miss the final status.
 export default class extends Controller {
   static targets = [
-    'bar', 'console', 'failedLine', 'failedStatus', 'filename', 'filesize',
-    'form', 'label', 'output', 'percent', 'spinner', 'uploadFailed'
+    'bar', 'console', 'failed', 'filename', 'filesize', 'form', 'label',
+    'output', 'percent', 'spinner'
   ]
 
   consoleTargetConnected() {
@@ -37,11 +37,9 @@ export default class extends Controller {
   }
 
   showFailed() {
-    const status = this.consoleTarget.querySelector('[data-console-target~=status]')
-    if (status.dataset.state !== 'running') return
-
-    this.consoleTarget.querySelector('[data-console-target~=lines]').append(this.failedLineTarget.content.cloneNode(true))
-    status.replaceWith(this.failedStatusTarget.content.cloneNode(true))
+    this.spinnerTarget.classList.add('d-none')
+    this.barTarget.classList.replace('bg-primary', 'bg-danger')
+    this.outputTarget.replaceChildren(this.failedTarget.content.cloneNode(true))
   }
 
   async start() {
@@ -50,23 +48,27 @@ export default class extends Controller {
     clearTimeout(this.timeout)
 
     const { params, url } = this.consoleTarget.dataset
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content
     try {
       const response = await fetch(url, {
         body: new URLSearchParams(JSON.parse(params)),
-        headers: { 'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.content },
+        headers: { 'X-CSRF-Token': csrfToken },
         method: 'POST'
       })
-      if (!response.ok || response.redirected) this.showFailed()
+      if (response.ok && !response.redirected) return
     } catch {
-      this.showFailed()
+      // Network errors fall through to the failed console below
     }
+
+    // An inline import may already have reported its final state
+    if (!this.consoleTarget.querySelector('[data-state=completed], [data-state=failed]')) this.showFailed()
   }
 
   submit({ target }) {
     // Clearing the file input fires change too
     if (!target.files.length) return
 
-    const fileName = target.value.split('\\').pop()
+    const fileName = target.files[0].name
     this.filenameTarget.textContent = fileName
     this.labelTarget.textContent = fileName
     this.filesizeTarget.textContent = ''
@@ -81,11 +83,11 @@ export default class extends Controller {
     request.upload.addEventListener('progress', ({ loaded, total }) => {
       this.setProgress(Math.ceil((loaded / total) * 100))
     })
-    request.addEventListener('error', () => this.uploadFailed())
+    request.addEventListener('error', () => this.showFailed())
     request.addEventListener('load', () => {
       // Errors and redirects (which XHR follows to a full HTML page) aren't streams
       const isStream = request.getResponseHeader('Content-Type')?.startsWith('text/vnd.turbo-stream.html')
-      if (request.status !== 200 || !isStream) return this.uploadFailed()
+      if (request.status !== 200 || !isStream) return this.showFailed()
 
       Turbo.renderStreamMessage(request.responseText)
       this.spinnerTarget.classList.add('d-none')
@@ -93,11 +95,5 @@ export default class extends Controller {
       this.setProgress(100)
     })
     request.send(new FormData(this.formTarget))
-  }
-
-  uploadFailed() {
-    this.spinnerTarget.classList.add('d-none')
-    this.barTarget.classList.replace('bg-primary', 'bg-danger')
-    this.outputTarget.replaceChildren(this.uploadFailedTarget.content.cloneNode(true))
   }
 }

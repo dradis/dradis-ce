@@ -11,12 +11,5 @@
     <%= hidden_field_tag 'attachment', @attachment.filename, id: false, data: { behavior: 'attachment' } %>
 
     <%= render 'consoles/console', state: :running, uid: @item_id %>
-
-    <template data-upload-target="failedLine">
-      <%= render 'consoles/line', text: 'The import could not be started. Please try again, or check the server logs.' %>
-    </template>
-    <template data-upload-target="failedStatus">
-      <%= render 'consoles/status', state: :failed %>
-    </template>
   <% end %>
 <% end %>

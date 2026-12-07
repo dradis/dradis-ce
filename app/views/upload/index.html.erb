@@ -64,8 +64,8 @@
       <div data-upload-target="output" id="upload_console">
         <%= render 'consoles/console' %>
       </div>
-      <template data-upload-target="uploadFailed">
-        <%= render 'consoles/console', message: 'The file could not be uploaded. Please try again, or check the server logs.', state: :failed %>
+      <template data-upload-target="failed">
+        <%= render 'consoles/console', message: 'The file could not be imported. Please try again, or check the server logs.', state: :failed %>
       </template>
     </div>
   </div>
