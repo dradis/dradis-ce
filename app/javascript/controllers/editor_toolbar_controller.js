@@ -110,7 +110,7 @@ export default class extends Controller {
     this.$editorToolbar.find('[data-btn]').click((e) => {
       const $button = $(e.currentTarget);
 
-      if ($button.is('[data-btn~=image')) {
+      if ($button.is('[data-btn~=image]')) {
         this.$fileField.click();
       } else {
         const cursorInfo = this.cursorInfo();
