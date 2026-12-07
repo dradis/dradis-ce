@@ -39,6 +39,26 @@ describe 'Quote Text', js: true do
     expect(comment_box.value.lstrip).to start_with('bq. Text to quote')
   end
 
+  it 'shows Quote Text on the issue body when the selection ends in a comment' do
+    create(:comment, commentable: issue, content: 'Comment text')
+    visit project_issue_path(current_project, issue)
+    expect(page).to have_css('[data-behavior~=add-comment] [data-behavior~=editor-toolbar]', visible: :all)
+    expect(page).to have_css('[data-behavior~=selection-quote-button]', visible: :all)
+    expect(page).to have_no_css('[data-behavior~=liquid-spinner]:not(.d-none)')
+    body = find('[data-behavior~=content-textile] p', text: 'Text to quote')
+    comment = find('[data-behavior~=content-textile] p', text: 'Comment text')
+    body.execute_script(<<~JS, comment)
+      const range = document.createRange()
+      range.setStart(this.firstChild, 0)
+      range.setEnd(arguments[0].firstChild, arguments[0].firstChild.length)
+      window.getSelection().removeAllRanges()
+      window.getSelection().addRange(range)
+      this.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }))
+    JS
+
+    expect(body.find(:xpath, 'ancestor::div[contains(concat(" ", normalize-space(@data-behavior), " "), " content-textile ")]')).to have_css('[data-behavior~=selection-quote-button]:not(.d-none)', text: 'Quote Text')
+  end
+
   it 'does not offer Quote Text on the QA issue page' do
     visit project_qa_issue_path(current_project, issue)
     expect(page).to have_css('[data-behavior~=inline-threads-container]')
