@@ -4,6 +4,8 @@ export default class extends Controller {
   static values = { key: String }
 
   connect() {
+    if (!this.keyValue) { return }
+
     this.cancelled = false
     this.debounceTimer = 500
     this.submitted = false
@@ -28,11 +30,13 @@ export default class extends Controller {
   }
 
   disconnect() {
-    this.listeners.abort()
+    this.listeners?.abort()
     $(this.inputs).off('.localAutoSave')
   }
 
   clear() {
+    if (!this.keyValue) { return }
+
     this.cancelled = true
     localStorage.removeItem(this.keyValue)
   }
