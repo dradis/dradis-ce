@@ -27,8 +27,8 @@
   html: {
     id: 'add-evidences',
     data: {
-      behavior: 'local-auto-save',
-      auto_save_key: @auto_save_key
+      controller: 'local-auto-save',
+      local_auto_save_key_value: @auto_save_key
     }
   }
 ) do |f| %>
@@ -119,7 +119,7 @@
             <%= fields_for :evidence, Evidence.new do |sf| %>
               <%= render partial: 'qa/state_button', locals: { f: sf, record: sf.object } %>
             <% end %> or
-            <%= link_to 'Cancel', project_issue_path(current_project, @issue, tab: 'evidence-tab'), class: 'cancel-link', data: { behavior: 'clear-local-auto-save' } %>
+            <%= link_to 'Cancel', project_issue_path(current_project, @issue, tab: 'evidence-tab'), class: 'cancel-link', data: { action: 'local-auto-save#clear' } %>
           </div>
         </div>
       </div>

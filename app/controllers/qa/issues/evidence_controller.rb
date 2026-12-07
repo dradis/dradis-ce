@@ -24,6 +24,7 @@ class QA::Issues::EvidenceController < AuthenticatedController
   def show; end
 
   def edit
+    @auto_save_key = "evidence-#{@evidence.id}"
     @node = @evidence.node
     @form_preview_path = preview_project_qa_issue_evidence_path(current_project, @issue, @evidence)
   end

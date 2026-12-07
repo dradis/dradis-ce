@@ -34,7 +34,7 @@
       });
 
       if (
-        $('[data-behavior~=local-auto-save]').length &&
+        $('[data-controller~=local-auto-save]').length &&
         $(window).width() < this.desktopBreakpoint
       ) {
         if (this.storageKey == 'secondary-sidebar-expanded') {

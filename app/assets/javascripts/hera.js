@@ -15,7 +15,6 @@
 
 //= require cable
 
-//= require hera/modules/auto_save/local
 //= require hera/modules/charts
 //= require hera/modules/comments
 //= require hera/modules/console_updater
