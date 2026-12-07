@@ -11,7 +11,7 @@
 #
 
 Warden::Manager.after_set_user do |user, warden, options|
-  if user &&  warden.authenticated?
+  if user && warden.authenticated?
     last_request_at = warden.session['last_request_at']
 
     if last_request_at.is_a? Integer
@@ -21,16 +21,17 @@ Warden::Manager.after_set_user do |user, warden, options|
     end
 
     # When the app is initializing for the first time the DB is not available.
-    @session_timeout ||= if ::Configuration.table_exists?
-                        ::Configuration.session_timeout
-                      else
-                        15
-                      end
+    @session_timeout ||=
+      if ::Configuration.table_exists?
+        ::Configuration.session_timeout
+      else
+        15
+      end
 
     if last_request_at && last_request_at <= @session_timeout.minutes.ago
       warden.raw_session.inspect
       warden.logout
-      throw :warden, message: "Session timed out!"
+      throw :warden, message: 'Session timed out!'
     end
 
     warden.session['last_request_at'] = Time.now.utc.to_i
