@@ -80,9 +80,13 @@ shared_examples 'a form with local auto save' do |klass, action|
 
   context 'when form is saved' do
     it 'clears cached data' do
+      key = find('form[data-controller~=local-auto-save]')['data-local-auto-save-key-value']
+
       within '.content-container' do
         page.find('[type="submit"]').click
       end
+      expect(page.evaluate_script('localStorage.getItem(arguments[0])', key)).to be_nil
+
       visit model_path
       click_link 'Source'
 
@@ -97,7 +101,15 @@ shared_examples 'a form with local auto save' do |klass, action|
       end
 
       model_attributes.each do |model_attribute|
-        expect(page.find_field("#{form_object_name}[#{model_attribute[:name]}]").value).not_to eq model_attribute[:name]
+        value = model_attribute[:value]
+        value = value.strftime('%Y-%m-%d') if value.is_a?(Date)
+        field = page.find_field("#{form_object_name}[#{model_attribute[:name]}]")
+
+        if action == :new
+          expect(field.value).not_to eq value
+        else
+          expect(field.value).to eq value
+        end
       end
     end
   end
@@ -112,7 +124,9 @@ shared_examples 'a form with local auto save' do |klass, action|
       click_link 'Source'
 
       model_attributes.each do |model_attribute|
-        expect(page.find_field("#{form_object_name}[#{model_attribute[:name]}]").value).not_to eq model_attribute[:name]
+        value = model_attribute[:value]
+        value = value.strftime('%Y-%m-%d') if value.is_a?(Date)
+        expect(page.find_field("#{form_object_name}[#{model_attribute[:name]}]").value).not_to eq value
       end
     end
   end
