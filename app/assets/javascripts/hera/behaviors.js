@@ -38,11 +38,6 @@ document.addEventListener('turbo:load', function () {
     }
   });
 
-  // Toggle sidebar menu
-  $('[data-behavior~=sidebar]').each(function () {
-    new Sidebar($(this));
-  });
-
   // Disable turbolinks for on-page anchor links (prevents page from jumping to top and allows smooth-scrolling)
   if ($('a[href^="#"]').length) {
     $('a[href^="#"]').each(function () {
