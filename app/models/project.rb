@@ -20,6 +20,10 @@ class Project
     new(id: id.to_i)
   end
 
+  def self.find!(id)
+    self.find(id)
+  end
+
   # This tricks NamingService.name_project (used by KitImportJob)
   def self.exists?(args = {})
     false
@@ -52,7 +56,7 @@ class Project
   end
 
   def initialize(id: 1, name: 'Dradis Project', **_attrs)
-    @id   = id
+    @id = id
     @name = name
   end
 
