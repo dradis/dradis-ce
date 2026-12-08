@@ -43,8 +43,10 @@
       :body, 
       class: body_css,
       data: {
-        controller: 'modal-focus page-anchor',
-        action: 'shown.bs.modal->modal-focus#focus click->page-anchor#useNativeAnchor',
+        controller: 'modal-focus native-submit page-anchor',
+        action: 'shown.bs.modal->modal-focus#focus click->page-anchor#useNativeAnchor
+                 submit@window->native-submit#submit pageshow@window->native-submit#restore
+                 turbo:before-cache@document->native-submit#restore',
         env: (Rails.env unless Rails.env.production?),
       } 
     ) do %>

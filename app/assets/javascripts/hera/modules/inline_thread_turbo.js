@@ -185,6 +185,7 @@ class InlineThreadTurbo {
     button.type = 'submit';
     button.className = 'btn btn-sm btn-primary';
     button.textContent = 'Create Thread';
+    button.dataset.turboSubmitsWith = 'Processing...'
     buttonWrapper.appendChild(button);
     form.appendChild(buttonWrapper);
 

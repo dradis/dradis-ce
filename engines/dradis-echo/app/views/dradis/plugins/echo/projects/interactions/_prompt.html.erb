@@ -17,6 +17,6 @@
   </div>
 
   <div class="form-actions sticky pt-1">
-    <%= f.submit 'Start with this prompt', class: 'btn btn-primary mt-2' %>
+    <%= f.submit 'Start with this prompt', class: 'btn btn-primary mt-2', data: { turbo_submits_with: 'Processing...' } %>
   </div>
 <% end %>

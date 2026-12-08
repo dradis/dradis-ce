@@ -29,7 +29,6 @@
 //= require hera/modules/rtp_validation
 //= require hera/modules/subscriptions
 
-//= require hera/behaviors
 //= require hera/engines
 
 //= require hera/modules/activities_poller
