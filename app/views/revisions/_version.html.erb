@@ -15,7 +15,7 @@
         <%= avatar_image(revision_presenter.author, class: 'gravatar-inline', size: 24) %>
       <% end %>
       <span class="d-flex flex-column">
-        <strong><%= revision_presenter.author_name %></strong>
+        <strong class="text-break"><%= revision_presenter.author_name %></strong>
         <span class="text-muted"><%= revision_presenter.created_at %></span>
         <span class="text-muted"><%= revision_presenter.action %></span>
         <% if revision_iteration.first? %>
