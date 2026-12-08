@@ -23,6 +23,7 @@
   --brand-bg: #{$brand-500};
   --brand-fg: #{$white};
   --nav-active-bg: #{$brand-600};
+  --nav-pills-active-bg: #{$grey-800};
   --primary-bg: #{$grey-900};
   --primary-bg-subtle: #{$grey-800};
   --secondary-bg: #{darken($grey-900, 3%)};
@@ -33,6 +34,8 @@
   --border-color: #{$grey-700};
   --border-color-dark: #{$grey-300};
   --border-color-medium: #{$grey-600};
+  --nav-pills-active-border: #{$grey-700};
+  --nav-pills-border: #{lighten($grey-900, 5%)};
 
   // Buttons
   --btn-outline-info-color: #{$green-500};
@@ -132,6 +135,7 @@
   --brand-bg: #{$brand-500};
   --brand-fg: #{$white};
   --nav-active-bg: #{$brand-500};
+  --nav-pills-active-bg: #{$white};
   --primary-bg: #{$white};
   --primary-bg-subtle: #{darken($white, 1%)}; // darken($primary-bg, 1%)
   --secondary-bg: #{$grey-100};
@@ -142,6 +146,8 @@
   --border-color: #{$grey-200};
   --border-color-dark: #{$grey-900};
   --border-color-medium: #{$grey-500};
+  --nav-pills-active-border: #{$grey-200};
+  --nav-pills-border: #{$grey-200};
 
   // Buttons
   --btn-outline-info-color: #{darken($green-700, 10%)};
