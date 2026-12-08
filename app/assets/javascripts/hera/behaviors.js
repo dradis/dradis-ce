@@ -9,13 +9,6 @@ document.addEventListener('turbo:load', function () {
     $('[data-behavior~=project-teaser]').removeClass('d-none');
   }
 
-  if ($('#activities-poller').length) {
-    if (!ActivitiesPoller.initialized) {
-      ActivitiesPoller.init($('#activities-poller'));
-      ActivitiesPoller.poll();
-    }
-  }
-
   // Disable form buttons after submitting them.
   $('form').submit(function (ev) {
     if (

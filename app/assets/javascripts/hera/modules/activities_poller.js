@@ -16,9 +16,10 @@ class ActivitiesPoller {
   static POLLING_INTERVAL_MS = 10000;
 
   static init($poller) {
-    this.initialized = true;
+    this.stop(this.element)
+    this.element = $poller[0]
     // Current action name
-    this.action = $poller.data('action');
+    this.action = $poller.data('page-action')
     // Current board, if there is one. This might not be present.
     this.boardId = $poller.data('board-id');
     // Current board name, if there is one. This might not be present.
@@ -32,7 +33,7 @@ class ActivitiesPoller {
     // Current card path, if there is one. This might not be present.
     this.cardPath = $poller.data('card-path');
     // Current controller name
-    this.controller = $poller.data('controller');
+    this.controller = $poller.data('page-controller')
     // Current list, if there is one. This might not be present.
     this.listId = $poller.data('list-id');
     // Current list name, if there is one. This might not be present.
@@ -55,11 +56,29 @@ class ActivitiesPoller {
   }
 
   static poll() {
-    setTimeout(() => this.request(), this.POLLING_INTERVAL_MS);
+    clearTimeout(this.timer)
+    if (this.element?.isConnected) {
+      this.timer = setTimeout(() => this.request(), this.POLLING_INTERVAL_MS)
+    }
   }
 
   static request() {
-    return $.get(this.url, { last_poll: this.lastPoll });
+    if (!this.element?.isConnected || this.pendingRequest) return this.pendingRequest
+
+    clearTimeout(this.timer)
+    this.pendingRequest = $.get(this.url, { last_poll: this.lastPoll })
+    this.pendingRequest.always(() => {
+      this.pendingRequest = null
+    })
+    return this.pendingRequest
+  }
+
+  static stop(element) {
+    if (this.element !== element) return
+
+    this.element = null
+    clearTimeout(this.timer)
+    this.pendingRequest?.abort()
   }
 
   static setAfter(val) {
