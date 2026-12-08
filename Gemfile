@@ -227,6 +227,7 @@ gem 'dradis-plugins', '~> 5.5.0'
 # Built-in Engines
 gem 'dradis-api', path: 'engines/dradis-api'
 gem 'dradis-echo', path: 'engines/dradis-echo'
+gem 'dradis-mcp', path: 'engines/dradis-mcp'
 
 # Import / export project data
 gem 'dradis-projects', '~> 5.5.0'
