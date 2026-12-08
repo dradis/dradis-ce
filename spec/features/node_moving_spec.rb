@@ -33,6 +33,30 @@ describe "moving a node", js: true do
 
   let(:current_node) { @node_2 }
 
+  it 'starts with Move disabled when a stream replaces the form' do
+    expect(submit_move_button).to be_disabled
+
+    page.execute_script <<~JS
+      const form = document.getElementById('modal_move_node_form')
+      const stream = document.createElement('turbo-stream')
+      stream.setAttribute('action', 'replace')
+      stream.setAttribute('target', form.id)
+      const template = document.createElement('template')
+      const replacement = form.cloneNode(true)
+      replacement.dataset.replaced = 'true'
+      replacement.querySelector('[data-node-selection-target~=submit]').disabled = false
+      template.content.append(replacement)
+      stream.append(template)
+      document.body.append(stream)
+    JS
+
+    within '#modal_move_node [data-replaced=true]' do
+      expect(page).to have_button('Move', disabled: true)
+      click_link @node_3.label
+      expect(page).to have_button('Move', disabled: false)
+    end
+  end
+
   example "moving a node below another node" do
     within_move_node_modal do
       click_link(@node_3.label)
@@ -123,11 +147,11 @@ describe "moving a node", js: true do
   end
 
   def click_node_toggle_button(node)
-    find("#modal_move_node [data-node-id='#{node.id}'] > a.toggle").click
+    find("#modal_move_node [data-node-id='#{node.id}'] > [data-node-tree-target~=toggle]").click
   end
 
   def submit_move_button
-    find("#modal_move_node .btn-primary")
+    find("#modal_move_node [data-node-selection-target~=submit]")
   end
 
 end
