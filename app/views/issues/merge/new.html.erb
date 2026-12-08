@@ -90,7 +90,7 @@
         <% end %>
 
         <div class="form-actions">
-          <%= button_tag 'Merge issues', class: 'btn btn-primary' %> or
+          <%= button_tag 'Merge issues', class: 'btn btn-primary', data: { disable_with: 'Processing...' } %> or
           <%= link_to 'Cancel', project_issues_path(current_project), class: 'cancel-link' %>
         </div>
       <% end %>

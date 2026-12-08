@@ -1,6 +1,6 @@
 <% verb = record.persisted? ? 'Update' : 'Create' %>
 <div class="btn-group btn-states" data-controller="state-button">
-  <%= button_tag :submit, class: 'btn btn-primary', data: { state_button_target: 'record' } do %>
+  <%= button_tag :submit, class: 'btn btn-primary', data: { disable_with: 'Processing...', state_button_target: 'record' } do %>
     <%= "#{verb} #{record.model_name.human.titleize}" %> (<span data-state-button-target="label"><%= record.state.humanize %></span>)
   <% end %>
   <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" data-state-button-target="toggle" aria-haspopup="true" aria-expanded="false">

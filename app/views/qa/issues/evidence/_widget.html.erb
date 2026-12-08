@@ -11,10 +11,10 @@
 
 <div id="update-state" class="note-list qa-list collapse show">
   <div class="btn-group mb-4">
-    <%= button_to 'Draft', project_qa_issue_evidence_path(current_project, @issue, id: @evidence, state: 'draft'), method: :put, class: 'btn btn-outline-primary rounded-start' %>
+    <%= button_to 'Draft', project_qa_issue_evidence_path(current_project, @issue, id: @evidence, state: 'draft'), method: :put, class: 'btn btn-outline-primary rounded-start', data: { disable_with: 'Processing...' } %>
     <div class="btn-placeholder rounded-0">Review</div>
     <% if can?(:publish, current_project) %>
-      <%= button_to 'Published', project_qa_issue_evidence_path(current_project, @issue, id: @evidence, state: 'published'), method: :put, class: 'btn btn-outline-primary rounded-end' %>
+      <%= button_to 'Published', project_qa_issue_evidence_path(current_project, @issue, id: @evidence, state: 'published'), method: :put, class: 'btn btn-outline-primary rounded-end', data: { disable_with: 'Processing...' } %>
     <% else %>
       <div class="btn-placeholder disabled rounded-end" data-bs-toggle="tooltip" data-bs-title="You are not a Reviewer for this project.">Published</div>
     <% end %>

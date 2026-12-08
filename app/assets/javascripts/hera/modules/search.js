@@ -11,6 +11,7 @@ document.addEventListener('turbo:load', function () {
   $('[data-behavior~=search-query]').on('keypress', function (e) {
     const enterKeyCode = 13;
     if (e.which === enterKeyCode) {
+      e.preventDefault()
       submitSearch($(this).parents('form'));
     }
   });
@@ -26,7 +27,8 @@ document.addEventListener('turbo:load', function () {
 
 function submitSearch($form) {
   if ($form.find('[data-behavior~=search-query]').val() !== '') {
-    $form.submit();
+    const button = $form.find('[data-behavior~=search-button]')[0]
+    $form[0].requestSubmit(button)
     setTimeout(() => {
       $form.find('[data-behavior~=search-query]').val('Searching...');
     }, 100);

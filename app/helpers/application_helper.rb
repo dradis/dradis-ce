@@ -55,4 +55,14 @@ module ApplicationHelper # :nodoc:
       record.state.humanize,
       class: class_names('badge', "badge-state-#{record.state.dasherize}", options[:class])
   end
+
+  def submit_tag(value = 'Save changes', options = {})
+    options = options.deep_stringify_keys
+    data = options['data'] ||= {}
+    unless options.key?('data-disable-with') || data.key?('disable_with')
+      data['disable_with'] = 'Processing...'
+    end
+
+    super(value, options)
+  end
 end

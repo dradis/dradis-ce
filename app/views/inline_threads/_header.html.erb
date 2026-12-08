@@ -12,13 +12,15 @@
     <% if inline_thread.open? %>
       <%= button_to inline_thread_resolution_path(inline_thread),
             method: :post,
-            class: 'btn btn-sm btn-outline-primary' do %>
+            class: 'btn btn-sm btn-outline-primary',
+            data: { turbo_submits_with: 'Processing...' } do %>
         <i class="fa-solid fa-check me-1"></i>Resolve
       <% end %>
     <% else %>
       <%= button_to inline_thread_resolution_path(inline_thread),
             method: :delete,
-            class: 'btn btn-sm btn-outline-secondary' do %>
+            class: 'btn btn-sm btn-outline-secondary',
+            data: { turbo_submits_with: 'Processing...' } do %>
         <i class="fa-solid fa-rotate-left me-1"></i>Reopen
       <% end %>
     <% end %>
@@ -28,7 +30,7 @@
             method: :delete,
             class: 'btn btn-sm btn-outline-danger',
             form: { data: { behavior: 'delete-thread-form' } },
-            data: { turbo_confirm: 'Delete this thread and all its comments?' } do %>
+            data: { turbo_confirm: 'Delete this thread and all its comments?', turbo_submits_with: 'Processing...' } do %>
         <i class="fa-solid fa-xmark me-1"></i>Delete
       <% end %>
     <% end %>

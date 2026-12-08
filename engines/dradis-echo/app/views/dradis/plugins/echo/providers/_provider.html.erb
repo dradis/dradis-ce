@@ -45,6 +45,7 @@
     <% else %>
       <%= button_to provider_path(provider), method: :delete,
             class: 'btn btn-danger btn-sm',
+            data: { disable_with: 'Processing...' },
             form: { data: { turbo_confirm: "Delete #{provider.name}?" } } do %>
         <i class="fa-solid fa-xmark"></i> Delete
       <% end %>
