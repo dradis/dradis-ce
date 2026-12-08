@@ -29,10 +29,6 @@
 //= require hera/modules/rtp_validation
 //= require hera/modules/subscriptions
 
-//= require hera/vendor/jquery.breadcrumbs
-//= require hera/vendor/jquery.treemodal
-//= require hera/vendor/jquery.treenav
-
 //= require hera/behaviors
 //= require hera/engines
 

@@ -1,6 +1,6 @@
 <nav>
-  <ol class="breadcrumb">
-    <li class="breadcrumb-item">
+  <ol class="breadcrumb" data-controller="node-breadcrumbs" data-node-breadcrumbs-node-id-value="<%= @node.id %>">
+    <li class="breadcrumb-item" data-node-breadcrumbs-target="project">
       <%= link_to current_project.name, project_path(current_project) %>
     </li>
     <%= content_tag :li, class: 'breadcrumb-item active', data: { node_id: @node.id } do %><%= @node.label %><% end -%>

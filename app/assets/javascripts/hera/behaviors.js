@@ -1,15 +1,4 @@
 document.addEventListener('turbo:load', function () {
-  // Activate jQuery.breadCrumbs
-  $('.breadcrumb').breadcrumbs({
-    tree: $('.main-sidebar .tree-navigation'),
-  });
-
-  // Activate jQuery.treeNav
-  $('.tree-navigation').treeNav();
-
-  // Activate jQuery.treeModal
-  $('.modal-node-selection-form').treeModal();
-
   // Focus first input on modal window display.
   $('.modal').on('shown.bs.modal', function () {
     $(this).find('input:text:visible:first').focus();

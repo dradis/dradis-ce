@@ -1,6 +1,6 @@
 <div id="modal_move_node" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="modal-title" aria-hidden="true">
-  <%= simple_form_for [current_project, @node], html: { class: 'form-horizontal modal-node-selection-form', id: 'modal_move_node_form', data: { node_id: @node.id, hidden_field: '#node_parent_id' } } do |f| %>
-    <%= f.hidden_field :parent_id %>
+  <%= simple_form_for [current_project, @node], html: { class: 'form-horizontal modal-node-selection-form', id: 'modal_move_node_form', data: { controller: 'node-selection', node_selection_node_id_value: @node.id } } do |f| %>
+    <%= f.hidden_field :parent_id, data: { node_selection_target: 'destination' } %>
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
@@ -15,14 +15,14 @@
           <% unless @node.root? %>
             <div class="radio">
               <%= label_tag do %>
-                <%= radio_button_tag :node_move_destination, :root %>
+                <%= radio_button_tag :node_move_destination, :root, false, data: { node_selection_target: 'root', action: 'click->node-selection#selectDestination' } %>
                 Move to the top of the tree and make it a root node.
               <% end %>
             </div>
 
             <div class="radio">
               <%= label_tag do %>
-                <%= radio_button_tag :node_move_destination, :node, checked: true %>
+                <%= radio_button_tag :node_move_destination, :node, true, data: { node_selection_target: 'moveToNode', action: 'click->node-selection#selectDestination' } %>
                 Move below another node:
               <% end %>
             </div>
@@ -31,15 +31,15 @@
           <div class="tree-modal-box">
             <%= render "layouts/hera/nodes" %>
           </div>
-          <p id="move-under">
-            Move under: <strong><span id="current-selection"></span></strong>
+          <p id="move-under" data-node-selection-target="moveUnder">
+            Move under: <strong><span id="current-selection" data-node-selection-target="selection"></span></strong>
           </p>
-          <p id="move-to-root" style="display:none";>
+          <p id="move-to-root" data-node-selection-target="moveToRoot" style="display:none">
             Move to root
           </p>
         </div>
         <div class="modal-footer">
-          <button class="btn btn-primary">Move</button>
+          <button class="btn btn-primary" data-node-selection-target="submit">Move</button>
           <button class="btn" type="button" data-bs-dismiss="modal" aria-hidden="true">Close</button>
         </div>
       </div>
