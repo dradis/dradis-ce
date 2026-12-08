@@ -1,14 +1,4 @@
 document.addEventListener('turbo:load', function () {
-  // Focus first input on modal window display.
-  $('.modal').on('shown.bs.modal', function () {
-    $(this).find('input:text:visible:first').focus();
-  });
-
-  // If project id is changed in project path
-  if (/^\/projects\/(?!1(\/|$))\d+(\/|$)/.test(window.location.pathname)) {
-    $('[data-behavior~=project-teaser]').removeClass('d-none');
-  }
-
   // Disable form buttons after submitting them.
   $('form').submit(function (ev) {
     if (
@@ -20,18 +10,4 @@ document.addEventListener('turbo:load', function () {
     }
   });
 
-  // Disable turbolinks for on-page anchor links (prevents page from jumping to top and allows smooth-scrolling)
-  if ($('a[href^="#"]').length) {
-    $('a[href^="#"]').each(function () {
-      if (!$(this).data('turbo')) {
-        $(this).attr('data-turbo', 'false');
-      }
-    });
-  }
-
-  // Smooth Scrolling - scroll to element on page load if hash present in current browser url
-  if (window.location.hash) {
-    const target = window.location.hash;
-    $(target)[0].scrollIntoView({ behavior: 'smooth' });
-  }
 });
