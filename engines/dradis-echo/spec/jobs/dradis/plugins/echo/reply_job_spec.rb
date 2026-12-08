@@ -33,6 +33,13 @@ describe Dradis::Plugins::Echo::ReplyJob do
     expect { described_class.new(session).serialize }.not_to raise_error
   end
 
+  it 'discards a queued reply when its session has been deleted' do
+    job = described_class.new(session).serialize
+    session.destroy!
+
+    expect { ActiveJob::Base.execute(job) }.not_to raise_error
+  end
+
   describe 'a successful reply' do
     before { stub_stream('Hello ', 'world') }
 

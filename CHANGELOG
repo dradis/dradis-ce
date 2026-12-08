@@ -16,6 +16,7 @@
     - Bug tracker items:
       - [item]
   - Echo enhancements:
+    - Sessions: include a snapshot of the record's full content in new conversations
     - [Echo entity]:
       - [future tense verb] [Echo enhancement]
   - New integrations:

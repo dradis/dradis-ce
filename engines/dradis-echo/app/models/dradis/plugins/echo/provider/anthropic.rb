@@ -10,12 +10,15 @@ module Dradis::Plugins::Echo
     private
 
     def build_body(messages:, model:)
-      {
+      system, turns = messages.partition { |message| message[:role] == 'system' }
+      body = {
         max_tokens: DEFAULT_MAX_TOKENS,
-        messages: messages,
+        messages: turns,
         model: model,
         stream: true
       }
+      body[:system] = system.map { |message| message[:content] }.join("\n\n") if system.any?
+      body
     end
 
     def build_headers

@@ -11,14 +11,19 @@ module Dradis::Plugins::Echo
     # Gemini names the assistant role "model" and wraps content in a parts
     # array, so map each message into its contents structure.
     def build_body(messages:, model:)
-      {
-        contents: messages.map do |message|
+      system, turns = messages.partition { |message| message[:role] == 'system' }
+      body = {
+        contents: turns.map do |message|
           {
             role: ROLE_MAP.fetch(message[:role], message[:role]),
             parts: [{ text: message[:content] }]
           }
         end
       }
+      if system.any?
+        body[:systemInstruction] = { parts: system.map { |message| { text: message[:content] } } }
+      end
+      body
     end
 
     def build_headers

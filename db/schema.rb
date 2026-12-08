@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_08_14_000000) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_07_000001) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -164,6 +164,9 @@ ActiveRecord::Schema[8.0].define(version: 2026_08_14_000000) do
     t.string "title"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.text "instructions_snapshot"
+    t.text "initial_input", limit: 16777215
+    t.text "trigger"
     t.index ["agent_id"], name: "index_dradis_plugins_echo_sessions_on_agent_id"
     t.index ["record_type", "record_id"], name: "index_dradis_plugins_echo_sessions_on_record"
     t.index ["user_id"], name: "index_dradis_plugins_echo_sessions_on_user_id"

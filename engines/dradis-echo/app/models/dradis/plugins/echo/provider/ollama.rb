@@ -12,6 +12,7 @@ module Dradis::Plugins::Echo
       buffer = block_given? ? nil : +''
 
       client.chat({ model: resolved_model, messages: messages }) do |event, _raw|
+        raise Provider::HttpStreaming::Error, event['error'] if event['error'].present?
         next if event['done']
 
         chunk = event.dig('message', 'content').to_s
@@ -27,6 +28,8 @@ module Dradis::Plugins::Echo
       end
 
       buffer
+    rescue Faraday::Error, ::Ollama::Errors::RequestError, *Provider::HttpStreaming::NETWORK_ERRORS => e
+      raise Provider::HttpStreaming::Error, e.message
     end
 
     private

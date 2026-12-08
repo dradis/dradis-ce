@@ -89,9 +89,9 @@ describe 'Echo sessions' do
       %w[assistant Roslin\ reply\ 2]
     ])
 
-    # The provider's second turn saw the whole prior transcript — context retained.
+    # The provider's second turn saw the saved record context and prior transcript.
     expect(@contexts.last.map { |message| message[:content] }).to eq(
-      ['Summarise SQLi', 'Roslin reply 1', 'What is the impact?']
+      [session.initial_input, 'Summarise SQLi', 'Roslin reply 1', 'What is the impact?']
     )
     expect(session.reload).to be_idle
   end

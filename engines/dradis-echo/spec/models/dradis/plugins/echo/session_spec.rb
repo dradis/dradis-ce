@@ -51,6 +51,8 @@ describe Dradis::Plugins::Echo::Session do
   describe '#to_provider_messages' do
     it 'returns role/content hashes ordered by creation' do
       session = create(:echo_session)
+      # Sessions created before context snapshots have no initial input.
+      session.update_column(:initial_input, nil)
       create(:echo_message, session: session, role: :user, content: 'First')
       create(:assistant_message, session: session, content: 'Second')
 
@@ -62,6 +64,7 @@ describe Dradis::Plugins::Echo::Session do
 
     it 'excludes streaming and failed turns so no nil-content turn is replayed' do
       session = create(:echo_session)
+      session.update_column(:initial_input, nil)
       create(:echo_message, session: session, role: :user, content: 'First')
       create(:assistant_message, session: session, status: :streaming, content: nil)
       create(:assistant_message, session: session, status: :failed, content: nil)
@@ -69,6 +72,51 @@ describe Dradis::Plugins::Echo::Session do
       expect(session.to_provider_messages).to eq([
         { role: 'user', content: 'First' }
       ])
+    end
+  end
+
+  describe 'context snapshots' do
+    it 'replays the original record and instructions on follow-up without creating a human message' do
+      issue = create(:issue, text: "#[Title]#\nOriginal\n\n#[Description]#\nFull record content")
+      session = create(:echo_session, record: issue, instructions_snapshot: 'Be concise.')
+      initial_input = session.reload.initial_input
+      expect(JSON.parse(initial_input.delete_prefix("Record context:\n"))).to include(
+        'type' => 'Issue', 'id' => issue.id, 'project_id' => issue.project.id,
+        'title' => issue.title, 'content' => issue.content
+      )
+      expect(session.messages).to be_empty
+
+      issue.update!(text: "#[Title]#\nChanged")
+      session.update!(title: 'Conversation')
+      create(:echo_message, session: session, content: 'Summarize it')
+      create(:assistant_message, session: session, content: 'Summary')
+      create(:echo_message, session: session, content: 'Explain more')
+
+      expect(session.reload.to_provider_messages).to eq([
+        { role: 'system', content: 'Be concise.' },
+        { role: 'user', content: initial_input },
+        { role: 'user', content: 'Summarize it' },
+        { role: 'assistant', content: 'Summary' },
+        { role: 'user', content: 'Explain more' }
+      ])
+    end
+
+    it 'preserves explicit input and trigger metadata without starting a reply' do
+      allow(Dradis::Plugins::Echo::ReplyJob).to receive(:perform_later)
+      session = create(:echo_session, initial_input: 'Prepared context', trigger: { actor: { id: 42 } })
+
+      expect(session.reload.initial_input).to eq('Prepared context')
+      expect(session.trigger).to eq('actor' => { 'id' => 42 })
+      expect(session.messages).to be_empty
+      expect(Dradis::Plugins::Echo::ReplyJob).not_to have_received(:perform_later)
+    end
+
+    it 'does not backfill existing conversations when they are updated' do
+      session = create(:echo_session)
+      session.update_column(:initial_input, nil)
+      session.update!(title: 'Existing conversation')
+
+      expect(session.reload.initial_input).to be_nil
     end
   end
 

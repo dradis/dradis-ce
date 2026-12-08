@@ -1,5 +1,7 @@
 module Dradis::Plugins::Echo
   class Session < ApplicationRecord
+    include Context
+
     # Beyond the provider read timeout a still-streaming message can only be the
     # debris of a crashed job, so we allow this much slack before reclaiming it.
     STUCK_MARGIN = 30.seconds
@@ -73,15 +75,6 @@ module Dradis::Plugins::Echo
     # reply lands, keeping the client trigger idempotent across reconnects.
     def reply_pending?
       idle? && messages.order(:created_at, :id).last&.user?
-    end
-
-    # Only completed turns are safe to replay to a provider: a streaming row has
-    # no content yet, and a failed one carries a nil/partial body. Sending either
-    # would poison the next request with a `content: nil` turn.
-    def to_provider_messages
-      messages.where(status: :complete).order(:created_at, :id).map do |message|
-        { role: message.role, content: message.content }
-      end
     end
 
     # FIXME - ISSUE/NOTE INHERITANCE
