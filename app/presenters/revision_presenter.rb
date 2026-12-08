@@ -3,10 +3,6 @@ class RevisionPresenter < BasePresenter
 
   delegate :whodunnit, to: :revision
 
-  def created_at_ago
-    h.local_time_ago(revision.created_at)
-  end
-
   def action
     if revision.event == 'create'
       revision.previous.present? ? 'Recovered' : 'Created'
@@ -15,4 +11,25 @@ class RevisionPresenter < BasePresenter
     end
   end
 
+  def author
+    @author ||= User.find_by(email: whodunnit)
+  end
+
+  # Falls back to the email for deleted users
+  def author_name
+    author.try(:name) || whodunnit.presence || 'System'
+  end
+
+  def created_at
+    h.local_time(revision.created_at, format: RevisionsHelper::DATE_FORMAT)
+  end
+
+  def created_at_ago
+    h.local_time_ago(revision.created_at)
+  end
+
+  # Uploads, imports and background jobs save revisions without a whodunnit
+  def system?
+    whodunnit.blank?
+  end
 end

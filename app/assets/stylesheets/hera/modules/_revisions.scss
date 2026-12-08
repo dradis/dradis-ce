@@ -6,6 +6,51 @@ ins {
   background-color: var(--ins-bg);
 }
 
+.revision-diff {
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.revision-system {
+  align-items: center;
+  background-color: var(--secondary-bg-strong);
+  border-radius: 50%;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  height: 1.5rem;
+  justify-content: center;
+  width: 1.5rem;
+}
+
+.revision-version {
+  border-radius: $border-radius;
+  color: var(--text-default);
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.5rem 0.625rem;
+  text-decoration: none;
+
+  &.active {
+    background-color: var(--secondary-bg-strong);
+  }
+
+  &:hover {
+    color: var(--text-default);
+
+    &:not(.active) {
+      background-color: var(--secondary-bg);
+    }
+  }
+}
+
+.revision-version-details {
+  font-size: $text-small;
+  padding-left: 2rem;
+}
+
+// Issue Library history (Pro) still uses the table
 .revisions-table {
   tr {
     &.active {
@@ -13,8 +58,8 @@ ins {
     }
 
     th {
-      border-top: none;
       border-bottom: 1px solid var(--border-color);
+      border-top: none;
     }
   }
 }

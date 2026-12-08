@@ -37,16 +37,16 @@ module RevisionsHelper
   end
 
   def link_to_conflicting_revision(record, revision)
-    time = revision.created_at.strftime(DATE_FORMAT)
-    text =  if revision.whodunnit
+    label = if revision.whodunnit
       if revision.whodunnit == user_for_paper_trail
-        "Your update at #{time}"
+        'Your update at '
       else
-        "Update by #{revision.whodunnit} at #{time}"
+        "Update by #{revision.whodunnit} at "
       end
     else
-      "Update by unknown user at #{time}"
+      'Update by unknown user at '
     end
-    link_to text, record_revision_path(record, revision)
+    time = local_time(revision.created_at, format: DATE_FORMAT)
+    link_to safe_join([label, time]), record_revision_path(record, revision)
   end
 end

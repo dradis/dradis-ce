@@ -1,0 +1,23 @@
+<% present(revision, RevisionPresenter) do |revision_presenter| %>
+  <% selected = revision == @revision %>
+  <%= link_to record_revision_path(@record, revision, qa: @qa),
+    aria: { current: ('page' if selected) },
+    class: class_names('revision-version', active: selected) do %>
+    <span class="d-flex align-items-center gap-2">
+      <% if revision_presenter.system? %>
+        <span class="revision-system" title="Saved by an upload, import or background job">
+          <i class="fa-solid fa-gear" aria-hidden="true"></i>
+        </span>
+      <% else %>
+        <%= avatar_image(revision_presenter.author, class: 'gravatar-inline', size: 24) %>
+      <% end %>
+      <strong class="text-truncate"><%= revision_presenter.author_name %></strong>
+    </span>
+    <span class="revision-version-details text-muted">
+      <%= revision_presenter.action %> <%= revision_presenter.created_at %>
+    </span>
+    <% if current %>
+      <span class="revision-version-details text-muted">Current version</span>
+    <% end %>
+  <% end %>
+<% end %>
