@@ -22,10 +22,10 @@ export default class extends Controller {
       $('[data-controller~=local-auto-save]').length &&
       $(window).width() < this.desktopBreakpoint
     ) {
-      if (this.resizableValue) {
-        this.close(true)
-      } else {
+      if (this.storageKeyValue === 'secondary-sidebar-expanded') {
         this.closeOnValidationSuccess()
+      } else {
+        this.close(true)
       }
     }
 
