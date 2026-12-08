@@ -15,8 +15,10 @@
   <ol class="list-unstyled d-flex flex-column">
     <%= render partial: 'version', collection: @revisions, as: :revision %>
   </ol>
-  <%= render 'nodes/sidebar' if @node %>
 <% end %>
+
+<%# Adds the node's Notes and Evidence under History, through its own content_for %>
+<%= render 'nodes/sidebar' if @node %>
 
 <% present(@revision, RevisionPresenter) do |revision_presenter| %>
   <div class="content-container">

@@ -4,25 +4,24 @@
     <%= link_to record_revision_path(@record, revision, qa: @qa),
       aria: { current: ('page' if selected) },
       class: class_names(
-        'revision-version d-flex flex-column p-2 rounded text-decoration-none',
+        'revision-version d-flex gap-2 p-2 rounded text-decoration-none',
         active: selected
       ) do %>
-      <span class="d-flex align-items-center gap-2">
-        <% if revision_presenter.system? %>
-          <span class="revision-system" title="Saved by an upload, import or background job">
-            <i class="fa-solid fa-gear" aria-hidden="true"></i>
-          </span>
-        <% else %>
-          <%= avatar_image(revision_presenter.author, class: 'gravatar-inline', size: 24) %>
-        <% end %>
-        <strong class="text-truncate"><%= revision_presenter.author_name %></strong>
-      </span>
-      <span class="small text-muted">
-        <%= revision_presenter.action %> <%= revision_presenter.created_at %>
-      </span>
-      <% if revision_iteration.first? %>
-        <span class="small text-muted">Current version</span>
+      <% if revision_presenter.system? %>
+        <span class="revision-system" title="Saved by an upload, import or background job">
+          <i class="fa-solid fa-gear" aria-hidden="true"></i>
+        </span>
+      <% else %>
+        <%= avatar_image(revision_presenter.author, class: 'gravatar-inline', size: 24) %>
       <% end %>
+      <span class="d-flex flex-column">
+        <strong><%= revision_presenter.author_name %></strong>
+        <span class="text-muted"><%= revision_presenter.created_at %></span>
+        <span class="text-muted"><%= revision_presenter.action %></span>
+        <% if revision_iteration.first? %>
+          <span class="text-muted">Current version</span>
+        <% end %>
+      </span>
     <% end %>
   <% end %>
 </li>

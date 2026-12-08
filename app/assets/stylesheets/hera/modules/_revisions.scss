@@ -25,6 +25,7 @@ ins {
 
 .revision-version {
   color: var(--text-default);
+  font-size: $text-small;
 
   &.active {
     background-color: var(--secondary-bg-strong);
