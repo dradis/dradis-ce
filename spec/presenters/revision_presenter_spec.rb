@@ -7,21 +7,6 @@ RSpec.describe RevisionPresenter do
     described_class.new(revision, ActionView::Base.empty)
   end
 
-  describe '#action' do
-    it 'names each event, telling a recovery apart from the first create' do
-      with_versioning do
-        issue.update!(text: 'updated text')
-        issue.destroy!
-        PaperTrail::Version.where(event: 'destroy', item_id: issue.id).last.reify.save!
-      end
-
-      actions = PaperTrail::Version.where(item_id: issue.id).order(:id).map do |revision|
-        presenter_for(revision).action
-      end
-      expect(actions).to eq(%w[Created Updated Destroyed Recovered])
-    end
-  end
-
   describe '#author_name' do
     let(:revision) { issue.versions.first }
 

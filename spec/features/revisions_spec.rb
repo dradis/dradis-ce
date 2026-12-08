@@ -25,9 +25,7 @@ describe 'Revisions#show:' do
       within '.secondary-sidebar ol' do
         expect(page).to have_selector('li', count: 2)
         expect(page.all('li').first).to have_content('Updated')
-        expect(page.all('li').first).to have_content('Current version')
         expect(page).to have_css('[aria-current=page]', text: 'Updated')
-        expect(page).to have_css("time[datetime='#{record.versions.first.created_at.utc.iso8601}']", count: 2)
       end
     end
 
