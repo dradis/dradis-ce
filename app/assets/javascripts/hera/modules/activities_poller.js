@@ -56,6 +56,7 @@ class ActivitiesPoller {
   }
 
   static poll() {
+    clearTimeout(this.timer);
     if (this.element?.isConnected) {
       this.timer = setTimeout(() => this.request(), this.POLLING_INTERVAL_MS);
     }
