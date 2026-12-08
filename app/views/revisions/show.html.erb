@@ -13,9 +13,7 @@
     </div>
   </div>
   <ol class="list-unstyled d-flex flex-column">
-    <% @revisions.each do |revision| %>
-      <li><%= render 'version', current: revision == @revisions.first, revision: revision %></li>
-    <% end %>
+    <%= render partial: 'version', collection: @revisions, as: :revision %>
   </ol>
   <%= render 'nodes/sidebar' if @node %>
 <% end %>

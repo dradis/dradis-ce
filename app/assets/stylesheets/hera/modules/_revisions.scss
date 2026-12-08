@@ -24,13 +24,7 @@ ins {
 }
 
 .revision-version {
-  border-radius: $border-radius;
   color: var(--text-default);
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-  padding: 0.5rem 0.625rem;
-  text-decoration: none;
 
   &.active {
     background-color: var(--secondary-bg-strong);
@@ -45,12 +39,6 @@ ins {
   }
 }
 
-.revision-version-details {
-  font-size: $text-small;
-  padding-left: 2rem;
-}
-
-// Issue Library history (Pro) still uses the table
 .revisions-table {
   tr {
     &.active {
@@ -58,8 +46,8 @@ ins {
     }
 
     th {
-      border-bottom: 1px solid var(--border-color);
       border-top: none;
+      border-bottom: 1px solid var(--border-color);
     }
   }
 }
