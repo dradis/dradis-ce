@@ -13,14 +13,18 @@ export default class extends Controller {
   selectNode(event) {
     event.preventDefault()
     const link = event.currentTarget
+    // An invalid link stays inert on later clicks.
+    if (link.classList.contains('invalid-selection')) return
+
     const node = link.parentElement
     const nodeId = Number(node.dataset.nodeId)
-    const ancestor = node.parentElement.closest(`[data-node-id="${this.nodeIdValue}"]`)
+    const ancestor = node.closest(`[data-node-id="${this.nodeIdValue}"]`)
 
     if (this.hasRootTarget) this.moveToNodeTarget.click()
 
     if (ancestor && (!this.allowDescendantsValue || nodeId === this.nodeIdValue)) {
       link.classList.add('invalid-selection')
+      link.setAttribute('href', 'javascript:void(0)')
       return
     }
 
