@@ -9,7 +9,7 @@
   </div>
 </div>
 
-<ul class="nodes-nav tree-navigation" data-controller="node-tree" data-behavior="<%= 'sidebar-node-tree' if local_assigns[:sidebar] %>">
+<%= tag.ul class: 'nodes-nav tree-navigation', data: { controller: 'node-tree', behavior: ('sidebar-node-tree' if local_assigns[:sidebar]) } do %>
   <div class="note-list collapse show" data-behavior="node-tree-content">
     <div class="nodes-list">
       <% if @nodes.empty? %>
@@ -24,4 +24,4 @@
       <% end %>
     </div>
   </div>
-</ul>
+<% end %>
