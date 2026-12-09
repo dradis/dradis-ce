@@ -1,6 +1,6 @@
 <div id="modal_move_evidence" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="modal-title" aria-hidden="true">
-  <%= simple_form_for [current_project, @node, @evidence], html: { class: 'form-horizontal modal-node-selection-form', data: { controller: 'node-selection', node_selection_node_id_value: @node.id, node_selection_allow_descendants_value: true } }  do |f| %>
-    <%= f.hidden_field :node_id, data: { node_selection_target: 'destination' } %>
+  <%= simple_form_for [current_project, @node, @evidence], html: { class: 'form-horizontal modal-node-selection-form', data: { node_id: @node.id, hidden_field: '#evidence_node_id', allow_descendants: true } }  do |f| %>
+    <%= f.hidden_field :node_id %>
     <%= f.hidden_field :issue_id %>
     <%= f.hidden_field :original_updated_at, value: @evidence.updated_at.to_i %>
     <div class="modal-dialog">
@@ -18,11 +18,11 @@
             <%= render "layouts/hera/nodes" %>
           </div>
           <p id='move-under'>
-            Move under: <strong><span id="current-selection" data-node-selection-target="selection"></span></strong>
+            Move under: <strong><span id="current-selection"></span></strong>
           </p>
         </div>
         <div class="modal-footer">
-          <button class="btn btn-primary" data-node-selection-target="submit">Move</button>
+          <button class="btn btn-primary">Move</button>
           <button class="btn" type="button" data-bs-dismiss="modal" aria-hidden="true">Close</button>
         </div>
       </div>
