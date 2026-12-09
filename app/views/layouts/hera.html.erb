@@ -43,8 +43,8 @@
       :body, 
       class: body_css,
       data: {
-        controller: 'modal-focus page-anchor',
-        action: 'shown.bs.modal->modal-focus#focus',
+        controller: 'auto-disable modal-focus page-anchor',
+        action: 'submit->auto-disable#disable shown.bs.modal->modal-focus#focus',
         env: (Rails.env unless Rails.env.production?),
       } 
     ) do %>
