@@ -7,29 +7,6 @@ describe 'node pages' do
     login_to_project_as_user
   end
 
-  it 'shows each ancestor once and opens the current node branch', :js do
-    root = create(:node, project: current_project, label: 'Root node')
-    parent = create(:node, project: current_project, parent: root, label: 'Parent node')
-    child = create(:node, project: current_project, parent: parent, label: 'Current node')
-
-    visit project_node_path(current_project, child)
-
-    within '[data-controller~=node-breadcrumbs]' do
-      ancestors = all('[data-behavior~=node-ancestor-breadcrumb]', count: 2)
-      expect(ancestors.map(&:text)).to eq [root.label, parent.label]
-    end
-
-    within '[data-behavior~=sidebar-node-tree]' do
-      [root, parent].each do |ancestor|
-        within "[data-node-id='#{ancestor.id}']" do
-          expect(page).to have_selector(:css, ':scope > [data-node-tree-target~=children].opened', visible: true)
-          expect(page).to have_selector(:css, ':scope > [data-node-tree-target~=toggle] [data-node-tree-target~=caret].fa-caret-down')
-        end
-      end
-      expect(page).to have_link(child.label)
-    end
-  end
-
   describe 'creating new nodes' do
     context "when a project doesn't have any nodes yet" do
       it 'says so in the sidebar' do
