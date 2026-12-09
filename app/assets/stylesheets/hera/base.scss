@@ -312,7 +312,7 @@ mark {
 
 .nav-pills {
   background-color: var(--secondary-bg);
-  border: 1px solid var(--nav-pills-border);
+  border: 1px solid var(--border-color);
   border-radius: $border-radius;
   flex-wrap: nowrap;
   gap: 0.25rem;
@@ -347,8 +347,8 @@ mark {
 
     &.active {
       background-color: var(--nav-pills-active-bg);
-      border-color: var(--nav-pills-active-border);
-      color: var(--text-default);
+      border-color: var(--text-link);
+      color: var(--text-link);
     }
   }
 }
