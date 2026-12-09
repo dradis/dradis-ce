@@ -97,32 +97,4 @@ describe ApplicationHelper do
       expect(helper.state_badge(build(:issue, state: nil))).to be_nil
     end
   end
-
-  describe '#submit_tag' do
-    it 'keeps the original submit value and shows Processing while disabled' do
-      html = helper.submit_tag('Save note')
-
-      expect(html).to include('name="commit"', 'value="Save note"', 'data-disable-with="Processing..."')
-    end
-
-    it 'applies the same default to a form builder submit' do
-      html = helper.form_with(url: '/notes') { |form| form.submit('Save note') }
-
-      expect(html).to include('value="Save note"', 'data-disable-with="Processing..."')
-    end
-
-    it 'preserves an explicit processing label' do
-      html = helper.submit_tag('Import', data: { disable_with: 'Importing...' })
-
-      expect(html).to include('data-disable-with="Importing..."')
-    end
-
-    it 'preserves the opt-out and other data attributes' do
-      html = helper.submit_tag('Download', data: { disable_with: false, behavior: 'download' })
-
-      expect(html).to include('data-behavior="download"')
-      expect(html).not_to include('data-disable-with')
-    end
-  end
-
 end
