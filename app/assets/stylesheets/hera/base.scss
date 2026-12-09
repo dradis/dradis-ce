@@ -335,12 +335,11 @@ mark {
     transition: color 0.15s ease-in-out;
     white-space: nowrap;
 
-    &:focus {
-      box-shadow: none;
-    }
-
+    // Show the focus ring once the chip has slid over (300ms in the nav-pills controller)
     &:focus-visible {
-      box-shadow: 0 0 0 2px var(--text-link);
+      @media (prefers-reduced-motion: no-preference) {
+        transition: box-shadow 0s 0.3s, color 0.15s ease-in-out;
+      }
     }
 
     &:hover {
