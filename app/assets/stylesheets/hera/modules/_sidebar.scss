@@ -169,6 +169,10 @@ body:not(.has-sub-nav) {
       }
     }
 
+    .sidebar-section + .sidebar-section {
+      margin-top: var(--margin);
+    }
+
     .summary-link.active {
       a {
         color: var(--text-default);
