@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-describe 'CE API authentication', type: :request do
+describe 'CE API authentication', type: :request, if: Dradis.edition == :ce do
   let(:password) { 'shared-password' }
   let(:browser_user) { create(:user) }
   let(:api_user) { create(:user) }
