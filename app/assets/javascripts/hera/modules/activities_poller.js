@@ -16,8 +16,7 @@ class ActivitiesPoller {
   static POLLING_INTERVAL_MS = 10000;
 
   static init($poller) {
-    this.stop(this.element);
-    this.element = $poller[0];
+    this.initialized = true;
     // Current action name
     this.action = $poller.data('page-action');
     // Current board, if there is one. This might not be present.
@@ -56,21 +55,11 @@ class ActivitiesPoller {
   }
 
   static poll() {
-    clearTimeout(this.timer);
-    if (this.element?.isConnected) {
-      this.timer = setTimeout(() => this.request(), this.POLLING_INTERVAL_MS);
-    }
+    setTimeout(() => this.request(), this.POLLING_INTERVAL_MS);
   }
 
   static request() {
     return $.get(this.url, { last_poll: this.lastPoll });
-  }
-
-  static stop(element) {
-    if (this.element !== element) return;
-
-    this.element = null;
-    clearTimeout(this.timer);
   }
 
   static setAfter(val) {

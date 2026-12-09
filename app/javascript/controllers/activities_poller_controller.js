@@ -5,8 +5,4 @@ export default class extends Controller {
     ActivitiesPoller.init($(this.element))
     ActivitiesPoller.poll()
   }
-
-  disconnect() {
-    ActivitiesPoller.stop(this.element)
-  }
 }
