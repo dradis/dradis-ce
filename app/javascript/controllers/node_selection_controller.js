@@ -1,63 +1,112 @@
 import { Controller } from '@hotwired/stimulus'
 
+// This controller handles the node-selection modal tree (used for the Move
+// node operation). See ./app/views/nodes/modals/
+const LINK_SELECTOR = "a:not('.invalid-selection'):not('.toggle')"
+
 export default class extends Controller {
-  static targets = ['destination', 'moveToNode', 'moveToRoot', 'moveUnder', 'root', 'selection', 'submit']
-  static values = { allowDescendants: Boolean, nodeId: Number }
-
   connect() {
-    this.submitTarget.disabled = this.hasRootTarget
-      ? !this.rootTarget.checked && !this.selectionTarget.textContent
-      : !this.selectionTarget.textContent
+    this.$el = $(this.element)
+    this.$tree = this.$el.find('.tree-modal-box')
+
+    this.$nodeHiddenInput = this.$el.find(this.$el.data('hidden-field'))
+    this.allowDescendants = this.$el.data('allow-descendants')
+
+    this.disableSubmitBtn()
+
+    this.currentNodeContainer = `#node_${this.$el.data('node-id')}`
+
+    this.$destinationRadios = this.$el.find("input[name='node_move_destination']")
+    this.$destinationRadios.on('click', this.selectMoveDestination)
+
+    // When the user selects a node to move to...
+    // Bind to $tree rather than to the individual links, because not all
+    // links will be present on page load (most are lazy-loaded)
+    this.$tree.on('click', LINK_SELECTOR, this.selectNode)
   }
 
-  selectNode(event) {
-    event.preventDefault()
-    const link = event.currentTarget
-    // An invalid link stays inert on later clicks.
-    if (link.classList.contains('invalid-selection')) return
+  disconnect() {
+    this.$destinationRadios.off('click', this.selectMoveDestination)
+    this.$tree.off('click', LINK_SELECTOR, this.selectNode)
+  }
 
-    const node = link.parentElement
-    const nodeId = Number(node.dataset.nodeId)
-    const ancestor = node.closest(`[data-node-id="${this.nodeIdValue}"]`)
+  isDescendedFromCurrentNode($nodeLink) {
+    return $nodeLink.parents(this.currentNodeContainer).length > 0
+  }
 
-    if (this.hasRootTarget) this.moveToNodeTarget.click()
+  isCurrentNode($nodeLink) {
+    return $nodeLink.parent().data('node-id') === this.$el.data('node-id')
+  }
 
-    if (ancestor && (!this.allowDescendantsValue || nodeId === this.nodeIdValue)) {
-      link.classList.add('invalid-selection')
-      link.setAttribute('href', 'javascript:void(0)')
-      return
+  markAsInvalid($nodeLink) {
+    // This will prevent the click handler from being called again for this
+    // particular link:
+    $nodeLink.addClass('invalid-selection').attr('href', 'javascript:void(0)')
+  }
+
+  makeActiveSelection($nodeLink) {
+    this.$el.find('.active-selection').removeClass('active-selection')
+    $nodeLink.addClass('active-selection')
+  }
+
+  selectNode = (e) => {
+    e.preventDefault()
+
+    // Select the right radio button. Use 'click' instead of setting the
+    // 'checked' property directly so that the associated actions get
+    // triggered as well.
+    this.$el.find('#node_move_destination_node').click()
+
+    const $nodeLink = $(e.currentTarget)
+
+    // Nodes can't be moved underneath one of their own descendants:
+    if (this.isDescendedFromCurrentNode($nodeLink)) {
+      if (!this.allowDescendants || (this.allowDescendants && this.isCurrentNode($nodeLink))) {
+        this.markAsInvalid($nodeLink)
+        return false
+      }
     }
 
-    this.clearSelection()
-    link.dataset.nodeSelectionActive = ''
-    link.classList.add('active-selection')
-    this.destinationTarget.value = nodeId
-    this.selectionTarget.textContent = link.textContent
-    this.submitTarget.disabled = false
+    this.makeActiveSelection($nodeLink)
+
+    const selectedNodeId = $nodeLink.parent().data('node-id')
+    this.$nodeHiddenInput.val(selectedNodeId)
+
+    this.$el.find('#current-selection').text($nodeLink.text())
+    this.enableSubmitBtn()
   }
 
-  selectDestination(event) {
-    const moveToRoot = event.currentTarget === this.rootTarget
-    this.showDestination(moveToRoot)
-    this.submitTarget.disabled = !moveToRoot
-
-    if (moveToRoot) {
-      this.destinationTarget.value = ''
-      this.selectionTarget.textContent = ''
-      this.clearSelection()
+  selectMoveDestination = (e) => {
+    const $radio = $(e.currentTarget)
+    if ($radio.val() === 'root') {
+      // Use 'visibility' instead of hide() so the modal's height doesn't
+      // change
+      this.prepareForMoveToRoot()
+    } else {
+      this.prepareForMoveToNode()
+      this.disableSubmitBtn()
     }
   }
 
-  clearSelection() {
-    const link = this.element.querySelector('[data-node-selection-active]')
-    if (!link) return
-
-    link.removeAttribute('data-node-selection-active')
-    link.classList.remove('active-selection')
+  prepareForMoveToRoot() {
+    this.$el.find('#move-under').hide()
+    this.$el.find('#move-to-root').show()
+    this.$el.find('#node_parent_id').val(null)
+    this.enableSubmitBtn()
+    this.$el.find('#current-selection').text('')
+    this.$el.find('.active-selection').removeClass('active-selection')
   }
 
-  showDestination(moveToRoot) {
-    $(this.moveToRootTarget).toggle(moveToRoot)
-    $(this.moveUnderTarget).toggle(!moveToRoot)
+  prepareForMoveToNode() {
+    this.$el.find('#move-under').show()
+    this.$el.find('#move-to-root').hide()
+  }
+
+  disableSubmitBtn() {
+    this.$el.find('.btn-primary').prop('disabled', true)
+  }
+
+  enableSubmitBtn() {
+    this.$el.find('.btn-primary').prop('disabled', false)
   }
 }

@@ -1,5 +1,5 @@
 <div id="modal_move_evidence" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="modal-title" aria-hidden="true">
-  <%= simple_form_for [current_project, @node, @evidence], html: { class: 'form-horizontal modal-node-selection-form', data: { node_id: @node.id, hidden_field: '#evidence_node_id', allow_descendants: true } }  do |f| %>
+  <%= simple_form_for [current_project, @node, @evidence], html: { class: 'form-horizontal modal-node-selection-form', data: { controller: 'node-selection', node_id: @node.id, hidden_field: '#evidence_node_id', allow_descendants: true } }  do |f| %>
     <%= f.hidden_field :node_id %>
     <%= f.hidden_field :issue_id %>
     <%= f.hidden_field :original_updated_at, value: @evidence.updated_at.to_i %>
