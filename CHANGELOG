@@ -2,6 +2,7 @@
   - Editor: add drag and drop reordering of fields
   - Forms: show errors next to their fields instead of at the top of the form
   - Methodologies: show task counts and last update, and tidy up the board layout
+  - Pills: restyle as one control that slides to the selected option
   - Tables: add per-column filters, shown with a Filters toggle next to Columns
   - Tabs: remember the last selected tab when revisiting a view
   - [entity]:
