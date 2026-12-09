@@ -12,11 +12,7 @@ export default class extends Controller {
     this.minWidth = 224 // must match $sidebar-width in variables.scss
     this.updateMaxWidth()
 
-    if (this.isSidebarOpen()) {
-      this.open(true)
-    } else {
-      this.close(true)
-    }
+    this.isSidebarOpen() ? this.open() : this.close()
 
     if (
       $('[data-controller~=local-auto-save]').length &&
@@ -32,17 +28,8 @@ export default class extends Controller {
     if (this.resizableValue) this.applySavedWidth()
   }
 
-  disconnect() {
-    this.$validationFeed?.off('.sidebar')
-    this.stopResize()
-  }
-
   toggle() {
-    if (this.isSidebarOpen()) {
-      this.close()
-    } else {
-      this.open()
-    }
+    this.isSidebarOpen() ? this.close() : this.open()
   }
 
   windowResize() {
@@ -96,7 +83,7 @@ export default class extends Controller {
     this.startWidth = this.$sidebar.outerWidth()
 
     e.preventDefault()
-    $(document.body).addClass('user-select-none')
+    $('body').addClass('user-select-none')
     this.$sidebar.addClass('resizing')
   }
 
@@ -119,7 +106,7 @@ export default class extends Controller {
     if (!this.isResizing) return
 
     this.isResizing = false
-    $(document.body).removeClass('user-select-none')
+    $('body').removeClass('user-select-none')
     this.$sidebar.removeClass('resizing')
 
     const currentWidth = this.$sidebar.outerWidth()
@@ -160,18 +147,18 @@ export default class extends Controller {
     }
   }
 
-  open(skipChangeState = false) {
+  open() {
     this.$sidebar.removeClass('sidebar-collapsed').addClass('sidebar-expanded')
-    if (!skipChangeState) this.changeState(this.storageKeyValue, true)
+    this.changeState(this.storageKeyValue, true)
   }
 
   closeOnValidationSuccess() {
-    this.$validationFeed = $('[data-behavior~=validation-feed]')
-    if (this.$validationFeed.length === 0) {
+    const $validationFeed = $('[data-behavior~=validation-feed]')
+    if ($validationFeed.length === 0) {
       this.close(true)
       return
     }
-    this.$validationFeed.one('dradis:validation-loaded.sidebar', () => {
+    $validationFeed.one('dradis:validation-loaded', () => {
       const $validationResult = $(
         '[data-behavior~=validation-result-icon]:first'
       )
