@@ -329,8 +329,10 @@ mark {
     border: 1px solid transparent;
     border-radius: $border-radius;
     color: var(--text-muted);
+    isolation: isolate;
     padding: 0.375rem 0.875rem;
-    transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+    position: relative;
+    transition: color 0.15s ease-in-out;
     white-space: nowrap;
 
     &:focus {
@@ -345,10 +347,20 @@ mark {
       color: var(--text-default);
     }
 
+    // The chip is drawn in ::before so the nav-pills controller can slide it
     &.active {
-      background-color: var(--nav-pills-active-bg);
-      border-color: var(--text-link);
+      background-color: transparent;
       color: var(--text-link);
+
+      &::before {
+        background-color: var(--nav-pills-active-bg);
+        border: 1px solid var(--text-link);
+        border-radius: $border-radius;
+        content: '';
+        inset: -1px;
+        position: absolute;
+        z-index: -1;
+      }
     }
   }
 }
