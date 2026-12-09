@@ -29,6 +29,7 @@
     - [report type]:
       - [future tense verb] [reporting enhancement]
   - REST/JSON API enhancements:
+    - Authentication: require fresh HTTP Basic credentials for every CE API request, independently of browser sessions
     - [API entity]:
       - [future tense verb] [API enhancement]
   - Security Fixes:

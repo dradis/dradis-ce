@@ -12,6 +12,6 @@ Warden::Manager.serialize_from_session do |id|
 end
 
 Rails.configuration.middleware.use Warden::Manager do |manager|
-  manager.default_strategies :shared_password
+  manager.default_strategies :shared_password_form
   manager.failure_app = ->(env) { SessionsController.action(:failure).call(env) }
 end
