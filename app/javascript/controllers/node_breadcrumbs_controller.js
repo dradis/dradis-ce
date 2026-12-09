@@ -1,32 +1,21 @@
 import { Controller } from '@hotwired/stimulus'
 
+// This controller reads the node ancestors from the tree and outputs them on
+// the breadcrumbs.
 export default class extends Controller {
-  static targets = ['project']
-  static values = { nodeId: Number }
-
   connect() {
-    this.removeAncestors()
-    const tree = document.querySelector('[data-behavior~=sidebar-node-tree]')
-    let node = tree?.querySelector(`[data-node-id="${this.nodeIdValue}"]`)
-
-    while ((node = node?.parentElement.closest('[data-node-id]'))) {
-      const item = document.createElement('li')
-      item.className = 'breadcrumb-item'
-      item.dataset.behavior = 'node-ancestor-breadcrumb'
-
-      const link = document.createElement('a')
-      link.href = node.dataset.url
-      link.textContent = node.dataset.label
-      item.append(link)
-      this.projectTarget.after(item)
-    }
+    this.$el = $(this.element)
+    const nodeId = this.$el.find('li:last').data('node-id')
+    const $treeNode = $('.main-sidebar .tree-navigation').find(`[data-node-id='${nodeId}']`)
+    $treeNode.parents('[data-node-id]').each(this.insertElement)
   }
 
-  disconnect() {
-    this.removeAncestors()
-  }
-
-  removeAncestors() {
-    this.element.querySelectorAll('[data-behavior~=node-ancestor-breadcrumb]').forEach(item => item.remove())
+  insertElement = (index, element) => {
+    const $parent = $(element)
+    const parentLabel = $parent.data('label')
+    const parentHref = $parent.data('url')
+    const $newLi = $(`<li class='breadcrumb-item'><a href="${parentHref}"></a></li>`)
+      .insertAfter(this.$el.find('li:first'))
+    $newLi.find('a:last').text(parentLabel)
   }
 }
