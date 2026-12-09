@@ -106,8 +106,11 @@
     }
 
     &:last-of-type {
+      flex: 1 1 0;
+      min-width: 8rem;
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
     }
   }
 }
@@ -272,14 +275,16 @@
       .nav-link {
         border: 1px solid var(--border-color);
         border-bottom: none;
+        transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
 
         &.active {
           background-color: var(--nav-active-bg);
-          border: none;
+          border-color: var(--nav-active-bg);
           color: $white;
 
           &:hover {
-            color: var(--text-link-hover);
+            background-color: var(--nav-active-bg);
+            color: $white;
           }
         }
 
