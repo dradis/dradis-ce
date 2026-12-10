@@ -20,12 +20,12 @@ class RevisionPresenter < BasePresenter
     author.try(:name) || whodunnit.presence || 'System'
   end
 
-  def created_at
-    h.local_time(revision.created_at, format: RevisionsHelper::DATE_FORMAT)
-  end
-
   def created_at_ago
     h.local_time_ago(revision.created_at)
+  end
+
+  def revision_time
+    h.local_time(revision.created_at, format: RevisionsHelper::DATE_FORMAT)
   end
 
   # Uploads, imports and background jobs save revisions without a whodunnit

@@ -16,7 +16,7 @@
       <% end %>
       <span class="d-flex flex-column">
         <strong class="text-break"><%= revision_presenter.author_name %></strong>
-        <span class="text-muted"><%= revision_presenter.created_at %></span>
+        <span class="text-muted"><%= revision_presenter.revision_time %></span>
         <span class="text-muted"><%= revision_presenter.action %></span>
         <% if revision_iteration.first? %>
           <span class="text-muted">Current version</span>
