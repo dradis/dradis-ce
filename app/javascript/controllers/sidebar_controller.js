@@ -1,7 +1,7 @@
 import { Controller } from '@hotwired/stimulus'
 
 export default class extends Controller {
-  static values = { resizable: Boolean, storageKey: String }
+  static values = { resizable: Boolean, storageKey: { type: String, default: 'sidebar-expanded' } }
 
   connect() {
     this.$sidebar = $(this.element)
