@@ -7,7 +7,7 @@
   - [entity]:
     - [future tense verb] [feature]
   - Upgraded gems:
-    - msgpack, rack, sanitize, websocket-driver
+    - addressable, msgpack, rack, sanitize, websocket-driver
   - Bugs fixes:
     - Alerts: tone down alerts in dark mode and keep their links readable
     - Editor: stop the Fields view from occasionally undoing what you just typed
