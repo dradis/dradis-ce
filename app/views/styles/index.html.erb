@@ -6,7 +6,9 @@
   <nav class="d-flex flex-column" data-behavior="smooth-scroll-nav">
     <a href="#accordion" class="nav-link">Accordion</a>
     <a href="#alerts" class="nav-link">Alerts</a>
+    <a href="#avatars" class="nav-link">Avatars</a>
     <a href="#badges" class="nav-link">Badges</a>
+    <a href="#breadcrumbs" class="nav-link">Breadcrumbs</a>
     <a href="#buttons" class="nav-link">Buttons</a>
     <a href="#cards" class="nav-link">Cards</a>
     <a href="#combobox" class="nav-link">Combobox</a>
@@ -15,7 +17,9 @@
     <a href="#dots" class="nav-link">Dots Menu</a>
     <a href="#empty-states" class="nav-link">Empty States</a>
     <a href="#form-elements" class="nav-link">Form Elements</a>
+    <a href="#form-errors" class="nav-link">Form Errors</a>
     <a href="#icons" class="nav-link">Icons</a>
+    <a href="#loading" class="nav-link">Loading Spinners</a>
     <a href="#modals" class="nav-link">Modals</a>
     <a href="#toolbar" class="nav-link">Rich Toolbar</a>
     <a href="#tables" class="nav-link">Tables</a>
@@ -270,6 +274,31 @@
   </div>
 </div>
 
+<!-- Avatars -->
+<div class="content-container">
+  <div class="scroll-offset" id="avatars"></div>
+  <div class="style-header">
+    <h4 class="header-underline">Avatars</h4>
+    <a class="reveal-code" data-bs-toggle="collapse" href="#avatars-code"><i class="fa-solid fa-code"></i><label class="visually-hidden">Toggle code</label></a>
+  </div>
+  <div class="style-example">
+    <p>Render a user's avatar with the <code>avatar_image(user, size:)</code> helper. It falls back to the user's Gravatar, then to a default image. Use <code>size: 30</code> in lists and feeds, and <code>size: 40</code> next to a single user (e.g. a comment author). Add <code>include_name: true</code> to show the name after the image.</p>
+
+    <div class="d-flex align-items-center gap-4">
+      <%= avatar_image(current_user, size: 30) %>
+      <%= avatar_image(current_user, size: 40) %>
+      <%= avatar_image(current_user, include_name: true, size: 30) %>
+    </div>
+  </div>
+
+  <div class="style-code-wrapper collapse" id="avatars-code">
+    <%= highlight_code('
+&lt;%= avatar_image(user, size: 30) %&gt;
+&lt;%= avatar_image(user, size: 40) %&gt;
+&lt;%= avatar_image(user, include_name: true, size: 30) %&gt;', 'erb').html_safe %>
+  </div>
+</div>
+
 <!-- Badges -->
 <div class="content-container">
   <div class="scroll-offset" id="badges"></div>
@@ -315,6 +344,43 @@
 <span class="badge badge-state-draft">Draft</span>
 <span class="badge badge-state-ready-for-review">Ready for review</span>
 <span class="badge badge-state-published">Published</span>', 'html').html_safe %>
+  </div>
+</div>
+
+<!-- Breadcrumbs -->
+<div class="content-container">
+  <div class="scroll-offset" id="breadcrumbs"></div>
+  <div class="style-header">
+    <h4 class="header-underline">Breadcrumbs</h4>
+    <a class="reveal-code" data-bs-toggle="collapse" href="#breadcrumbs-code"><i class="fa-solid fa-code"></i><label class="visually-hidden">Toggle code</label></a>
+  </div>
+  <div class="style-example">
+    <p>Breadcrumbs go at the top of a page, above its content, starting from the project. Link every item except the last one, which is the current page and gets the <code>active</code> class. Each resource keeps its breadcrumbs in a <code>_breadcrumbs.html.erb</code> partial (e.g. <code>issues/_breadcrumbs.html.erb</code>).</p>
+
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="javascript:void(0)">Project name</a></li>
+        <li class="breadcrumb-item"><a href="javascript:void(0)">All issues</a></li>
+        <li class="breadcrumb-item active">SQL Injection in Login Form</li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="style-code-wrapper collapse" id="breadcrumbs-code">
+    <%= highlight_code('
+<nav>
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      &lt;%= link_to current_project.name, project_path(current_project) %&gt;
+    </li>
+    <li class="breadcrumb-item">
+      &lt;%= link_to \'All issues\', project_issues_path(current_project) %&gt;
+    </li>
+    <li class="breadcrumb-item active">
+      &lt;%= @issue.title %&gt;
+    </li>
+  </ol>
+</nav>', 'erb').html_safe %>
   </div>
 </div>
 
@@ -859,10 +925,10 @@
         <div class="col-md-6">
           <div class="mb-3">
             <label for="input-textarea" class="form-label">This is a textarea</label>
-            <textarea class="form-control" rows="9"></textarea>
+            <textarea class="form-control" id="input-textarea" rows="9"></textarea>
           </div>
           <div class="mb-3">
-            <input type="submit" class="btn btn-primary pull-right" value="Submit">
+            <input type="submit" class="btn btn-primary float-end" value="Submit">
           </div>
         </div>
       </div>
@@ -883,8 +949,8 @@
 <input type="text" id="input-invalid" class="form-control is-invalid">
 
 <label for="input-textarea" class="form-label">This is a textarea</label>
-<textarea class="form-control" rows="9"></textarea>
-<input type="submit" class="btn btn-primary pull-right" value="Submit">', 'html').html_safe %>
+<textarea class="form-control" id="input-textarea" rows="9"></textarea>
+<input type="submit" class="btn btn-primary float-end" value="Submit">', 'html').html_safe %>
     </div>
   </div>
 
@@ -913,13 +979,13 @@
         </div>
         <div class="col-3">
           <div class="form-check">
-            <input class="form-check-input" type="checkbox" value="" id="defaultCheck3checked" checked>
+            <input class="form-check-input" type="checkbox" value="" id="defaultCheck3" checked>
             <label class="form-check-label" for="defaultCheck3">
               Default checked
             </label>
           </div>
           <div class="form-check">
-            <input class="form-check-input" type="checkbox" value="" id="defaultCheck4checked" checked disabled>
+            <input class="form-check-input" type="checkbox" value="" id="defaultCheck4" checked disabled>
             <label class="form-check-label" for="defaultCheck4">
               Disabled checked
             </label>
@@ -927,13 +993,13 @@
         </div>
         <div class="col-3">
           <div class="form-check">
-            <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios" value="option1">
+            <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1" value="option1">
             <label class="form-check-label" for="exampleRadios1">
               Default
             </label>
           </div>
           <div class="form-check">
-            <input class="form-check-input" type="radio" name="exampleRadiosDisabled" id="exampleRadios2" value="option3" disabled>
+            <input class="form-check-input" type="radio" name="exampleRadiosDisabled" id="exampleRadios3" value="option3" disabled>
             <label class="form-check-label" for="exampleRadios3">
               Disabled radio
             </label>
@@ -973,14 +1039,14 @@
 </div>
 
 <div class="form-check">
-  <input class="form-check-input" type="checkbox" value="" id="defaultCheck3checked" checked>
+  <input class="form-check-input" type="checkbox" value="" id="defaultCheck3" checked>
   <label class="form-check-label" for="defaultCheck3">
     Default checked
   </label>
 </div>
 
 <div class="form-check">
-  <input class="form-check-input" type="checkbox" value="" id="defaultCheck4checked" checked disabled>
+  <input class="form-check-input" type="checkbox" value="" id="defaultCheck4" checked disabled>
   <label class="form-check-label" for="defaultCheck4">
     Disabled checked
   </label>
@@ -1061,6 +1127,41 @@
   <label class="form-check-label" for="customSwitch2disabled">Disabled checked switch checkbox input</label>
 </div>', 'html').html_safe %>
     </div>
+  </div>
+</div>
+
+<!-- Form Errors -->
+<div class="content-container">
+  <div class="scroll-offset" id="form-errors"></div>
+  <div class="style-header">
+    <h4 class="header-underline">Form Errors</h4>
+    <a class="reveal-code" data-bs-toggle="collapse" href="#form-errors-code"><i class="fa-solid fa-code"></i><label class="visually-hidden">Toggle code</label></a>
+  </div>
+  <div class="style-example">
+    <p>Show errors next to the field they belong to. With <code>simple_form</code> this happens automatically: the field gets <code>is-invalid</code> and the message appears below it in <code>invalid-feedback</code>. Add <code>f.error_notification</code> at the top of the form for the banner.</p>
+    <p>For an error that doesn't belong to any field, pass it to the banner with <code>f.error_notification message: ...</code> so it isn't lost.</p>
+
+    <div class="row">
+      <div class="col-6">
+        <div class="alert alert-danger">Please review the problems below:</div>
+        <div class="mb-3 string required node_label">
+          <label class="form-label string required" for="example_node_label">Label <span class="required-input">*</span></label>
+          <input class="form-control is-invalid string required" aria-invalid="true" type="text" id="example_node_label">
+          <div class="invalid-feedback">Label can&#39;t be blank</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="style-code-wrapper collapse" id="form-errors-code">
+    <%= highlight_code('
+&lt;%= simple_form_for [current_project, @node] do |f| %&gt;
+  &lt;%= f.error_notification %&gt;
+  &lt;%= f.input :label %&gt;
+&lt;% end %&gt;
+
+&lt;%# For errors that do not belong to a field %&gt;
+&lt;%= f.error_notification message: @node.errors.full_messages_for(:parent_id).to_sentence.presence %&gt;', 'erb').html_safe %>
   </div>
 </div>
 
@@ -1195,6 +1296,33 @@
   </div>
 </div>
 
+<!-- Loading Spinners -->
+<div class="content-container">
+  <div class="scroll-offset" id="loading"></div>
+  <div class="style-header">
+    <h4 class="header-underline">Loading Spinners</h4>
+    <a class="reveal-code" data-bs-toggle="collapse" href="#loading-code"><i class="fa-solid fa-code"></i><label class="visually-hidden">Toggle code</label></a>
+  </div>
+  <div class="style-example">
+    <p>Use the <code>spinner_tag</code> helper while content loads. It centers the spinner by default; pass <code>align: 'start'</code> and <code>inline: true</code> to place it next to text. Use <code>spinner-border-sm</code> inside buttons, table cells and other small spaces.</p>
+
+    <div class="d-flex align-items-center gap-5">
+      <%= spinner_tag %>
+      <%= spinner_tag spinner_class: 'spinner-border-sm text-primary', inline: true %>
+      <%= render 'shared/liquid_loading' %>
+    </div>
+  </div>
+
+  <div class="style-code-wrapper collapse" id="loading-code">
+    <%= highlight_code('
+&lt;%= spinner_tag %&gt;
+&lt;%= spinner_tag spinner_class: \'spinner-border-sm text-primary\', inline: true %&gt;
+
+&lt;%# Inline note while Liquid content renders %&gt;
+&lt;%= render \'shared/liquid_loading\' %&gt;', 'erb').html_safe %>
+  </div>
+</div>
+
 <!-- Modals -->
 <div class="content-container">
   <div class="scroll-offset" id="modals"></div>
@@ -1206,7 +1334,7 @@
     <a class="btn btn-primary" data-bs-toggle="modal" href="#modal-example">Click for modal</a>
   </div>
 
-  <div id="modal-example" class="modal fade" tab-index="-1">
+  <div id="modal-example" class="modal fade" tabindex="-1">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
@@ -1232,7 +1360,7 @@
 <a class="btn btn-primary" data-bs-toggle="modal" href="#modal-example">Click for modal</a>
 
 // This block must be added as a partial to the modals section of "layouts/Hera.html.erb" near the end of the file.
-<div id="modal-example" class="modal fade" tab-index="-1">
+<div id="modal-example" class="modal fade" tabindex="-1">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
@@ -1302,7 +1430,8 @@
     <a class="reveal-code" data-bs-toggle="collapse" href="#tables-code"><i class="fa-solid fa-code"></i><label class="visually-hidden">Toggle code</label></a>
   </div>
   <div class="style-example">
-    <p>Tables in Dradis have a special structure in order to allow them to be scrollable and sortable. The below table is an example of a table exceeding the container boundaries but all data is still visisible thanks to a horizontally scrollable table wrapper.</p>
+    <p>Tables in Dradis have a special structure in order to allow them to be scrollable and sortable. The below table is an example of a table exceeding the container boundaries but all data is still visible thanks to a horizontally scrollable table wrapper.</p>
+    <p>Row actions go in a last <code>Actions</code> column with the <code>column-actions</code> class. Its links only show when the row is hovered or has focus. <code>data-column-visible="false"</code> keeps a column out of the Columns menu, so the Select and Actions columns can't be hidden. Give cells with formatted content (dates, badges, links) a <code>data-sort</code> value so they sort by the raw value.</p>
 
     <div class="d-flex justify-content-center mt-4">
       <div class="table-wrapper">
@@ -1319,6 +1448,7 @@
               <th>Col 3 Header</th>
               <th>Col 4 Header</th>
               <th>Col 5 Header</th>
+              <th class="no-sort" data-column-visible="false"><span class="visually-hidden">Actions</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1328,7 +1458,11 @@
               <td data-sort="Row 1 Col 2 Data">Row 1 Col 2 Data</td>
               <td data-sort="Row 1 Col 3 Data">Row 1 Col 3 Data</td>
               <td data-sort="Row 1 Col 4 Data">Row 1 Col 4 Data</td>
-              <td data-sort="Row 1 Col 4 Data">Row 1 Col 5 Data</td>
+              <td data-sort="Row 1 Col 5 Data">Row 1 Col 5 Data</td>
+              <td class="column-actions">
+                <a href="javascript:void(0)"><i class="fa-solid fa-pencil"></i> Edit</a>
+                <a href="javascript:void(0)" class="text-error-hover"><i class="fa-solid fa-trash"></i> Delete</a>
+              </td>
             </tr>
             <tr id="name_of_entity-2">
               <td class="select-checkbox" data-behavior="select-checkbox"></td>
@@ -1336,7 +1470,11 @@
               <td data-sort="Row 2 Col 2 Data">Row 2 Col 2 Data</td>
               <td data-sort="Row 2 Col 3 Data">Row 2 Col 3 Data</td>
               <td data-sort="Row 2 Col 4 Data">Row 2 Col 4 Data</td>
-              <td data-sort="Row 2 Col 4 Data">Row 2 Col 5 Data</td>
+              <td data-sort="Row 2 Col 5 Data">Row 2 Col 5 Data</td>
+              <td class="column-actions">
+                <a href="javascript:void(0)"><i class="fa-solid fa-pencil"></i> Edit</a>
+                <a href="javascript:void(0)" class="text-error-hover"><i class="fa-solid fa-trash"></i> Delete</a>
+              </td>
             </tr>
             <tr id="name_of_entity-3">
               <td class="select-checkbox" data-behavior="select-checkbox"></td>
@@ -1344,7 +1482,11 @@
               <td data-sort="Row 3 Col 2 Data">Row 3 Col 2 Data</td>
               <td data-sort="Row 3 Col 3 Data">Row 3 Col 3 Data</td>
               <td data-sort="Row 3 Col 4 Data">Row 3 Col 4 Data</td>
-              <td data-sort="Row 3 Col 4 Data">Row 3 Col 5 Data</td>
+              <td data-sort="Row 3 Col 5 Data">Row 3 Col 5 Data</td>
+              <td class="column-actions">
+                <a href="javascript:void(0)"><i class="fa-solid fa-pencil"></i> Edit</a>
+                <a href="javascript:void(0)" class="text-error-hover"><i class="fa-solid fa-trash"></i> Delete</a>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -1369,6 +1511,7 @@
         <th>Col 3 Header</th>
         <th>Col 4 Header</th>
         <th>Col 5 Header</th>
+        <th class="no-sort" data-column-visible="false"><span class="visually-hidden">Actions</span></th>
       </tr>
     </thead>
     <tbody>
@@ -1379,6 +1522,10 @@
         <td data-sort="Row 1 Col 3 Data">Row 1 Col 3 Data</td>
         <td data-sort="Row 1 Col 4 Data">Row 1 Col 4 Data</td>
         <td data-sort="Row 1 Col 5 Data">Row 1 Col 5 Data</td>
+        <td class="column-actions">
+          <a href="#"><i class="fa-solid fa-pencil"></i> Edit</a>
+          <a href="#" class="text-error-hover"><i class="fa-solid fa-trash"></i> Delete</a>
+        </td>
       </tr>
       <tr id="name_of_entity-2">
         <td class="select-checkbox" data-behavior="select-checkbox"></td>
@@ -1387,6 +1534,10 @@
         <td data-sort="Row 2 Col 3 Data">Row 2 Col 3 Data</td>
         <td data-sort="Row 2 Col 4 Data">Row 2 Col 4 Data</td>
         <td data-sort="Row 2 Col 5 Data">Row 2 Col 5 Data</td>
+        <td class="column-actions">
+          <a href="#"><i class="fa-solid fa-pencil"></i> Edit</a>
+          <a href="#" class="text-error-hover"><i class="fa-solid fa-trash"></i> Delete</a>
+        </td>
       </tr>
       <tr id="name_of_entity-3">
         <td class="select-checkbox" data-behavior="select-checkbox"></td>
@@ -1395,6 +1546,10 @@
         <td data-sort="Row 3 Col 3 Data">Row 3 Col 3 Data</td>
         <td data-sort="Row 3 Col 4 Data">Row 3 Col 4 Data</td>
         <td data-sort="Row 3 Col 5 Data">Row 3 Col 5 Data</td>
+        <td class="column-actions">
+          <a href="#"><i class="fa-solid fa-pencil"></i> Edit</a>
+          <a href="#" class="text-error-hover"><i class="fa-solid fa-trash"></i> Delete</a>
+        </td>
       </tr>
     </tbody>
   </table>
@@ -1670,8 +1825,8 @@
     <%= highlight_code('
 <h1>Heading 1</h1>
 <h2>Heading 2</h2>
-<h4 class="header-underline">>Heading 3</h4>
-<h4 class="header-underline">>Heading 4</h4>
+<h3>Heading 3</h3>
+<h4>Heading 4</h4>
 <h5>Heading 5</h5>
 <h6>Heading 6</h6>
 
