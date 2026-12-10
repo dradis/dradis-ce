@@ -29,6 +29,10 @@ ins {
 
   &.active {
     background-color: var(--secondary-bg-strong);
+
+    .revision-system {
+      background-color: var(--primary-bg);
+    }
   }
 
   &:hover {

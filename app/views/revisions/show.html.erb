@@ -7,12 +7,15 @@
 <% content_for :sidebar do %>
   <div class="header">
     <div class="header-inner">
-      <h5 class="header-name">
-        <i class="fa-solid fa-clock-rotate-left me-1" aria-hidden="true"></i>History
-      </h5>
+      <h5 class="header-name">History</h5>
+      <div class="options">
+        <%= link_to '#history', data: { bs_toggle: 'collapse', behavior: 'collapse-collection' } do %>
+          <i class="fa-solid fa-chevron-up" data-behavior="toggle-chevron"></i><span class="visually-hidden">Toggle history list</span>
+        <% end %>
+      </div>
     </div>
   </div>
-  <ol class="list-unstyled d-flex flex-column">
+  <ol id="history" class="collapse show list-unstyled d-flex flex-column">
     <%= render partial: 'version', collection: @revisions, as: :revision %>
   </ol>
 <% end %>
@@ -64,6 +67,8 @@
         </p>
       <% end %>
       <div class="revision-diff" data-behavior="revision-diff"><%= @diffed_revision.diff.format_as(:color) %></div>
+    <% elsif @revision.previous.nil? %>
+      <p class="text-muted">First version. Nothing to compare with.</p>
     <% end %>
   </div>
 <% end %>
