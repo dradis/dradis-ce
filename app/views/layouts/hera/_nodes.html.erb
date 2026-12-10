@@ -15,7 +15,7 @@
 
   <ul class="nodes-nav tree-navigation">
     <div id="node_tree" class="note-list collapse show" data-behavior="node-tree-content" data-sidebar-section-target="content">
-      <div class="nodes-list">
+      <div class="nodes-list" data-behavior="node-tree-list">
         <% if @nodes.empty? %>
           <%= render 'shared/empty_state',
             actions_partial: 'layouts/hera/nodes/empty_state_actions',
