@@ -18,7 +18,7 @@ class ActivitiesPoller {
   static init($poller) {
     this.initialized = true;
     // Current action name
-    this.action = $poller.data('action');
+    this.action = $poller.data('page-action');
     // Current board, if there is one. This might not be present.
     this.boardId = $poller.data('board-id');
     // Current board name, if there is one. This might not be present.
@@ -32,7 +32,7 @@ class ActivitiesPoller {
     // Current card path, if there is one. This might not be present.
     this.cardPath = $poller.data('card-path');
     // Current controller name
-    this.controller = $poller.data('controller');
+    this.controller = $poller.data('page-controller');
     // Current list, if there is one. This might not be present.
     this.listId = $poller.data('list-id');
     // Current list name, if there is one. This might not be present.

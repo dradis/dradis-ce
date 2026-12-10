@@ -1,7 +1,7 @@
 <aside>
-  <div class="secondary-sidebar sidebar" data-behavior="sidebar" data-storage-key="secondary-sidebar-expanded">
+  <div class="secondary-sidebar sidebar" data-controller="sidebar" data-sidebar-storage-key-value="secondary-sidebar-expanded" data-action="resize@window->sidebar#windowResize">
     <div class="sidebar-toggle">
-      <a href="javascript:void(0)" class="sidebar-toggle-link" data-behavior="sidebar-toggle">
+      <a href="javascript:void(0)" class="sidebar-toggle-link" data-action="click->sidebar#toggle">
         <i class="fa-solid fa-chevron-left sidebar-toggle-icon"></i>
         <span class="visually-hidden">Toggle sidebar</span>
       </a>

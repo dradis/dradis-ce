@@ -29,11 +29,6 @@
 //= require hera/modules/rtp_validation
 //= require hera/modules/subscriptions
 
-//= require hera/vendor/jquery.breadcrumbs
-//= require hera/vendor/jquery.treemodal
-//= require hera/vendor/jquery.treenav
-
-//= require hera/behaviors
 //= require hera/engines
 
 //= require hera/modules/activities_poller
@@ -43,7 +38,6 @@
 //= require hera/modules/nodes
 //= require hera/modules/project_board_colors
 //= require hera/modules/search
-//= require hera/modules/sidebar
 //= require hera/modules/try_pro
 //= require hera/modules/uploads
 
