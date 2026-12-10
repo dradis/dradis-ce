@@ -57,7 +57,7 @@
                 <%= tag_and_name_for(@issue) %>
               </span>
             </h4>
-            <div id="<%= dom_id(@issue) %>_text" class="content-textile" data-behavior="content-textile" data-controller="quote-selector">
+            <div id="<%= dom_id(@issue) %>_text" class="content-textile" data-behavior="content-textile" data-controller="quote-selector" data-action="mouseup@document->quote-selector#showButton mousedown@document->quote-selector#handleMouseDown">
               <%= markup(@issue.text) %>
             </div>
           </div>
