@@ -92,7 +92,7 @@ GEM
       activerecord (>= 3.0)
     acts_as_tree (2.9.1)
       activerecord (>= 3.0.0)
-    addressable (2.9.2)
+    addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
     ast (2.4.3)
     autoprefixer-rails (10.4.13.0)
@@ -386,7 +386,7 @@ GEM
     psych (5.3.1)
       date
       stringio
-    public_suffix (7.0.5)
+    public_suffix (7.1.0)
     puma (7.2.3)
       nio4r (~> 2.0)
     racc (1.8.1)

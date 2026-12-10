@@ -247,6 +247,11 @@
     },
     // Ajax form
     _loadFields: function(data, fieldValues) {
+      // Several loads can overlap (initial load, Fields button, auto-save
+      // restore). Only the latest may render, or a stale response replaces
+      // the inputs the user is already typing into.
+      const requestId = this._fieldsRequestId = (this._fieldsRequestId || 0) + 1;
+
       $.post({
         url: this.$element.data('paths').form_url,
         data: {source: data, field_values: fieldValues, editor_id: this._editorId},
@@ -254,6 +259,8 @@
           this.options.$fields.addClass('loading-indicator').text('Loading...');
         }.bind(this),
         success: function(result) {
+          if (requestId !== this._fieldsRequestId) { return; }
+
           this.options.$fields.removeClass('loading-indicator')
             .html(result);
           this.bindFieldGroup(this.options.$fields);
