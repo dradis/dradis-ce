@@ -14,11 +14,6 @@ module Dradis::CE::API
       end
     end
 
-    # Register a new Warden strategy for API authentication
-    initializer 'dradis-api.warden' do
-      Warden::Strategies.add(:api_auth, Dradis::CE::API::WardenStrategy)
-    end
-
     initializer 'dradis-api.insert_middleware' do |app|
       app.config.middleware.insert_before Warden::Manager, Dradis::CE::API::CatchJSONParseErrors
     end

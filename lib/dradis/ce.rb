@@ -24,3 +24,7 @@ require 'html/pipeline/dradis/textile_filter'
 require 'html/pipeline/dradis/sanitize'
 
 require 'authentication_strategies'
+
+require_relative 'ce/strategies/shared_password/base'
+require_relative 'ce/strategies/shared_password/basic'
+require_relative 'ce/strategies/shared_password/form'
