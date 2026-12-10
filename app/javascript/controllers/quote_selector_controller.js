@@ -15,9 +15,21 @@ export default class extends Controller {
 
     this.button = this.buildButton()
     this.element.append(this.button)
+
+    this.listeners = new AbortController()
+    const { signal } = this.listeners
+
+    this.element.addEventListener('dradis:liquid-rendered', () => this.restoreButton(), { signal })
+
+    // Get the selected text positions so we can place the quote box above it
+    document.addEventListener('mouseup', () => this.showButton(), { signal })
+
+    // Clear the quote box and selection
+    document.addEventListener('mousedown', (event) => this.handleMouseDown(event), { signal })
   }
 
   disconnect() {
+    this.listeners?.abort()
     this.button?.remove()
   }
 

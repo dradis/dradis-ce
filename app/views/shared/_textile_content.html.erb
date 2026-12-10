@@ -1,10 +1,8 @@
 <% content = record.is_a?(Note) ? record.text : record.content %>
-<% quote_enabled = local_assigns.fetch(:quote_selector, true) %>
 
 <%= content_tag :div, class: 'content-textile', data: {
   behavior: 'content-textile',
-  controller: (quote_enabled ? 'liquid-async quote-selector' : 'liquid-async'),
-  action: ('mouseup@document->quote-selector#showButton mousedown@document->quote-selector#handleMouseDown dradis:liquid-rendered->quote-selector#restoreButton' if quote_enabled),
+  controller: (local_assigns.fetch(:quote_selector, true) ? 'liquid-async quote-selector' : 'liquid-async'),
   liquid_async_content_value: content,
   liquid_async_url_value: preview_path
 } do %>
