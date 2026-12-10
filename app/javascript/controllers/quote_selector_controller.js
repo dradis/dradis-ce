@@ -21,15 +21,6 @@ export default class extends Controller {
     this.button?.remove()
   }
 
-  // Liquid replaces the content and removes the quote button.
-  restoreButton() {
-    this.element.append(this.button)
-  }
-
-  handleMouseDown(event) {
-    if (!event.target.parentElement?.matches(BUTTON_SELECTOR) && !event.shiftKey) this.clear()
-  }
-
   buildButton() {
     const button = document.createElement('div')
     button.className = 'selection-quote-button d-none'
@@ -52,6 +43,10 @@ export default class extends Controller {
     return $('[data-controller~=editor-toolbar]:visible').data('editorToolbar')
   }
 
+  handleMouseDown(event) {
+    if (!event.target.parentElement?.matches(BUTTON_SELECTOR) && !event.shiftKey) this.clear()
+  }
+
   quote() {
     const editor = this.editor()
     const affix = editor.affixesLibrary('quote', document.getSelection().toString())
@@ -60,6 +55,11 @@ export default class extends Controller {
     editor.$target[0].scrollIntoView({ behavior: 'smooth' })
 
     this.clear()
+  }
+
+  // Liquid replaces the content and removes the quote button.
+  restoreButton() {
+    this.element.append(this.button)
   }
 
   showButton() {
