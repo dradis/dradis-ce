@@ -1,7 +1,7 @@
 GIT
   remote: https://github.com/dradis/dradis-projects.git
-  revision: 7152b9438a1681912a6ec757dad42acce91643e5
-  branch: projects/remap-styled-image-urls
+  revision: 61437e8e8fad98fd89c2ab43ba9528665afecae8
+  branch: main
   specs:
     dradis-projects (5.5.0)
       dradis-plugins (>= 4.8.0)

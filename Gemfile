@@ -229,7 +229,7 @@ gem 'dradis-api', path: 'engines/dradis-api'
 gem 'dradis-echo', path: 'engines/dradis-echo'
 
 # Import / export project data
-gem 'dradis-projects', github: 'dradis/dradis-projects', branch: 'projects/remap-styled-image-urls'
+gem 'dradis-projects', github: 'dradis/dradis-projects', branch: 'main'
 
 plugins_file = 'Gemfile.plugins'
 if File.exist?(plugins_file)
