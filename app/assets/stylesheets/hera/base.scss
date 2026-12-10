@@ -32,7 +32,7 @@
 }
 
 body:not(.unauthenticated) {
-  background-color: var(--primary-bg);
+  background-color: var(--body-bg);
   display: grid;
   font-family: 'ProximaNovaLight', 'system-ui';
   min-height: 100vh;
@@ -233,6 +233,7 @@ fieldset.check_boxes {
   padding: 1rem 0;
   position: sticky;
   width: 100%;
+  z-index: 3; // above raised form controls, below dropdowns and comboboxes (4)
 
   @media (max-width: 991px) {
     margin-top: 2rem;
@@ -392,6 +393,10 @@ pre {
 
 .required-input {
   color: var(--text-error);
+
+  .text-muted & {
+    color: inherit;
+  }
 }
 
 ::selection,

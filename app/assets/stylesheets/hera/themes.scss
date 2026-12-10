@@ -20,6 +20,7 @@
   --alert-warning-border: #{rgba($yellow-500, 0.2)};
 
   // Backgrounds
+  --body-bg: #{mix($brand-500, darken($grey-900, 3%), 3%)};
   --brand-bg: #{$brand-500};
   --brand-fg: #{$white};
   --nav-active-bg: #{$brand-600};
@@ -32,6 +33,7 @@
   // Borders & shadows
   --border-color: #{$grey-700};
   --border-color-dark: #{$grey-300};
+  --border-color-medium: #{$grey-600};
 
   // Buttons
   --btn-outline-info-color: #{$green-500};
@@ -128,6 +130,7 @@
   --alert-warning-border: #{rgba($yellow-600, 0.25)};
 
   // Backgrounds
+  --body-bg: #{$brand-25};
   --brand-bg: #{$brand-500};
   --brand-fg: #{$white};
   --nav-active-bg: #{$brand-500};
@@ -140,6 +143,7 @@
   // Borders & shadows
   --border-color: #{$grey-200};
   --border-color-dark: #{$grey-900};
+  --border-color-medium: #{$grey-500};
 
   // Buttons
   --btn-outline-info-color: #{darken($green-700, 10%)};
