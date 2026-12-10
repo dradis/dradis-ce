@@ -33,12 +33,7 @@ module Dradis::CE::API
       # Accept Basic credentials only, without session persistence or browser timeout/activity callbacks.
       return if warden.authenticate(:shared_password_basic, store: false, run_callbacks: false)
 
-      # Preserve this API response instead of invoking Warden's browser failure app.
-      warden.custom_failure!
-      response.headers['WWW-Authenticate'] = 'Basic realm="API"'
-      response.headers['Content-Type'] = 'application/json'
-      self.status = warden.winning_strategy ? :forbidden : :unauthorized
-      self.response_body = { message: 'Requires authentication' }.to_json
+      render_unauthorized
     end
 
     # Pretty-print JSON output
@@ -78,6 +73,15 @@ module Dradis::CE::API
         description: "No authentication credentials have been provided.
           Please use one of the supported authentication methods (token or basic authentication)"
       }, status: 401
+    end
+
+    def render_unauthorized
+      # Preserve this API response instead of invoking Warden's browser failure app.
+      warden.custom_failure!
+      response.headers['WWW-Authenticate'] = 'Basic realm="API"'
+      response.headers['Content-Type'] = 'application/json'
+      self.status = warden.winning_strategy ? :forbidden : :unauthorized
+      self.response_body = { message: 'Requires authentication' }.to_json
     end
 
     # ----------------------------------------------------------- Avoid cookies
