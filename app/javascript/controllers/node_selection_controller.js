@@ -2,21 +2,23 @@ import { Controller } from '@hotwired/stimulus'
 
 // This controller handles the node-selection modal tree (used for the Move
 // node operation). See ./app/views/nodes/modals/
-const LINK_SELECTOR = "a:not('.invalid-selection'):not('.toggle')"
+const LINK_SELECTOR = '[data-behavior~=sidebar-node-link]:not(.invalid-selection)'
 
 export default class extends Controller {
+  static targets = ['currentSelection', 'destinationRadio', 'moveToRoot', 'moveUnder', 'nodeInput', 'nodeRadio', 'submit', 'tree']
+
   connect() {
     this.$el = $(this.element)
-    this.$tree = this.$el.find('.tree-modal-box')
+    this.$tree = $(this.treeTarget)
 
-    this.$nodeHiddenInput = this.$el.find(this.$el.data('hidden-field'))
+    this.$nodeHiddenInput = $(this.nodeInputTarget)
     this.allowDescendants = this.$el.data('allow-descendants')
 
     this.disableSubmitBtn()
 
-    this.currentNodeContainer = `#node_${this.$el.data('node-id')}`
+    this.currentNodeContainer = `[data-node-tree-target~=node][data-node-id='${this.$el.data('node-id')}']`
 
-    this.$destinationRadios = this.$el.find("input[name='node_move_destination']")
+    this.$destinationRadios = $(this.destinationRadioTargets)
     this.$destinationRadios.on('click', this.selectMoveDestination)
 
     // When the user selects a node to move to...
@@ -52,10 +54,12 @@ export default class extends Controller {
   selectNode = (e) => {
     e.preventDefault()
 
-    // Select the right radio button. Use 'click' instead of setting the
-    // 'checked' property directly so that the associated actions get
-    // triggered as well.
-    this.$el.find('#node_move_destination_node').click()
+    // Select the right radio button and run what its click handler runs.
+    if (this.hasNodeRadioTarget) {
+      this.nodeRadioTarget.checked = true
+      this.prepareForMoveToNode()
+      this.disableSubmitBtn()
+    }
 
     const $nodeLink = $(e.currentTarget)
 
@@ -72,7 +76,7 @@ export default class extends Controller {
     const selectedNodeId = $nodeLink.parent().data('node-id')
     this.$nodeHiddenInput.val(selectedNodeId)
 
-    this.$el.find('#current-selection').text($nodeLink.text())
+    $(this.currentSelectionTarget).text($nodeLink.text())
     this.enableSubmitBtn()
   }
 
@@ -89,24 +93,24 @@ export default class extends Controller {
   }
 
   prepareForMoveToRoot() {
-    this.$el.find('#move-under').hide()
-    this.$el.find('#move-to-root').show()
-    this.$el.find('#node_parent_id').val(null)
+    $(this.moveUnderTarget).hide()
+    $(this.moveToRootTarget).show()
+    this.$nodeHiddenInput.val(null)
     this.enableSubmitBtn()
-    this.$el.find('#current-selection').text('')
+    $(this.currentSelectionTarget).text('')
     this.$el.find('.active-selection').removeClass('active-selection')
   }
 
   prepareForMoveToNode() {
-    this.$el.find('#move-under').show()
-    this.$el.find('#move-to-root').hide()
+    $(this.moveUnderTarget).show()
+    $(this.moveToRootTarget).hide()
   }
 
   disableSubmitBtn() {
-    this.$el.find('.btn-primary').prop('disabled', true)
+    $(this.submitTarget).prop('disabled', true)
   }
 
   enableSubmitBtn() {
-    this.$el.find('.btn-primary').prop('disabled', false)
+    $(this.submitTarget).prop('disabled', false)
   }
 }
