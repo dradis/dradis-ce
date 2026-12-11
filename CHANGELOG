@@ -13,6 +13,7 @@
   - Bugs fixes:
     - Alerts: tone down alerts in dark mode and keep their links readable
     - Editor: stop the Fields view from occasionally undoing what you just typed
+    - Issues and evidence: Keep default table columns visible when report template fields are shown
     - Projects: update image URLs that use the new image syntax when importing a project package
     - Uploads: report failed background uploads as failed in the API
     - [entity]:
