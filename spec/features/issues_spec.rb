@@ -389,6 +389,25 @@ describe 'Issues pages' do
 
         it_behaves_like 'a page with a comments feed hook'
 
+        it 'restores the draft after a Turbo stream replaces the form', js: true do
+          fill_in 'comment[content]', with: 'test comment draft'
+
+          page.execute_script <<~JS
+            const form = document.querySelector('form[data-behavior~=add-comment]')
+            form.id = 'comment-form-stream-test'
+            const replacement = form.cloneNode(true)
+            replacement.dataset.streamTest = ''
+            replacement.querySelector('textarea').textContent = ''
+            Turbo.renderStreamMessage(
+              `<turbo-stream action="replace" target="${form.id}"><template>${replacement.outerHTML}</template></turbo-stream>`
+            )
+          JS
+
+          within 'form[data-stream-test]' do
+            expect(page).to have_field('comment[content]', with: 'test comment draft')
+          end
+        end
+
         let(:subscribable) { @issue }
         it_behaves_like 'a page with subscribe/unsubscribe links'
 
