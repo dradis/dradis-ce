@@ -20,7 +20,7 @@ describe 'node pages' do
     describe "clicking the '+' button in the 'Nodes' sidebar", js: true do
       before do
         visit project_path(current_project)
-        find('.main-sidebar .header a').click
+        find('.main-sidebar .header [data-behavior~=add-node]').click
       end
 
       let(:submit_form) { click_button 'Add' }

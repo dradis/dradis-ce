@@ -7,6 +7,7 @@ $primary: $brand-500;
 $dark: $brand-900;
 
 // Bootstrap Overrides
+$blue: $blue-500;
 $green: $green-500;
 $orange: $orange-500;
 $red: $red-500;
@@ -33,6 +34,11 @@ $focus-shadow: 0 0 0 0.2rem unquote(#{$primary}80) !important;
 // Spacing
 $margin: 1.5rem;
 $padding: 1.5rem;
+
+// States (from d3.js to match board progress bars)
+$state-draft-color: #ff99a8;
+$state-published-color: #84d784;
+$state-review-color: #ffc700;
 
 // This line must be last to override BS5 colors.
 @import 'bootstrap/variables';

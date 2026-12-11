@@ -55,11 +55,11 @@ class NodesController < NestedNodeResourceController
     end
 
     flash[:notice] = "Successfully created #{list.length} node#{'s' if list.many?}"
-    redirect_to (if @parent
-                   project_node_path(current_project, @parent)
-                 else
-                   project_path(current_project)
-                 end)
+    if @parent
+      redirect_to project_node_path(current_project, @parent)
+    else
+      redirect_to project_path(current_project)
+    end
   end
 
   # POST /nodes/sort
@@ -122,7 +122,7 @@ class NodesController < NestedNodeResourceController
     rtp_default_evidence_fields = rtp ? rtp.evidence_fields.defaults.field_names : []
 
     @note_columns = note_dynamic_fields | extra_field_names
-    @evidence_columns = rtp_default_evidence_fields | evidence_dynamic_fields | extra_field_names
+    @evidence_columns = default_evidence_field_names | rtp_default_evidence_fields | evidence_dynamic_fields | extra_field_names
 
     @default_note_columns = default_field_names
     @default_evidence_columns = default_evidence_field_names | rtp_default_evidence_fields
