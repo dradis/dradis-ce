@@ -6,6 +6,44 @@ ins {
   background-color: var(--ins-bg);
 }
 
+.revision-diff {
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.revision-system {
+  align-items: center;
+  background-color: var(--secondary-bg-strong);
+  border-radius: 50%;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  height: 1.5rem;
+  justify-content: center;
+  width: 1.5rem;
+}
+
+.revision-version {
+  color: var(--text-default);
+  font-size: $text-small;
+
+  &.active {
+    background-color: var(--secondary-bg-strong);
+
+    .revision-system {
+      background-color: var(--primary-bg);
+    }
+  }
+
+  &:hover {
+    color: var(--text-default);
+
+    &:not(.active) {
+      background-color: var(--secondary-bg);
+    }
+  }
+}
+
 .revisions-table {
   tr {
     &.active {
