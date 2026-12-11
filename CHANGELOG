@@ -3,6 +3,7 @@
   - Events: add occurrence IDs and UTC timestamps to published event payloads
   - Forms: show errors next to their fields instead of at the top of the form
   - Methodologies: show task counts and last update, and tidy up the board layout
+  - Nodes: make the sidebar section collapsible
   - Tables: add per-column filters, shown with a Filters toggle next to Columns
   - Tabs: remember the last selected tab when revisiting a view
   - [entity]:
