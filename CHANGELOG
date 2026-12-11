@@ -1,5 +1,6 @@
 [v#.#.#] ([month] [YYYY])
   - Editor: add drag and drop reordering of fields
+  - Events: add occurrence IDs and UTC timestamps to published event payloads
   - Forms: show errors next to their fields instead of at the top of the form
   - Methodologies: show task counts and last update, and tidy up the board layout
   - Nodes: make the sidebar section collapsible
@@ -12,12 +13,14 @@
   - Bugs fixes:
     - Alerts: tone down alerts in dark mode and keep their links readable
     - Editor: stop the Fields view from occasionally undoing what you just typed
+    - Projects: update image URLs that use the new image syntax when importing a project package
     - Uploads: report failed background uploads as failed in the API
     - [entity]:
       - [future tense verb] [bug fix]
     - Bug tracker items:
       - [item]
   - Echo enhancements:
+    - Prompts: trim surrounding whitespace from rendered prompt previews
     - [Echo entity]:
       - [future tense verb] [Echo enhancement]
   - New integrations:
