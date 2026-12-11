@@ -7,7 +7,7 @@
     </a>
   </div>
   <div class="sidebar-content" data-behavior="sidebar-content">
-    <%= render 'report_content/tree' if defined?(Dradis::Pro) %>
+    <%= render before_nodes if local_assigns[:before_nodes] %>
     <%= render 'layouts/hera/nodes' %>
   </div>
 </div>

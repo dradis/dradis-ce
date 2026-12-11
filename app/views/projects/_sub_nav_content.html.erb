@@ -18,6 +18,15 @@
     <% end %>
   <% end %>
 
+  <% if defined?(Dradis::Pro) %>
+    <li class="<%= class_names('nav-item', active: controller_path.start_with?('report_content/')) %>">
+      <%= link_to main_app.project_document_properties_path(current_project), class: 'nav-link' do %>
+        <i class="fa-solid fa-file-lines me-1" title="Report content"></i>
+        <span>Report Content</span>
+      <% end %>
+    </li>
+  <% end %>
+
   <div class="vr d-none d-lg-inline-block"></div>
 
   <li class="<%= class_names('nav-item', active: controller_path == 'upload') %>">
