@@ -11,6 +11,7 @@
     - addressable, msgpack, rack, sanitize, websocket-driver
   - Bugs fixes:
     - Alerts: tone down alerts in dark mode and keep their links readable
+    - Comments: render mentions consistently and provide autocomplete in dynamically loaded comment editors and inline threads
     - Editor: stop the Fields view from occasionally undoing what you just typed
     - Projects: update image URLs that use the new image syntax when importing a project package
     - Uploads: report failed background uploads as failed in the API
