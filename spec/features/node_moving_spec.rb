@@ -77,7 +77,9 @@ describe 'moving a node', js: true do
       end
 
       it 'makes the node a root node' do
-        expect(current_node.reload)
+        expect(page).to have_no_css('#modal_move_node', visible: true)
+        expect(page).to have_current_path(project_node_path(current_project, current_node))
+        expect(current_node.reload.parent_id).to be_nil
       end
     end
 
