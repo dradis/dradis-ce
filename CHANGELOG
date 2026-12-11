@@ -18,6 +18,7 @@
     - Bug tracker items:
       - [item]
   - Echo enhancements:
+    - Prompts: trim surrounding whitespace from rendered prompt previews
     - [Echo entity]:
       - [future tense verb] [Echo enhancement]
   - New integrations:
