@@ -7,8 +7,7 @@
     </a>
   </div>
   <div class="sidebar-content" data-behavior="sidebar-content">
-    <% local_assigns.fetch(:sidebar_sections, ['layouts/hera/nodes']).each do |section| %>
-      <%= render section %>
-    <% end %>
+    <%= render sidebar_section if local_assigns[:sidebar_section] %>
+    <%= render 'layouts/hera/nodes' %>
   </div>
 </div>

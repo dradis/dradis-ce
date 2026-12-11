@@ -285,6 +285,10 @@ body:not(.has-sub-nav) {
             margin: 0;
             padding: 0;
 
+            &.opened {
+              display: block;
+            }
+
             .error {
               display: none;
             }
