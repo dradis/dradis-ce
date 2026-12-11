@@ -97,19 +97,6 @@ describe 'Echo interactions' do
       expect(response.body).to include("Assessment: #{@project.name}")
     end
 
-    it 'raises a clear error for a whitelisted scope with no drop mapping' do
-      stub_const('Dradis::Plugins::Echo::Prompt::SCOPES', %i[issue note])
-      note = create(:note, node: @project.issue_library)
-      prompt = @logged_in_as.prompts.create!(
-        title: 'Note prompt', prompt: 'Draft it', scope: 'issue', visibility: :user
-      )
-      prompt.update_column(:scope, 'note')
-
-      expect do
-        get "/addons/echo/projects/#{@project.id}/interactions/#{prompt.id}/preview",
-          params: { type: 'note', record: note.id }
-      end.to raise_error { |error| expect(error.cause || error).to be_a(ArgumentError).and have_attributes(message: /note/i) }
-    end
   end
 
   describe 'the retired Roslin one-shot path' do

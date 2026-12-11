@@ -8,15 +8,18 @@
   - [entity]:
     - [future tense verb] [feature]
   - Upgraded gems:
-    - msgpack, rack, sanitize, websocket-driver
+    - addressable, msgpack, rack, sanitize, websocket-driver
   - Bugs fixes:
     - Alerts: tone down alerts in dark mode and keep their links readable
+    - Editor: stop the Fields view from occasionally undoing what you just typed
+    - Projects: update image URLs that use the new image syntax when importing a project package
     - Uploads: report failed background uploads as failed in the API
     - [entity]:
       - [future tense verb] [bug fix]
     - Bug tracker items:
       - [item]
   - Echo enhancements:
+    - Prompts: trim surrounding whitespace from rendered prompt previews
     - [Echo entity]:
       - [future tense verb] [Echo enhancement]
   - New integrations:
@@ -30,6 +33,7 @@
     - [report type]:
       - [future tense verb] [reporting enhancement]
   - REST/JSON API enhancements:
+    - Authentication: require fresh HTTP Basic credentials for every CE API request, independently of browser sessions
     - [API entity]:
       - [future tense verb] [API enhancement]
   - Security Fixes:
