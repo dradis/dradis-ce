@@ -14,27 +14,11 @@ module Dradis::Plugins::Echo
       @sessions = Session.for_record(@record).order(updated_at: :desc)
     end
 
-    def preview; end
+    def preview
+      @rendered_prompt = @prompt.render(record: @record)
+    end
 
     private
-
-    def liquid_assigns
-      @liquid_assigns ||= LiquidCachedAssigns.new(project: current_project).merge!(record_assigns)
-    end
-
-    def liquid_parse(template)
-      HTML::Pipeline::Dradis::LiquidFilter.call(template, liquid_assigns: liquid_assigns)
-    end
-    helper_method :liquid_parse
-
-    def record_assigns
-      case @type
-      when :issue
-        { 'issue' => IssueDrop.new(@record) }
-      else
-        raise ArgumentError, "Unsupported prompt scope: #{@type}"
-      end
-    end
 
     def record_params
       params.permit(:id, :type, :project_id, :record)

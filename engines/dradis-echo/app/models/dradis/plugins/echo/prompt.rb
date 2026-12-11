@@ -2,6 +2,7 @@ module Dradis::Plugins::Echo
   class Prompt < ApplicationRecord
     include Defaults
     include Icons
+    include Renderer
 
     SCOPES = DEFAULTS.keys.freeze
 
