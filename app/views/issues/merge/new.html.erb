@@ -69,9 +69,9 @@
               </div>
               <div id="<%= "preview_issue_#{issue.id}" %>" class="accordion-body p-0 collapse">
                 <div class="tab-content">
-                  <ul class="nav nav-pills pull-right">
+                  <ul class="nav nav-pills mb-3" data-controller="nav-pills">
                     <li class="nav-item"><a href="#normal_<%= issue.id %>" data-bs-toggle="pill" class="nav-link active">Preview</a></li>
-                    <li><a href="#textile_<%= issue.id %>" data-bs-toggle="pill" class="nav-link">Source</a></li>
+                    <li class="nav-item"><a href="#textile_<%= issue.id %>" data-bs-toggle="pill" class="nav-link">Source</a></li>
                   </ul>
                   <div id="normal_<%= issue.id %>" class="tab-pane active">
                     <%= markup(issue.text) %>

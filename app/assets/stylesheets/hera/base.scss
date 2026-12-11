@@ -312,24 +312,55 @@ mark {
 }
 
 .nav-pills {
-  .nav-item {
-    margin-right: 0.5rem;
+  background-color: var(--secondary-bg);
+  border: 1px solid var(--border-color);
+  border-radius: $border-radius;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.25rem;
 
-    &:last-child {
-      margin-right: 0;
-    }
+  &:not(.nav-justified) {
+    display: inline-flex;
   }
 
   .nav-link {
-    background-color: var(--secondary-bg);
-    border: 1px solid var(--border-color);
-    color: var(--text-link);
-    transition: all 0s ease-in-out;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: $border-radius;
+    color: var(--text-muted);
+    isolation: isolate;
+    padding: 0.375rem 0.875rem;
+    position: relative;
+    transition: color 0.15s ease-in-out;
+    white-space: nowrap;
 
+    // Show the focus ring once the chip has slid over (300ms in the nav-pills controller)
+    &:focus-visible {
+      @media (prefers-reduced-motion: no-preference) {
+        transition: box-shadow 0s 0.3s, color 0.15s ease-in-out;
+      }
+    }
+
+    &:hover {
+      color: var(--text-default);
+    }
+
+    // The chip is drawn in ::before so the nav-pills controller can slide it
     &.active {
-      background-color: $brand-200;
-      border: 1px solid var(--border-color);
-      color: $brand-700;
+      background-color: transparent;
+      color: var(--text-link);
+
+      &::before {
+        background-color: var(--nav-pills-active-bg);
+        border: 1px solid var(--text-link);
+        border-radius: $border-radius;
+        content: '';
+        inset: -1px;
+        position: absolute;
+        z-index: -1;
+      }
     }
   }
 }

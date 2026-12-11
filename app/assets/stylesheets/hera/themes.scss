@@ -24,6 +24,7 @@
   --brand-bg: #{$brand-500};
   --brand-fg: #{$white};
   --nav-active-bg: #{$brand-600};
+  --nav-pills-active-bg: #{rgba($brand-800, 0.25)};
   --primary-bg: #{$grey-900};
   --primary-bg-subtle: #{$grey-800};
   --secondary-bg: #{darken($grey-900, 3%)};
@@ -134,6 +135,7 @@
   --brand-bg: #{$brand-500};
   --brand-fg: #{$white};
   --nav-active-bg: #{$brand-500};
+  --nav-pills-active-bg: #{rgba($brand-100, 0.5)};
   --primary-bg: #{$white};
   --primary-bg-subtle: #{darken($white, 1%)}; // darken($primary-bg, 1%)
   --secondary-bg: #{$grey-100};
