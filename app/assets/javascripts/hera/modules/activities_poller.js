@@ -96,7 +96,7 @@ class ActivitiesPoller {
         // Also make sure the toggle link is pointing the right way
         //
         // (Note that the following JS is just a reverse of what happens
-        // in app/views/nodes/tree.js.erb and jquery.treenav.js.coffee)
+        // in app/views/nodes/tree.js.erb and app/javascript/controllers/node_tree_controller.js)
         $toggleLink.css('visibility', '').addClass('hasSubmenu');
         $toggleLink.children('i').removeClass('fa-caret-down').addClass('fa-caret-right');
         $toggleLink.find('li.loading').removeClass('d-none');
