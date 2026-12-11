@@ -1,7 +1,7 @@
-<div class="main-sidebar sidebar resizable" data-behavior="sidebar resizable" data-storage-key="sidebar-expanded">
-  <div class="resize-handle" data-behavior="resize-handle"></div>
+<div class="main-sidebar sidebar resizable" data-behavior="main-sidebar" data-controller="sidebar" data-sidebar-resizable-value="true">
+  <div class="resize-handle" data-action="mousedown->sidebar#startResize"></div>
   <div class="sidebar-toggle">
-    <a href="javascript:void(0)" class="sidebar-toggle-link" data-behavior="sidebar-toggle">
+    <a href="javascript:void(0)" class="sidebar-toggle-link" data-action="click->sidebar#toggle">
       <i class="fa-solid fa-chevron-left sidebar-toggle-icon"></i>
       <span class="visually-hidden">Toggle sidebar</span>
     </a>

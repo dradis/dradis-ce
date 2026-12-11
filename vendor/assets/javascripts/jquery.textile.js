@@ -75,6 +75,13 @@
     _buildContainer: function() {
       // Add wrapper div with toolbar and inner container (see defaults.tpl)
 
+      // A Turbo snapshot can hold the editor from an earlier setup.
+      const $previousWrap = this.$element.closest('[data-behavior~=textile-wrap]');
+      if ($previousWrap.length) {
+        this.resetFullscreen($previousWrap);
+        $previousWrap.replaceWith(this.$element);
+      }
+
       // container
       this.options.$wrap = $(this.options.tpl.wrap);
       this.$element.parent().append( this.options.$wrap );
@@ -107,6 +114,15 @@
       this._bindBehaviors();
 
       this._setDefaultView();
+    },
+    destroy: function() {
+      clearTimeout(this._typingTimer);
+      this.resetFullscreen(this.options.$wrap);
+    },
+    resetFullscreen: function($wrap) {
+      if ($wrap.is('[data-behavior~=textile-fullscreen]')) {
+        $('[data-behavior~=view-content]').css('z-index', 'auto');
+      }
     },
     _bindBehaviors: function() {
       // Sync preview
@@ -249,7 +265,6 @@
             .html(result);
           this.bindFieldGroup(this.options.$fields);
           this._initReorderableFields();
-          this.options.$fields.trigger('textile:formLoaded');
         }.bind(this)
       });
     },

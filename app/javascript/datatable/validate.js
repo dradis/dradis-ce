@@ -1,3 +1,4 @@
+export default function (DradisDatatable) {
 DradisDatatable.prototype.setupValidation = function() {
   if (this.$paths.data('table-validate-url') == undefined) {
     return;
@@ -64,4 +65,6 @@ DradisDatatable.prototype.validationColumnIndex = function() {
   return this.tableHeaders.findIndex(function(th) {
     return th.dataset.column == 'validation';
   });
+}
+
 }

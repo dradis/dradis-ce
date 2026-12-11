@@ -27,8 +27,8 @@
   html: {
     id: 'add-evidences',
     data: {
-      behavior: 'local-auto-save',
-      auto_save_key: @auto_save_key
+      controller: 'local-auto-save',
+      local_auto_save_key_value: @auto_save_key
     }
   }
 ) do |f| %>
@@ -44,7 +44,7 @@
             <% if @nodes.any? %>
               <div class="mb-3">
                 <%= f.label :node_ids, class: 'visually-hidden' %>
-                <%= f.collection_select :node_ids, @nodes_for_add_evidence, :id, :label, {}, { class: 'form-select', multiple: 'multiple' } %>
+                <%= f.collection_select :node_ids, @nodes_for_add_evidence, :id, :label, {}, { class: 'form-select', multiple: 'multiple', data: { controller: 'combobox' } } %>
               </div>
             <% else %>
               <p>There are no existing nodes yet. <a href="#modal_add_node" data-bs-toggle="modal" tabindex="-1">Create one</a>.</p>
@@ -84,7 +84,7 @@
                   :id,
                   :label,
                   { include_blank: 'The root of the tree' },
-                  { class: 'form-select' }
+                  { class: 'form-select', data: { controller: 'combobox' } }
                 ) %>
         </div>
       </div>
@@ -102,10 +102,11 @@
                 label: false,
                 class: 'textile form-control',
                 data: {
-                  behavior: 'auto-save rich-toolbar drop-zone',
+                  behavior: 'auto-save drop-zone',
+                  controller: 'textile editor-toolbar',
                   paths: editor_paths,
-                  'rich-toolbar': 'defaults field image',
-                  'rich-toolbar-uploader': '[data-behavior~=jquery-upload]',
+                  editor_toolbar_buttons_value: 'defaults field image',
+                  editor_toolbar_uploader_value: '[data-behavior~=jquery-upload]',
                 },
                 rows: 20,
                 value: (@template_content || @content)
@@ -118,7 +119,7 @@
             <%= fields_for :evidence, Evidence.new do |sf| %>
               <%= render partial: 'qa/state_button', locals: { f: sf, record: sf.object } %>
             <% end %> or
-            <%= link_to 'Cancel', project_issue_path(current_project, @issue, tab: 'evidence-tab'), class: 'cancel-link', data: { behavior: 'clear-local-auto-save' } %>
+            <%= link_to 'Cancel', project_issue_path(current_project, @issue, tab: 'evidence-tab'), class: 'cancel-link', data: { action: 'local-auto-save#clear' } %>
           </div>
         </div>
       </div>

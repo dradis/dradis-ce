@@ -103,7 +103,9 @@ describe 'Issues pages' do
             it 'creates a new ready for review Issue' do
               within '.btn-states' do
                 click_button 'Toggle Dropdown'
-                find('p[data-behavior="state-label"]', text: 'Ready for review').click
+                find('label', text: 'Ready for review').click
+                expect(page).to have_button('Create Issue (Ready for review)')
+                expect(page).to have_css('[data-state-button-target="record"][data-state="ready_for_review"]')
               end
               expect { submit_form }.to change { current_project.issues.count }.by(1)
               issue = current_project.issues.last
@@ -113,7 +115,9 @@ describe 'Issues pages' do
             it 'creates a new published Issue' do
               within '.btn-states' do
                 click_button 'Toggle Dropdown'
-                find('p[data-behavior="state-label"]', text: 'Published').click
+                find('label', text: 'Published').click
+                expect(page).to have_button('Create Issue (Published)')
+                expect(page).to have_css('[data-state-button-target="record"][data-state="published"]')
               end
               expect { submit_form }.to change { current_project.issues.count }.by(1)
               issue = current_project.issues.last
@@ -245,7 +249,9 @@ describe 'Issues pages' do
             it 'updates the issue\'s state to draft' do
               within '.btn-states' do
                 click_button 'Toggle Dropdown'
-                find('p[data-behavior="state-label"]', text: 'Draft').click
+                find('label', text: 'Draft').click
+                expect(page).to have_button('Update Issue (Draft)')
+                expect(page).to have_css('[data-state-button-target="record"][data-state="draft"]')
               end
               submit_form
               expect(@issue.reload.state).to eq('draft')
@@ -254,7 +260,9 @@ describe 'Issues pages' do
             it 'updates the issue\'s state to ready for review' do
               within '.btn-states' do
                 click_button 'Toggle Dropdown'
-                find('p[data-behavior="state-label"]', text: 'Ready for review').click
+                find('label', text: 'Ready for review').click
+                expect(page).to have_button('Update Issue (Ready for review)')
+                expect(page).to have_css('[data-state-button-target="record"][data-state="ready_for_review"]')
               end
               submit_form
               expect(@issue.reload.state).to eq('ready_for_review')
@@ -266,7 +274,9 @@ describe 'Issues pages' do
 
               within '.btn-states' do
                 click_button 'Toggle Dropdown'
-                find('p[data-behavior="state-label"]', text: 'Published').click
+                find('label', text: 'Published').click
+                expect(page).to have_button('Update Issue (Published)')
+                expect(page).to have_css('[data-state-button-target="record"][data-state="published"]')
               end
               submit_form
               expect(@issue.reload.state).to eq('published')
@@ -358,9 +368,15 @@ describe 'Issues pages' do
 
           it 'presents the table of hosts affected by a given issue', js: true do
             click_link 'Evidence'
-            expect(page).to have_selector('[data-behavior~=dradis-datatable]')
+            expect(page).to have_selector('[data-controller~=datatable]')
             expect(find('#evidence-tab')).to have_content('10.0.0.1')
             expect(find('#evidence-tab')).to have_content('10.0.0.2', count: 3)
+
+            page.execute_script("document.dispatchEvent(new Event('turbo:before-cache'))")
+            within '#evidence-tab' do
+              expect(page).to have_button('Columns', count: 1)
+              expect(page).to have_field('Search:', count: 1)
+            end
           end
 
           it 'presents the evidence of the other nodes on click', js: true do
