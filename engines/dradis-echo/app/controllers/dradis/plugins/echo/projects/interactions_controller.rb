@@ -15,7 +15,7 @@ module Dradis::Plugins::Echo
     end
 
     def preview
-      @rendered_prompt = @prompt.render(record: @record)
+      @rendered_prompt = LiquidParser.new(project: @record.project, record: @record, template: @prompt.prompt).parse
     end
 
     private
