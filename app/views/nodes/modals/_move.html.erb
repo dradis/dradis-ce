@@ -15,14 +15,14 @@
           <% unless @node.root? %>
             <div class="radio">
               <%= label_tag do %>
-                <%= radio_button_tag :node_move_destination, :root, false, data: { node_selection_target: 'destinationRadio' } %>
+                <%= radio_button_tag :node_move_destination, :root, false, data: { action: 'click->node-selection#selectMoveDestination' } %>
                 Move to the top of the tree and make it a root node.
               <% end %>
             </div>
 
             <div class="radio">
               <%= label_tag do %>
-                <%= radio_button_tag :node_move_destination, :node, true, data: { node_selection_target: 'destinationRadio nodeRadio' } %>
+                <%= radio_button_tag :node_move_destination, :node, true, data: { action: 'click->node-selection#selectMoveDestination', node_selection_target: 'nodeRadio' } %>
                 Move below another node:
               <% end %>
             </div>

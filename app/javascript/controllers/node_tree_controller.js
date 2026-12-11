@@ -13,16 +13,11 @@ export default class extends Controller {
 
   connect() {
     this.$el = $(this.element)
-    this.$el.on('click', selector('toggle'), this.toggleChildren)
     const path = window.location.pathname
     if (NODE_ID_REGEX.test(path)) {
       const nodeId = this.getNodeIdFromPath(path)
       this.openNode(nodeId)
     }
-  }
-
-  disconnect() {
-    this.$el.off('click', selector('toggle'), this.toggleChildren)
   }
 
   loadChildren(target) {
@@ -49,7 +44,7 @@ export default class extends Controller {
     if (parentNodeId) this.openNode(parentNodeId)
   }
 
-  toggleChildren = (e) => {
+  toggleChildren(e) {
     e.preventDefault()
     e.stopPropagation()
     const target = $(e.currentTarget)

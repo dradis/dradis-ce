@@ -137,7 +137,7 @@ class DradisDatatable {
       initComplete: function (settings) {
         settings.oInstance.wrap("<div class='table-wrapper'></div>");
 
-        const wrapper = settings.oInstance.closest('.dataTables_wrapper')[0];
+        const wrapper = this.api().table().container();
         wrapper.dataset.behavior = 'datatable-wrapper';
         const toolbar = wrapper.querySelector('.sticky-toolbar');
         const sentinel = document.createElement('div');
@@ -183,7 +183,7 @@ class DradisDatatable {
         }
       },
       select: {
-        selector: 'td.select-checkbox',
+        selector: '[data-behavior~=select-checkbox]',
         style: 'multi',
       },
     });

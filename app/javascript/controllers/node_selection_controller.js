@@ -2,10 +2,10 @@ import { Controller } from '@hotwired/stimulus'
 
 // This controller handles the node-selection modal tree (used for the Move
 // node operation). See ./app/views/nodes/modals/
-const LINK_SELECTOR = '[data-behavior~=sidebar-node-link]:not(.invalid-selection)'
+const LINK_SELECTOR = '[data-behavior~=sidebar-node-link]:not([data-node-selection-invalid])'
 
 export default class extends Controller {
-  static targets = ['currentSelection', 'destinationRadio', 'moveToRoot', 'moveUnder', 'nodeInput', 'nodeRadio', 'submit', 'tree']
+  static targets = ['currentSelection', 'moveToRoot', 'moveUnder', 'nodeInput', 'nodeRadio', 'submit', 'tree']
 
   connect() {
     this.$el = $(this.element)
@@ -18,9 +18,6 @@ export default class extends Controller {
 
     this.currentNodeContainer = `[data-node-tree-target~=node][data-node-id='${this.$el.data('node-id')}']`
 
-    this.$destinationRadios = $(this.destinationRadioTargets)
-    this.$destinationRadios.on('click', this.selectMoveDestination)
-
     // When the user selects a node to move to...
     // Bind to $tree rather than to the individual links, because not all
     // links will be present on page load (most are lazy-loaded)
@@ -28,7 +25,6 @@ export default class extends Controller {
   }
 
   disconnect() {
-    this.$destinationRadios.off('click', this.selectMoveDestination)
     this.$tree.off('click', LINK_SELECTOR, this.selectNode)
   }
 
@@ -43,12 +39,12 @@ export default class extends Controller {
   markAsInvalid($nodeLink) {
     // This will prevent the click handler from being called again for this
     // particular link:
-    $nodeLink.addClass('invalid-selection').attr('href', 'javascript:void(0)')
+    $nodeLink.addClass('invalid-selection').attr('data-node-selection-invalid', '').attr('href', 'javascript:void(0)')
   }
 
   makeActiveSelection($nodeLink) {
-    this.$el.find('.active-selection').removeClass('active-selection')
-    $nodeLink.addClass('active-selection')
+    this.$el.find('[data-node-selection-active]').removeClass('active-selection').removeAttr('data-node-selection-active')
+    $nodeLink.addClass('active-selection').attr('data-node-selection-active', '')
   }
 
   selectNode = (e) => {
@@ -80,7 +76,7 @@ export default class extends Controller {
     this.enableSubmitBtn()
   }
 
-  selectMoveDestination = (e) => {
+  selectMoveDestination(e) {
     const $radio = $(e.currentTarget)
     if ($radio.val() === 'root') {
       // Use 'visibility' instead of hide() so the modal's height doesn't
@@ -98,7 +94,7 @@ export default class extends Controller {
     this.$nodeHiddenInput.val(null)
     this.enableSubmitBtn()
     $(this.currentSelectionTarget).text('')
-    this.$el.find('.active-selection').removeClass('active-selection')
+    this.$el.find('[data-node-selection-active]').removeClass('active-selection').removeAttr('data-node-selection-active')
   }
 
   prepareForMoveToNode() {

@@ -25,7 +25,21 @@ export default class extends Controller {
       }
     }
 
-    if (this.resizableValue) this.applySavedWidth()
+    this.listeners = new AbortController()
+    const { signal } = this.listeners
+
+    window.addEventListener('resize', () => this.windowResize(), { signal })
+
+    if (this.resizableValue) {
+      this.applySavedWidth()
+
+      document.addEventListener('mousemove', (event) => this.resize(event), { signal })
+      document.addEventListener('mouseup', () => this.stopResize(), { signal })
+    }
+  }
+
+  disconnect() {
+    this.listeners?.abort()
   }
 
   toggle() {

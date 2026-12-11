@@ -19,22 +19,13 @@ export default class extends Controller {
     this.listeners = new AbortController()
     const { signal } = this.listeners
 
-    // Async liquid render replaces the content, including the quote button, so
-    // we append the quote button to record's content after rendering liquid.
-    this.element.addEventListener('dradis:liquid-rendered', () => this.element.append(this.button), { signal })
-
-    // The button is replaced by the liquid render, so listen on the content.
-    this.element.addEventListener('click', (event) => {
-      if (event.target.closest(BUTTON_SELECTOR)) this.quote()
-    }, { signal })
+    this.element.addEventListener('dradis:liquid-rendered', () => this.restoreButton(), { signal })
 
     // Get the selected text positions so we can place the quote box above it
     document.addEventListener('mouseup', () => this.showButton(), { signal })
 
     // Clear the quote box and selection
-    document.addEventListener('mousedown', (event) => {
-      if (!event.target.parentElement?.matches(BUTTON_SELECTOR) && !event.shiftKey) this.clear()
-    }, { signal })
+    document.addEventListener('mousedown', (event) => this.handleMouseDown(event), { signal })
   }
 
   disconnect() {
@@ -46,6 +37,7 @@ export default class extends Controller {
     const button = document.createElement('div')
     button.className = 'selection-quote-button d-none'
     button.dataset.behavior = 'selection-quote-button'
+    button.dataset.action = 'click->quote-selector#quote'
     button.setAttribute('aria-label', 'quote text')
     button.innerHTML = '<i class="fa-solid fa-quote-left fa-fw me-1"></i><span>Quote Text</span>'
     return button
@@ -63,6 +55,10 @@ export default class extends Controller {
     return $('[data-controller~=editor-toolbar]:visible').data('editorToolbar')
   }
 
+  handleMouseDown(event) {
+    if (!event.target.parentElement?.matches(BUTTON_SELECTOR) && !event.shiftKey) this.clear()
+  }
+
   quote() {
     const editor = this.editor()
     const affix = editor.affixesLibrary('quote', document.getSelection().toString())
@@ -71,6 +67,11 @@ export default class extends Controller {
     editor.$target[0].scrollIntoView({ behavior: 'smooth' })
 
     this.clear()
+  }
+
+  // Liquid replaces the content and removes the quote button.
+  restoreButton() {
+    this.element.append(this.button)
   }
 
   showButton() {

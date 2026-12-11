@@ -2,7 +2,7 @@
   <%= link_to(
     main_app.tree_project_node_path(node.project, node, format: :js),
     class: 'toggle',
-    data: { node_tree_target: 'toggle' },
+    data: { node_tree_target: 'toggle', action: 'click->node-tree#toggleChildren' },
     # Use 'visibility: hidden' rather than just not outputting the link at
     # all, so that the node's name is still indented the same amount as nodes
     # which do have a toggle link
