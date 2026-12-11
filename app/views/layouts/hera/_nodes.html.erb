@@ -1,4 +1,4 @@
-<div class="sidebar-section" data-controller="sidebar-section" data-sidebar-section-key-value="nodes">
+<div class="sidebar-section">
   <div class="header">
     <div class="header-inner pb-2">
       <h5 class="header-name mb-0"><i class="fa-solid fa-sitemap me-1"></i>Nodes</h5>
@@ -6,7 +6,7 @@
         <a href="#modal_add_node" data-bs-toggle="modal" tabindex="-1">
           <i class="fa-solid fa-plus fa-fw" data-behavior="add-node"></i><span class="visually-hidden">Add node</span>
         </a>
-        <%= link_to '#node_tree', aria: { controls: 'node_tree', expanded: true }, data: { bs_toggle: 'collapse', sidebar_section_target: 'toggle' } do %>
+        <%= link_to '#node_tree', aria: { controls: 'node_tree', expanded: true }, data: { bs_toggle: 'collapse' } do %>
           <i class="fa-solid fa-chevron-up fa-fw"></i><span class="visually-hidden">Toggle nodes</span>
         <% end %>
       </div>
@@ -14,7 +14,7 @@
   </div>
 
   <ul class="nodes-nav tree-navigation">
-    <div id="node_tree" class="note-list collapse show" data-behavior="node-tree-content" data-sidebar-section-target="content">
+    <div id="node_tree" class="note-list collapse show" data-behavior="node-tree-content">
       <div class="nodes-list" data-behavior="node-tree-list">
         <% if @nodes.empty? %>
           <%= render 'shared/empty_state',
