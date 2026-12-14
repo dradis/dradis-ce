@@ -169,6 +169,10 @@ body:not(.has-sub-nav) {
       }
     }
 
+    .sidebar-section + .sidebar-section {
+      margin-top: var(--margin);
+    }
+
     .summary-link.active {
       a {
         color: var(--text-default);
@@ -280,6 +284,10 @@ body:not(.has-sub-nav) {
             display: none;
             margin: 0;
             padding: 0;
+
+            &.opened {
+              display: block;
+            }
 
             .error {
               display: none;
