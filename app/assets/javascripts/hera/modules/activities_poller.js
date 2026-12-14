@@ -69,9 +69,7 @@ class ActivitiesPoller {
   // ------ NODES ------
 
   static addRootNode(linkContent) {
-    // Note this selector will match two elements (the tree in the sidebar
-    // and the tree in the modal) and append the new link to both:
-    $('.nodes-nav.tree-navigation').append(linkContent);
+    $('[data-behavior~=node-tree-list]').append(linkContent);
   }
 
   static addSubNode(parentId, linkContent) {

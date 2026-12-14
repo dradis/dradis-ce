@@ -9,7 +9,7 @@ else
   target="origin/$1"
 fi
 
-changed_ruby_files=$(git diff-tree -r --no-commit-id --name-only $target..HEAD | grep '\.rb$' || :)
+changed_ruby_files=$(git diff-tree -r --no-commit-id --name-only --diff-filter=d "$target" HEAD -- '*.rb')
 
 if [ -z "$changed_ruby_files" ]
 then
