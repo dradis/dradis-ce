@@ -11,9 +11,9 @@ class RevisionsController < AuthenticatedController
   end
 
   def show
-    # Use `reorder`, not `order`, to override Paper Trail's default scope. The
-    # id keeps versions saved in the same second (e.g. moving a card) in order.
-    @revisions = @record.versions.includes(:item).reorder(created_at: :desc, id: :desc)
+    # Use `reorder`, not `order`, to override Paper Trail's default scope. Sort
+    # by id like Paper Trail's #previous and #next, which the Newer/Older links use.
+    @revisions = @record.versions.includes(:item).reorder(id: :desc)
     @revision = @revisions.find(params[:id])
     @qa = params[:qa] == 'true'
 
