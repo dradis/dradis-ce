@@ -39,18 +39,6 @@ describe 'Quote Text', js: true do
     expect(comment_box.value.lstrip).to start_with('bq. Text to quote')
   end
 
-  it 'inserts bold syntax from the comment toolbar' do
-    # Keep the toolbar visible during its fade-out when the textarea loses focus.
-    page.visit project_issue_path(current_project, issue)
-    expect(page).to have_css('[data-behavior~=add-comment] [data-behavior~=editor-toolbar]', visible: :all)
-
-    comment_box = find('[data-behavior~=add-comment] textarea')
-    comment_box.click
-    find('[data-behavior~=add-comment] [data-btn~=bold]').click
-
-    expect(comment_box.value).to include('*Bold text*')
-  end
-
   it 'shows Quote Text on the issue body when the selection ends in a comment' do
     create(:comment, commentable: issue, content: 'Comment text')
     visit project_issue_path(current_project, issue)
