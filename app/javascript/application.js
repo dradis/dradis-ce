@@ -14,8 +14,9 @@ new bootstrap.Tooltip(document.documentElement, {
   selector: '[data-bs-toggle="tooltip"]',
 });
 
-// Add the controller on initial load and when Turbo or Ajax inserts a select.
-const comboboxSelector = 'select:not([data-combobox-config~=no-combobox], [data-controller~=combobox])';
+// Attach on initial load and after Turbo or Ajax inserts a select.
+// DataTables marks its native page-length select with custom-select.
+const comboboxSelector = 'select:not(.custom-select, [data-combobox-config~=no-combobox], [data-controller~=combobox])';
 const attachComboboxes = (root) => {
   const selects = [...root.querySelectorAll(comboboxSelector)];
   if (root instanceof HTMLSelectElement && root.matches(comboboxSelector)) {
