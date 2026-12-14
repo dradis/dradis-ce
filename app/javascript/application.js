@@ -13,3 +13,25 @@ Turbo.session.drive = false; // Do not enable Turbo Drive globally
 new bootstrap.Tooltip(document.documentElement, {
   selector: '[data-bs-toggle="tooltip"]',
 });
+
+// Add the controller on initial load and when Turbo or Ajax inserts a select.
+const comboboxSelector = 'select:not([data-combobox-config~=no-combobox], [data-controller~=combobox])';
+const attachComboboxes = (root) => {
+  const selects = [...root.querySelectorAll(comboboxSelector)];
+  if (root instanceof HTMLSelectElement && root.matches(comboboxSelector)) {
+    selects.push(root);
+  }
+
+  for (const select of selects) {
+    select.dataset.controller = `${select.dataset.controller || ''} combobox`.trim();
+  }
+};
+
+attachComboboxes(document);
+new MutationObserver((mutations) => {
+  for (const { addedNodes } of mutations) {
+    for (const node of addedNodes) {
+      if (node instanceof Element && node.isConnected) attachComboboxes(node);
+    }
+  }
+}).observe(document.documentElement, { childList: true, subtree: true });
