@@ -16,6 +16,8 @@ describe 'Quote Text', js: true do
 
   # Select the paragraph and release the mouse, as a user does.
   def select_text(text)
+    # The Liquid render replaces the content, so wait for it to finish first.
+    expect(page).to have_no_css('[data-behavior~=liquid-spinner]:not(.d-none)')
     paragraph = find('[data-behavior~=content-textile] p', text: text)
     paragraph.execute_script(<<~JS)
       const range = document.createRange()
