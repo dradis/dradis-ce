@@ -7,6 +7,7 @@
     </a>
   </div>
   <div class="sidebar-content" data-behavior="sidebar-content">
+    <%= render sidebar_section if local_assigns[:sidebar_section] %>
     <%= render 'layouts/hera/nodes' %>
   </div>
 </div>
