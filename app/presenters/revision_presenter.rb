@@ -28,6 +28,10 @@ class RevisionPresenter < BasePresenter
     h.local_time(revision.created_at, format: RevisionsHelper::DATE_FORMAT)
   end
 
+  def selected?
+    revision.id.to_s == h.params[:id]
+  end
+
   # Uploads, imports and background jobs save revisions without a whodunnit
   def system?
     whodunnit.blank?

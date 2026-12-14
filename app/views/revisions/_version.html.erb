@@ -1,11 +1,10 @@
-<% selected = revision == @revision %>
 <li>
   <% present(revision, RevisionPresenter) do |revision_presenter| %>
     <%= link_to record_revision_path(@record, revision, qa: @qa),
-      aria: { current: ('page' if selected) },
+      aria: { current: ('page' if revision_presenter.selected?) },
       class: class_names(
         'revision-version d-flex gap-2 p-2 rounded text-decoration-none',
-        active: selected
+        active: revision_presenter.selected?
       ) do %>
       <% if revision_presenter.system? %>
         <span class="revision-system" title="Saved by an upload, import or background job">
