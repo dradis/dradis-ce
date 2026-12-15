@@ -201,7 +201,8 @@ class IssuesController < AuthenticatedController
   # Once a valid @issuelib is set by the previous filter we look for the Issue we
   # are going to be working with based on the :id passed by the user.
   def set_or_initialize_issue
-    if params[:id]
+    # The merge form sends a blank id when merging into a new issue.
+    if params[:id].present?
       @issue = current_project.issues.find(params[:id])
     elsif params[:issue]
       @issue = Issue.new(issue_params.except(:tag_list)) do |i|

@@ -18,61 +18,59 @@
   </nav>
 <% end %>
 
-<div class="content-container" id="issues_editor">
+<div class="content-container">
   <div class="note-text-inner">
-      <h4 class="header-underline">You're merging <%= @issues.count %> Issues into a target Issue</h4>
+    <h4 class="header-underline">Merge <%= pluralize(@issues.count, 'issue') %></h4>
 
-      <%= form_tag project_merge_index_path(current_project) do %>
-        <p>
-          Select an existing Issue to merge into, or create a new one.
-        </p>
+    <p>
+      Choose the issue to keep, or create a new one.
+      Evidence from the other issues moves to it, and they go to the Trash.
+      Their content isn't copied over.
+      <%= link_to 'Learn more about merging issues',
+        'https://dradis.com/support/guides/projects/merge_issues.html',
+        target: '_blank',
+        rel: 'noopener' %>
+    </p>
 
-        <p>
-          Evidence from the original Issues will be added to the target Issue.
-          Then, the original Issues will be moved to the trash.
-        </p>
+    <%= form_tag project_merge_index_path(current_project) do %>
+      <fieldset>
+        <legend class="visually-hidden">Issue to keep</legend>
 
-        <p>
-          <a href="https://dradis.com/support/guides/projects/merge_issues.html">Learn
-            more about merging issues</a>.
-        </p>
+        <div class="merge-options">
+          <% @issues.each_with_index do |issue, i| %>
+            <div class="form-check merge-option">
+              <div class="merge-option-header">
+                <label class="merge-option-label">
+                  <%= radio_button_tag 'id', issue.id, i == 0,
+                    class: 'form-check-input merge-radio' %>
+                  <span class="merge-option-title"><%= issue.title %></span>
+                  <span class="merge-option-meta">
+                    <%= state_badge(issue) %>
+                    <%= tag_and_name_for(issue) %>
+                    <span>Updated <%= local_time_ago(issue.updated_at) %></span>
+                  </span>
+                </label>
 
-        <div class="accordion">
-
-          <div class="accordion-group">
-            <div class="accordion-heading w-100">
-              <div class="radio">
-                <%= label_tag nil, :class => 'w-100' do %>
-                  <%= radio_button_tag "new", nil, false, id: "new" %>
-                  Merge into a new issue
-                  <%= link_to raw('<i class="fa-solid fa-chevron-down"></i>'), '#preview_issue_new', class: 'issue-toggle pull-right', data: { bs_toggle: 'collapse' } %>
+                <%= link_to "#merge_preview_#{issue.id}",
+                  class: 'merge-option-toggle',
+                  role: 'button',
+                  aria: { controls: "merge_preview_#{issue.id}", expanded: false },
+                  data: { bs_toggle: 'collapse' } do %>
+                  Preview<span class="visually-hidden"> <%= issue.title %></span>
+                  <i class="fa-solid fa-chevron-down fa-fw"></i>
                 <% end %>
               </div>
-            </div>
-            <div id="<%= "preview_issue_new" %>" class="accordion-body p-1 collapse">
-              <div id="new_issue">
-                <%= text_area_tag "issue[text]", nil, class: 'textile form-control', data: { paths: editor_paths } %>
-              </div>
-            </div>
-          </div>
 
-          <% @issues.each_with_index do |issue, i| %>
-            <div class="accordion-group">
-              <div class="accordion-heading w-100">
-                <div class="radio">
-                  <%= label_tag nil, :class => 'w-100' do %>
-                    <%= radio_button_tag "id", issue.id, i == 0 %>
-                    Merge into <%= issue.title %>
-                    <%= link_to raw('<i class="fa-solid fa-chevron-down"></i>'), "#preview_issue_#{issue.id}", class: 'issue-toggle pull-right', data: { bs_toggle: 'collapse' } %>
-                  <% end %>
-                </div>
-              </div>
-              <div id="<%= "preview_issue_#{issue.id}" %>" class="accordion-body p-0 collapse">
+              <div id="merge_preview_<%= issue.id %>" class="collapse merge-option-preview">
+                <ul class="nav nav-pills mb-3">
+                  <li class="nav-item">
+                    <a href="#normal_<%= issue.id %>" data-bs-toggle="pill" class="nav-link active">Preview</a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="#textile_<%= issue.id %>" data-bs-toggle="pill" class="nav-link">Source</a>
+                  </li>
+                </ul>
                 <div class="tab-content">
-                  <ul class="nav nav-pills pull-right">
-                    <li class="nav-item"><a href="#normal_<%= issue.id %>" data-bs-toggle="pill" class="nav-link active">Preview</a></li>
-                    <li><a href="#textile_<%= issue.id %>" data-bs-toggle="pill" class="nav-link">Source</a></li>
-                  </ul>
                   <div id="normal_<%= issue.id %>" class="tab-pane active">
                     <%= markup(issue.text) %>
                   </div>
@@ -83,16 +81,33 @@
               </div>
             </div>
           <% end %>
-        </div>
 
-        <% @issues.each do |issue| %>
-          <%= hidden_field_tag 'sources[]', issue.id %>
-        <% end %>
+          <div class="form-check merge-option">
+            <label class="merge-option-label">
+              <%= radio_button_tag 'id', '', false,
+                id: 'id_new',
+                class: 'form-check-input merge-radio merge-radio-new' %>
+              <span class="merge-option-title"><i class="fa-solid fa-plus fa-fw"></i> Create a new issue</span>
+            </label>
 
-        <div class="form-actions">
-          <%= button_tag 'Merge issues', class: 'btn btn-primary' %> or
-          <%= link_to 'Cancel', project_issues_path(current_project), class: 'cancel-link' %>
+            <div class="merge-option-editor">
+              <%= text_area_tag 'issue[text]', nil,
+                class: 'textile form-control',
+                data: { paths: editor_paths },
+                rows: 20 %>
+            </div>
+          </div>
         </div>
+      </fieldset>
+
+      <% @issues.each do |issue| %>
+        <%= hidden_field_tag 'sources[]', issue.id %>
       <% end %>
-    </div>
+
+      <div class="form-actions sticky">
+        <%= button_tag "Merge #{pluralize(@issues.count, 'issue')}", class: 'btn btn-primary' %> or
+        <%= link_to 'Cancel', project_issues_path(current_project), class: 'cancel-link' %>
+      </div>
+    <% end %>
+  </div>
 </div>

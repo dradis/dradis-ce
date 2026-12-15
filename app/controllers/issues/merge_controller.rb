@@ -4,7 +4,7 @@ class Issues::MergeController < IssuesController
 
     if params[:ids]
       ids = params[:ids].split(',')
-      @issues = Issue.where(id: ids)
+      @issues = Issue.where(id: ids).order(updated_at: :desc)
     end
 
     if @issues.count <= 1
