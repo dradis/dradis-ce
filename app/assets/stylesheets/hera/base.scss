@@ -333,6 +333,17 @@ $nav-pills-gap: 0.25rem;
     grid-auto-flow: column;
   }
 
+  // No slide when a remembered tab is restored on load
+  &[data-tab-memory-restoring],
+  [data-tab-memory-restoring] & {
+    .nav-link {
+      &,
+      &::before {
+        transition: none;
+      }
+    }
+  }
+
   .nav-item:has(~ .nav-item > .nav-link.active) > .nav-link::before {
     transform: translateX(calc(100% + #{$nav-pills-gap}));
   }

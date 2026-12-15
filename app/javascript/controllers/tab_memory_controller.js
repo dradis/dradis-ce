@@ -71,12 +71,32 @@ export default class extends Controller {
     if (!tab) return;
 
     this.restoring = true;
-    bootstrap.Tab.getOrCreateInstance(tab).show();
-    this.restoring = false;
+    // Restore without transitions (e.g. the pill chip sliding over): apply the
+    // switch, force a style flush, then let transitions back in.
+    this.element.dataset.tabMemoryRestoring = '';
+    try {
+      bootstrap.Tab.getOrCreateInstance(tab).show();
+      void this.element.offsetWidth;
+    } finally {
+      delete this.element.dataset.tabMemoryRestoring;
+      this.restoring = false;
+    }
+    this.scrollToTab(tab);
 
     // An already-active tab does not emit shown.bs.tab (including explicit URLs).
     if (tab.getAttribute('aria-selected') === 'true') {
       this.remember(tab.dataset.tabMemoryRestore || this.tabTarget(tab));
+    }
+  }
+
+  // A strip that scrolls sideways (e.g. pills on a narrow screen) opens at its
+  // start; bring a restored tab beyond the edge into view. Only the strip
+  // scrolls, never the page.
+  scrollToTab(tab) {
+    const strip = this.element.getBoundingClientRect();
+    const { left, right } = tab.getBoundingClientRect();
+    if (left < strip.left || right > strip.right) {
+      this.element.scrollLeft += left - strip.left;
     }
   }
 
