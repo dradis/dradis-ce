@@ -311,8 +311,6 @@ mark {
   padding-right: 0;
 }
 
-$nav-pills-gap: 0.25rem;
-
 // Every pill draws a hidden chip in ::before, parked one pill towards the
 // active one. The active pill's chip shows and slides in from there, so it
 // looks like one chip moving.
@@ -327,7 +325,7 @@ $nav-pills-gap: 0.25rem;
   padding: 0.25rem;
   scroll-snap-type: x mandatory;
 
-  // Equal widths, so a parked chip lines up with the pill next to it
+  // Same-width pills, so the chip slides exactly one pill over
   &:not(.nav-justified) {
     display: inline-grid;
     grid-auto-columns: 1fr;
