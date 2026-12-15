@@ -71,11 +71,11 @@ export default class extends Controller {
     if (!tab) return;
 
     this.restoring = true;
-    // Switch without transitions (e.g. the pill chip sliding over), forcing a
-    // style flush before letting them back in.
+    // Switch without transitions (e.g. the pill chip sliding over).
     this.element.classList.add('tab-memory-restoring');
     bootstrap.Tab.getOrCreateInstance(tab).show();
-    void this.element.offsetWidth;
+    // Read layout so the no-transition style applies before the class is removed.
+    this.element.getBoundingClientRect();
     this.element.classList.remove('tab-memory-restoring');
     this.restoring = false;
     this.scrollToTab(tab);
