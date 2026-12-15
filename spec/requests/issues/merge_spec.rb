@@ -23,15 +23,15 @@ describe 'Issue merge' do
       get new_project_merge_path(current_project, ids: [older.id, newer.id].join(','))
 
       page = Capybara.string(response.body)
-      expect(page.first('input[name=id]')[:id]).to eq("id_#{newer.id}")
-      expect(page).to have_checked_field("id_#{newer.id}")
+      expect(page.first('input[name=target_id]')[:id]).to eq("target_id_#{newer.id}")
+      expect(page).to have_checked_field("target_id_#{newer.id}")
     end
   end
 
   describe 'POST /projects/:project_id/issues/merge' do
     it 'merges only issues from the current project' do
       post project_merge_index_path(current_project),
-        params: { id: issue.id, sources: [other_issue.id, outside_issue.id] }
+        params: { target_id: issue.id, sources: [other_issue.id, outside_issue.id] }
 
       expect(Issue.exists?(other_issue.id)).to be false
       expect(Issue.exists?(outside_issue.id)).to be true

@@ -51,10 +51,23 @@ class Issues::MergeController < IssuesController
   # Publishable#ensure_reviewer works out the record from the controller name,
   # which is "merge" here.
   def record
-    current_project.issues.find(params[:id]) if params[:id].present?
+    current_project.issues.find(params[:target_id]) if params[:target_id].present?
   end
 
   def record_params
     issue_params
+  end
+
+  # The issue to keep comes from target_id. A blank one means "create a new
+  # issue" from the submitted text.
+  def set_or_initialize_issue
+    @issue =
+      if params[:target_id].present?
+        current_project.issues.find(params[:target_id])
+      elsif params[:issue]
+        Issue.new(issue_params.except(:tag_list)) { |issue| issue.node = @issuelib }
+      else
+        Issue.new(node: @issuelib)
+      end
   end
 end

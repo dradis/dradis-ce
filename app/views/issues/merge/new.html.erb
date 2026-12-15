@@ -40,7 +40,7 @@
             <div class="form-check list-group-item merge-option">
               <div class="merge-option-header">
                 <label class="merge-option-label">
-                  <%= radio_button_tag 'id', issue.id, i == 0,
+                  <%= radio_button_tag 'target_id', issue.id, i == 0,
                     class: 'form-check-input' %>
                   <span class="d-block"><%= issue.title %></span>
                   <span class="merge-option-meta">
@@ -83,8 +83,8 @@
 
           <div class="form-check list-group-item merge-option">
             <label class="merge-option-label">
-              <%= radio_button_tag 'id', '', false,
-                id: 'id_new',
+              <%= radio_button_tag 'target_id', '', false,
+                id: 'target_id_new',
                 class: 'form-check-input merge-radio-new' %>
               <i class="fa-solid fa-plus fa-fw"></i> Create a new issue
             </label>
