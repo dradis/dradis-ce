@@ -325,6 +325,7 @@ $nav-pills-gap: 0.25rem;
   max-width: 100%;
   overflow-x: auto;
   padding: 0.25rem;
+  scroll-snap-type: x mandatory;
 
   // Equal widths, so a parked chip lines up with the pill next to it
   &:not(.nav-justified) {
@@ -342,6 +343,10 @@ $nav-pills-gap: 0.25rem;
         transition: none;
       }
     }
+  }
+
+  .nav-item {
+    scroll-snap-align: start;
   }
 
   .nav-item:has(~ .nav-item > .nav-link.active) > .nav-link::before {
