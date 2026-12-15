@@ -36,5 +36,42 @@ describe 'Issue merge' do
       expect(Issue.exists?(other_issue.id)).to be false
       expect(Issue.exists?(outside_issue.id)).to be true
     end
+
+    it "doesn't merge into an issue from another project" do
+      expect do
+        post project_merge_index_path(current_project),
+          params: { target_id: outside_issue.id, sources: [issue.id, other_issue.id] }
+      end.to raise_error(ActiveRecord::RecordNotFound)
+
+      expect(Issue.where(id: [issue.id, other_issue.id]).count).to eq(2)
+    end
+
+    context 'when the user is not a reviewer' do
+      before do
+        other_user = create(:user)
+        allow_any_instance_of(Project).to receive(:reviewers).and_return(User.where(id: other_user.id))
+      end
+
+      it 'merges into a draft issue' do
+        issue.update!(state: :draft)
+
+        post project_merge_index_path(current_project),
+          params: { target_id: issue.id, sources: [other_issue.id], issue: { text: '' } }
+
+        expect(response).to redirect_to(project_issue_path(current_project, issue))
+        expect(Issue.exists?(other_issue.id)).to be false
+      end
+
+      it "doesn't publish a new issue" do
+        sources = [issue.id, other_issue.id]
+
+        expect do
+          post project_merge_index_path(current_project),
+            params: { target_id: '', sources: sources, issue: { text: "#[Title]#\nNew", state: 'published' } }
+        end.not_to change(Issue, :count)
+
+        expect(flash[:alert]).to eq('Unable to publish record!')
+      end
+    end
   end
 end
