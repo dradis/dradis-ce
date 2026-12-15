@@ -311,18 +311,34 @@ mark {
   padding-right: 0;
 }
 
+$nav-pills-gap: 0.25rem;
+
+// Every pill draws a hidden chip in ::before, parked one pill towards the
+// active one. The active pill's chip shows and slides in from there, so it
+// looks like one chip moving.
 .nav-pills {
   background-color: var(--secondary-bg);
   border: 1px solid var(--border-color);
   border-radius: $border-radius;
   flex-wrap: nowrap;
-  gap: 0.25rem;
+  gap: $nav-pills-gap;
   max-width: 100%;
   overflow-x: auto;
   padding: 0.25rem;
 
+  // Equal widths, so a parked chip lines up with the pill next to it
   &:not(.nav-justified) {
-    display: inline-flex;
+    display: inline-grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+  }
+
+  .nav-item:has(~ .nav-item > .nav-link.active) > .nav-link::before {
+    transform: translateX(calc(100% + #{$nav-pills-gap}));
+  }
+
+  .nav-item:has(> .nav-link.active) ~ .nav-item > .nav-link::before {
+    transform: translateX(calc(-100% - #{$nav-pills-gap}));
   }
 
   .nav-link {
@@ -336,7 +352,33 @@ mark {
     transition: color 0.15s ease-in-out;
     white-space: nowrap;
 
-    // Show the focus ring once the chip has slid over (300ms in the nav-pills controller)
+    &::before {
+      background-color: var(--nav-pills-active-bg);
+      border: 1px solid var(--text-link);
+      border-radius: $border-radius;
+      content: '';
+      inset: -1px;
+      opacity: 0;
+      // Parked chips sit over the neighbouring pill; let clicks through to it
+      pointer-events: none;
+      position: absolute;
+      z-index: -1;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: transform 0.3s ease-out;
+      }
+    }
+
+    &.active {
+      background-color: transparent;
+      color: var(--text-link);
+
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    // Show the focus ring once the chip has slid over
     &:focus-visible {
       @media (prefers-reduced-motion: no-preference) {
         transition: box-shadow 0s 0.3s, color 0.15s ease-in-out;
@@ -345,22 +387,6 @@ mark {
 
     &:hover {
       color: var(--text-default);
-    }
-
-    // The chip is drawn in ::before so the nav-pills controller can slide it
-    &.active {
-      background-color: transparent;
-      color: var(--text-link);
-
-      &::before {
-        background-color: var(--nav-pills-active-bg);
-        border: 1px solid var(--text-link);
-        border-radius: $border-radius;
-        content: '';
-        inset: -1px;
-        position: absolute;
-        z-index: -1;
-      }
     }
   }
 }
