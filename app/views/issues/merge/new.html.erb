@@ -36,14 +36,14 @@
       <fieldset>
         <legend class="visually-hidden">Issue to keep</legend>
 
-        <div class="merge-options">
+        <div class="list-group mb-4">
           <% @issues.each_with_index do |issue, i| %>
-            <div class="form-check merge-option">
+            <div class="form-check list-group-item merge-option">
               <div class="merge-option-header">
                 <label class="merge-option-label">
                   <%= radio_button_tag 'id', issue.id, i == 0,
-                    class: 'form-check-input merge-radio' %>
-                  <span class="merge-option-title"><%= issue.title %></span>
+                    class: 'form-check-input' %>
+                  <span class="d-block"><%= issue.title %></span>
                   <span class="merge-option-meta">
                     <%= state_badge(issue) %>
                     <%= tag_and_name_for(issue) %>
@@ -82,12 +82,12 @@
             </div>
           <% end %>
 
-          <div class="form-check merge-option">
+          <div class="form-check list-group-item merge-option">
             <label class="merge-option-label">
               <%= radio_button_tag 'id', '', false,
                 id: 'id_new',
-                class: 'form-check-input merge-radio merge-radio-new' %>
-              <span class="merge-option-title"><i class="fa-solid fa-plus fa-fw"></i> Create a new issue</span>
+                class: 'form-check-input merge-radio-new' %>
+              <i class="fa-solid fa-plus fa-fw"></i> Create a new issue
             </label>
 
             <div class="merge-option-editor">

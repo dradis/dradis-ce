@@ -3,24 +3,12 @@ body.issues-merge.new {
     margin-bottom: 0;
     padding: 1rem 1.25rem 0.75rem 2.75rem;
 
-    &:first-child {
-      border-radius: calc(#{$border-radius} - 1px) calc(#{$border-radius} - 1px) 0 0;
-    }
-
-    &:has(.merge-radio:checked) {
+    &:has(.form-check-input:checked) {
       box-shadow: inset 0 0 0 2px var(--text-link);
     }
 
     &:has(.merge-radio-new:checked) .merge-option-editor {
       display: block;
-    }
-
-    &:last-child {
-      border-radius: 0 0 calc(#{$border-radius} - 1px) calc(#{$border-radius} - 1px);
-    }
-
-    & + .merge-option {
-      border-top: 1px solid var(--border-color);
     }
   }
 
@@ -59,11 +47,6 @@ body.issues-merge.new {
     }
   }
 
-  .merge-option-title {
-    display: block;
-    font-size: 1.0625rem;
-  }
-
   .merge-option-toggle {
     flex: none;
     font-size: $text-small;
@@ -75,11 +58,5 @@ body.issues-merge.new {
     &[aria-expanded='true'] i {
       transform: rotate(180deg);
     }
-  }
-
-  .merge-options {
-    border: 1px solid var(--border-color);
-    border-radius: $border-radius;
-    margin-bottom: $margin;
   }
 }
