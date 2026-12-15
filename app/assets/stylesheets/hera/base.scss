@@ -335,8 +335,7 @@ $nav-pills-gap: 0.25rem;
   }
 
   // No slide when a remembered tab is restored on load
-  &[data-tab-memory-restoring],
-  [data-tab-memory-restoring] & {
+  &[data-tab-memory-restoring] {
     .nav-link {
       &,
       &::before {
