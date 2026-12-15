@@ -315,6 +315,8 @@ mark {
 // active one. The active pill's chip shows and slides in from there, so it
 // looks like one chip moving.
 .nav-pills {
+  $nav-pills-gap: 0.25rem;
+
   background-color: var(--primary-bg);
   border: 1px solid var(--border-color);
   border-radius: $border-radius;
