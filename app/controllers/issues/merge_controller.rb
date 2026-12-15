@@ -4,7 +4,7 @@ class Issues::MergeController < IssuesController
 
     if params[:ids]
       ids = params[:ids].split(',')
-      @issues = Issue.where(id: ids).order(updated_at: :desc)
+      @issues = current_project.issues.where(id: ids).includes(:tags).order(updated_at: :desc)
     end
 
     if @issues.count <= 1
@@ -27,7 +27,7 @@ class Issues::MergeController < IssuesController
       end
 
       if @issue.persisted?
-        source_ids = params[:sources].map(&:to_i) - [@issue.id]
+        source_ids = current_project.issues.where(id: params[:sources]).pluck(:id) - [@issue.id]
         count = @issue.merge source_ids
       end
 
