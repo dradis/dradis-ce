@@ -332,7 +332,7 @@ mark {
   }
 
   // No slide when a remembered tab is restored on load
-  &[data-tab-memory-restoring] {
+  &.tab-memory-restoring {
     .nav-link {
       &,
       &::before {

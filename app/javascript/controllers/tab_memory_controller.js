@@ -73,10 +73,10 @@ export default class extends Controller {
     this.restoring = true;
     // Switch without transitions (e.g. the pill chip sliding over), forcing a
     // style flush before letting them back in.
-    this.element.dataset.tabMemoryRestoring = '';
+    this.element.classList.add('tab-memory-restoring');
     bootstrap.Tab.getOrCreateInstance(tab).show();
     void this.element.offsetWidth;
-    delete this.element.dataset.tabMemoryRestoring;
+    this.element.classList.remove('tab-memory-restoring');
     this.restoring = false;
     this.scrollToTab(tab);
 
