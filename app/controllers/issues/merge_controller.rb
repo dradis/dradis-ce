@@ -47,4 +47,14 @@ class Issues::MergeController < IssuesController
 
   private
   def liquid_resource_assigns; {}; end
+
+  # Publishable#ensure_reviewer works out the record from the controller name,
+  # which is "merge" here.
+  def record
+    current_project.issues.find(params[:id]) if params[:id].present?
+  end
+
+  def record_params
+    issue_params
+  end
 end
