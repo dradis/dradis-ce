@@ -323,7 +323,6 @@ mark {
   max-width: 100%;
   overflow-x: auto;
   padding: 0.25rem;
-  scroll-snap-type: x mandatory;
 
   // Same-width pills, so the chip slides exactly one pill over
   &:not(.nav-justified) {
@@ -340,10 +339,6 @@ mark {
         transition: none;
       }
     }
-  }
-
-  .nav-item {
-    scroll-snap-align: start;
   }
 
   .nav-item:has(~ .nav-item > .nav-link.active) > .nav-link::before {
