@@ -29,7 +29,7 @@ module Setup
     end
 
     def ensure_pristine_ce
-      redirect_to project_path(1) unless Node.count.zero?
+      redirect_to project_path(1) if Node.exists?
     end
 
     def mark_as_done
