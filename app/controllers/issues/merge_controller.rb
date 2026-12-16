@@ -4,7 +4,7 @@ class Issues::MergeController < IssuesController
 
     if params[:ids]
       ids = params[:ids].split(',')
-      @issues = current_project.issues.where(id: ids).includes(:tags).order(updated_at: :desc)
+      @issues = Issue.where(id: ids).includes(:tags).order(updated_at: :desc)
     end
 
     if @issues.count <= 1
@@ -27,7 +27,7 @@ class Issues::MergeController < IssuesController
       end
 
       if @issue.persisted?
-        source_ids = current_project.issues.where(id: params[:sources]).pluck(:id) - [@issue.id]
+        source_ids = params[:sources].map(&:to_i) - [@issue.id]
         count = @issue.merge source_ids
       end
 
@@ -47,16 +47,6 @@ class Issues::MergeController < IssuesController
 
   private
   def liquid_resource_assigns; {}; end
-
-  # Publishable#ensure_reviewer works out the record from the controller name,
-  # which is "merge" here.
-  def record
-    current_project.issues.find(params[:target_id]) if params[:target_id].present?
-  end
-
-  def record_params
-    issue_params
-  end
 
   # The issue to keep comes from target_id. A blank one means "create a new
   # issue" from the submitted text.
