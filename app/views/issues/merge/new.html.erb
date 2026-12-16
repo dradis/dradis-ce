@@ -24,8 +24,8 @@
 
     <p>
       Choose the issue to keep, or create a new one.
-      Evidence from the other issues moves to it, and they go to the Trash.
-      Their content isn't copied over.
+      Evidence from the other issues moves to the issue you keep.
+      The other issues then go to the Trash, and their content isn't copied.
       <%= link_to 'Learn more about merging issues',
         'https://dradis.com/support/guides/projects/merge_issues.html',
         target: '_blank' %>
@@ -42,11 +42,21 @@
                 <label class="merge-option-label">
                   <%= radio_button_tag 'target_id', issue.id, i == 0,
                     class: 'form-check-input' %>
-                  <span class="d-block"><%= issue.title %></span>
-                  <span class="merge-option-meta">
-                    <%= state_badge(issue) %>
-                    <%= tag_and_name_for(issue) %>
-                    <span>Updated <%= local_time_ago(issue.updated_at) %></span>
+                  <% tag_name = issue.tags.first&.display_name || 'No tag' %>
+                  <span class="merge-option-body">
+                    <span title="<%= tag_name %>">
+                      <%= colored_icon_for_model(issue, 'fa-bug fa-fw') %>
+                      <span class="visually-hidden"><%= tag_name %></span>
+                    </span>
+                    <span>
+                      <span class="merge-option-title">
+                        <%= issue.title %>
+                        <%= state_badge(issue) %>
+                      </span>
+                      <span class="merge-option-meta">
+                        Updated <%= local_time_ago(issue.updated_at) %>
+                      </span>
+                    </span>
                   </span>
                 </label>
 
@@ -55,13 +65,13 @@
                   role: 'button',
                   aria: { controls: "merge_preview_#{issue.id}", expanded: false },
                   data: { bs_toggle: 'collapse' } do %>
-                  Preview<span class="visually-hidden"> <%= issue.title %></span>
+                  Show content<span class="visually-hidden"> <%= issue.title %></span>
                   <i class="fa-solid fa-chevron-down fa-fw"></i>
                 <% end %>
               </div>
 
               <div id="merge_preview_<%= issue.id %>" class="collapse merge-option-preview">
-                <ul class="nav nav-pills mb-3">
+                <ul class="nav nav-pills">
                   <li class="nav-item">
                     <a href="#normal_<%= issue.id %>" data-bs-toggle="pill" class="nav-link active">Preview</a>
                   </li>
