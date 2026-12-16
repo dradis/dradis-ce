@@ -75,13 +75,6 @@ body.issues-merge.new {
     }
   }
 
-  .merge-option-title {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 0.75rem;
-  }
-
   .merge-option-toggle {
     flex: none;
     font-size: $text-small;

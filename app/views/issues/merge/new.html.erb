@@ -49,10 +49,8 @@
                       <span class="visually-hidden"><%= tag_name %></span>
                     </span>
                     <span>
-                      <span class="merge-option-title">
-                        <%= issue.title %>
-                        <%= state_badge(issue) %>
-                      </span>
+                      <%= issue.title %>
+                      <%= state_badge(issue, class: 'ms-1') %>
                       <span class="merge-option-meta">
                         Updated <%= local_time_ago(issue.updated_at) %>
                       </span>
