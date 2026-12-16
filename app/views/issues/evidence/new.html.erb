@@ -27,8 +27,8 @@
   html: {
     id: 'add-evidences',
     data: {
-      behavior: 'local-auto-save',
-      auto_save_key: @auto_save_key
+      controller: 'local-auto-save',
+      local_auto_save_key_value: @auto_save_key
     }
   }
 ) do |f| %>
@@ -102,10 +102,10 @@
                 label: false,
                 class: 'textile form-control',
                 data: {
-                  behavior: 'auto-save rich-toolbar drop-zone',
+                  controller: 'textile editor-toolbar',
                   paths: editor_paths,
-                  'rich-toolbar': 'defaults field image',
-                  'rich-toolbar-uploader': '[data-behavior~=jquery-upload]',
+                  editor_toolbar_buttons_value: 'defaults field image',
+                  editor_toolbar_uploader_value: '[data-behavior~=jquery-upload]',
                 },
                 rows: 20,
                 value: (@template_content || @content)
@@ -118,7 +118,7 @@
             <%= fields_for :evidence, Evidence.new do |sf| %>
               <%= render partial: 'qa/state_button', locals: { f: sf, record: sf.object } %>
             <% end %> or
-            <%= link_to 'Cancel', project_issue_path(current_project, @issue, tab: 'evidence-tab'), class: 'cancel-link', data: { behavior: 'clear-local-auto-save' } %>
+            <%= link_to 'Cancel', project_issue_path(current_project, @issue, tab: 'evidence-tab'), class: 'cancel-link', data: { action: 'local-auto-save#clear' } %>
           </div>
         </div>
       </div>

@@ -46,7 +46,7 @@
   </h4>
 
   <% if @prompts.any? %>
-    <%= tag.table class: 'table table-striped mb-0', data: { behavior: 'dradis-datatable', 'default-columns': ['Title', 'Prompt', 'Actions'], 'local-storage-key': 'echo.prompts_datatable' } do %>
+    <%= tag.table class: 'table table-striped mb-0', data: { controller: 'datatable', 'default-columns': ['Title', 'Prompt', 'Actions'], 'local-storage-key': 'echo.prompts_datatable' } do %>
       <thead>
         <tr>
           <th>Title</th>

@@ -5,5 +5,6 @@ import 'datatables'
 import 'stupidtable'
 
 import 'controllers'
+import 'initializers'
 
 Turbo.session.drive = false; // Do not enable Turbo Drive globally

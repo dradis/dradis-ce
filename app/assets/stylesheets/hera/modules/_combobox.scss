@@ -37,19 +37,44 @@
   }
 }
 
-.combobox-container {
-  position: relative;
+select:has(+ .combobox) {
+  // Bootstrap display utilities also use !important.
+  display: none !important;
+}
 
-  &.combobox-inline {
-    display: inline-block;
-  }
+.combobox.disabled {
+  background-color: var(--secondary-bg-strong);
+  pointer-events: none;
 
-  & > .disabled {
-    background-color: var(--secondary-bg-strong);
+  .unselect-multi-option {
     pointer-events: none;
+  }
+}
 
-    .unselect-multi-option {
-      pointer-events: none;
+select[multiple] + .combobox {
+  --spacing: 0.25rem;
+  gap: 0.5rem;
+  padding: var(--spacing) 2.25rem var(--spacing) var(--spacing);
+
+  & + .combobox-menu {
+    .combobox-option {
+      &::after {
+        content: '\f00d';
+        display: none;
+        font-family: var(--fa-style-family, 'Font Awesome 6 Free');
+        font-size: 85%;
+        font-weight: 600;
+        margin-left: 0.25rem;
+      }
+
+      &.selected {
+        &:hover,
+        &:focus-visible {
+          &::after {
+            display: inline;
+          }
+        }
+      }
     }
   }
 }
@@ -61,34 +86,6 @@
   display: flex;
   flex-wrap: wrap;
   min-height: 2.25rem;
-
-  &.multiple {
-    --spacing: 0.25rem;
-    gap: 0.5rem;
-    padding: var(--spacing) 2.25rem var(--spacing) var(--spacing);
-
-    & + .combobox-menu {
-      .combobox-option {
-        &::after {
-          content: '\f00d';
-          display: none;
-          font-family: var(--fa-style-family, 'Font Awesome 6 Free');
-          font-weight: 600;
-          font-size: 85%;
-          margin-left: 0.25rem;
-        }
-
-        &.selected {
-          &:hover,
-          &:focus-visible {
-            &::after {
-              display: inline;
-            }
-          }
-        }
-      }
-    }
-  }
 }
 
 .combobox-menu {
@@ -101,7 +98,6 @@
   margin: 0;
   max-height: 80vh;
   max-width: calc(100vw - #{$spacer});
-  min-width: 100%;
   overflow-y: auto;
   padding: 0.25rem 0;
   position: absolute;

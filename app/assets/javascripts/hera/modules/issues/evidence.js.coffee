@@ -12,6 +12,6 @@ document.addEventListener "turbo:load", ->
             $("##{node}").html(html)
 
   if $('body.issues.show').length
-    $table = $('[data-behavior~=dradis-datatable]')
+    $table = $('[data-controller~=datatable]')
     $table.on 'dradis:datatable:bulkDelete', ->
       $('[data-behavior~=evidence-count]').text($table.DataTable().rows().count());

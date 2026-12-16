@@ -9,7 +9,3 @@ var textile = $editor.data('plugin_textile');
 
 $('[data-behavior~=textile-form-body]', textile.options.$fields).append(fieldGroup);
 textile.bindFieldGroup(fieldGroup);
-
-$('[data-behavior~=rich-toolbar]', fieldGroup).each(function() {
-  new EditorToolbar($(this));
-});

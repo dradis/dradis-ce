@@ -89,7 +89,7 @@ describe 'Issues Summary widget', js: true do
     end
 
     def choose_grouping(label)
-      within('[data-behavior~=combobox-container]') do
+      within('.issues-grouping-selector') do
         find('[data-behavior~=combobox]').click
         find('[data-behavior~=combobox-option]', text: label, exact_text: true).click
       end

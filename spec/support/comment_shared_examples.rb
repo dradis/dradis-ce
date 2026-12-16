@@ -62,9 +62,9 @@ shared_examples 'a page with a comments feed' do |commentable_factory|
 
       context 'when comment is not saved' do
         it 'prefills textarea with cached value' do
-          within 'form[data-behavior~=local-auto-save]' do
+          within 'form[data-controller~=local-auto-save]' do
             fill_in 'comment[content]', with: 'test comment'
-            # debounceTimer is 0 in test env, see local.js
+            # debounceTimer is 0 in test env, see local_auto_save_controller.js
           end
           page.driver.browser.navigate.refresh
           content = page.find_field('comment[content]').value
@@ -74,9 +74,9 @@ shared_examples 'a page with a comments feed' do |commentable_factory|
 
       context 'when comment is saved' do
         it 'clears cached value' do
-          within 'form[data-behavior~=local-auto-save]' do
+          within 'form[data-controller~=local-auto-save]' do
             fill_in 'comment[content]', with: 'test comment'
-            # debounceTimer is 0 in test env, see local.js
+            # debounceTimer is 0 in test env, see local_auto_save_controller.js
             click_button 'Add comment'
           end
           page.driver.browser.navigate.refresh
@@ -125,7 +125,7 @@ shared_examples 'a page with a comments feed' do |commentable_factory|
         within "div#comment_#{model.id}" do
           click_link 'Edit'
           fill_in 'comment[content]', with: 'test comment edited'
-          # debounceTimer is 0 in test env, see local.js
+          # debounceTimer is 0 in test env, see local_auto_save_controller.js
           page.driver.browser.action.move_to(nil, 0, 0).perform # needed so hover works after page refresh
         end
       end

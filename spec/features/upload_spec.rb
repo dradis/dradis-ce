@@ -8,6 +8,13 @@ describe 'Restoring project files' do
       visit project_upload_path(current_project)
     end
 
+    it 'shows the inherited state when a package is selected', js: true do
+      find('#uploader + .combobox').click
+      find('.combobox-option', text: 'Dradis::Plugins::Projects::Upload::Package').click
+
+      expect(page).to have_css('#state + .combobox.disabled', text: 'Imported from file')
+    end
+
     it 'transforms methodologies into boards', js: true do
       find('.combobox', match: :first).click
       find('.combobox-option', text: 'Dradis::Plugins::Projects::Upload::Template').click

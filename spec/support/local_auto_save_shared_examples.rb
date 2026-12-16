@@ -38,7 +38,7 @@ shared_examples 'a form with local auto save' do |klass, action|
       check @first_user.name
     elsif klass == Evidence
       find('#evidence_issue_id + .combobox').click
-      find('.combobox-menu .combobox-option', text:  @issue_1.title).click
+      find('.combobox-menu .combobox-option', text: @issue_1.title).click
     elsif klass == Issue
       dropdown_toggle = page.find('.dropdown-toggle span.tag')
       dropdown_toggle.click
@@ -49,7 +49,7 @@ shared_examples 'a form with local auto save' do |klass, action|
       fill_in "#{form_object_name}_#{model_attribute[:name]}", with: model_attribute[:value]
     end
 
-    # debounceTimer is 0 in test env, see local.js
+    # debounceTimer is 0 in test env, see local_auto_save_controller.js
   end
 
   context 'when form is not saved' do
@@ -62,6 +62,7 @@ shared_examples 'a form with local auto save' do |klass, action|
           expect(page.find("input#card_assignee_ids_#{@first_user.id}")).to be_checked
         elsif klass == Evidence
           expect(page).to have_select('evidence_issue_id', selected: @issue_1.title, visible: false)
+          expect(page).to have_css('#evidence_issue_id + .combobox', text: @issue_1.title)
         elsif klass == Issue
           expect(page).to have_button(@tag_1.display_name)
         end
@@ -79,9 +80,13 @@ shared_examples 'a form with local auto save' do |klass, action|
 
   context 'when form is saved' do
     it 'clears cached data' do
+      key = find('form[data-controller~=local-auto-save]')['data-local-auto-save-key-value']
+
       within '.content-container' do
         page.find('[type="submit"]').click
       end
+      expect(page.evaluate_script('localStorage.getItem(arguments[0])', key)).to be_nil
+
       visit model_path
       click_link 'Source'
 
@@ -96,7 +101,15 @@ shared_examples 'a form with local auto save' do |klass, action|
       end
 
       model_attributes.each do |model_attribute|
-        expect(page.find_field("#{form_object_name}[#{model_attribute[:name]}]").value).not_to eq model_attribute[:name]
+        value = model_attribute[:value]
+        value = value.strftime('%Y-%m-%d') if value.is_a?(Date)
+        field = page.find_field("#{form_object_name}[#{model_attribute[:name]}]")
+
+        if action == :new
+          expect(field.value).not_to eq value
+        else
+          expect(field.value).to eq value
+        end
       end
     end
   end
@@ -111,7 +124,9 @@ shared_examples 'a form with local auto save' do |klass, action|
       click_link 'Source'
 
       model_attributes.each do |model_attribute|
-        expect(page.find_field("#{form_object_name}[#{model_attribute[:name]}]").value).not_to eq model_attribute[:name]
+        value = model_attribute[:value]
+        value = value.strftime('%Y-%m-%d') if value.is_a?(Date)
+        expect(page.find_field("#{form_object_name}[#{model_attribute[:name]}]").value).not_to eq value
       end
     end
   end
@@ -130,7 +145,7 @@ shared_examples 'a form with local auto save' do |klass, action|
             fill_in "#{form_object_name}_#{model_attribute[:name]}", with: model_attribute[:value]
           end
 
-          # debounceTimer is 0 in test env, see local.js
+          # debounceTimer is 0 in test env, see local_auto_save_controller.js
         end
       end
 

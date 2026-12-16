@@ -4,6 +4,7 @@
       if ($to.val() === '' && fromVal !== '') {
         $to.val(fromVal.trim().split('\n')[0] + '\n');
         $typeTo.val(typeFromVal);
+        $typeTo[0]?.dispatchEvent(new Event('change', { bubbles: true }));
 
         // The click function we're in actually takes focus when clicked. If
         // we called focus within the function it gets cancelled out. We give

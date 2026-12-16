@@ -20,6 +20,7 @@ class QA::IssuesController < AuthenticatedController
   def show; end
 
   def edit
+    @auto_save_key = "issue-#{@issue.id}"
     @form_preview_path = preview_project_qa_issue_path(current_project, @issue)
     @tags = current_project.tags
   end

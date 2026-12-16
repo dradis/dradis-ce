@@ -43,11 +43,12 @@
       :body, 
       class: body_css,
       data: {
+        controller: 'auto-disable modal-focus page-anchor',
         env: (Rails.env unless Rails.env.production?),
       } 
     ) do %>
 
-    <header class="sticky-top">
+    <header class="sticky-top" data-behavior="page-header">
       <%= render 'layouts/hera/navbar/main_nav' %>
       <%= yield(:sub_nav) if content_for?(:sub_nav) %>
     </header>

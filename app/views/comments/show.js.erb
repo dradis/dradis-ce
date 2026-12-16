@@ -2,7 +2,3 @@ document.querySelector('[data-behavior~=comment][data-id="<%= @comment.id %>"]')
 var comment = document.querySelector('[data-behavior~=comment][data-id="<%= @comment.id %>"]');
 var actions = comment.querySelector('.actions');
 actions.classList.add('current_user');
-
-$(comment).find('[data-behavior~=content-textile]').each(function() {
-  new QuoteSelector(this);
-});

@@ -1,3 +1,4 @@
+export default function (DradisDatatable) {
 DradisDatatable.prototype.setupCheckboxListeners = function() {
   var that = this,
       $selectAllBtn = $(this.dataTable.buttons('#select-all').nodes()[0]);
@@ -48,4 +49,6 @@ DradisDatatable.prototype.updateSelectAllBtnState = function() {
   else {
     $selectAllBtn.attr('title', 'Select all');
   }
+}
+
 }
