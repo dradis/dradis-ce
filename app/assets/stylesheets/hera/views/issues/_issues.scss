@@ -16,15 +16,6 @@ body.qa-issues.edit {
   }
 }
 
-body.issues.edit {
-  #cvss-tabs.nav-pills {
-    .nav-link.active {
-      background-color: var(--brand-bg);
-      color: $white;
-    }
-  }
-}
-
 body.issues.index {
   .add-issues {
     border: 1px solid var(--brand-bg);
