@@ -13,16 +13,28 @@ module Dradis::Plugins::MCP
       warden = request.env['warden']
       # Clear only this request's cached user, without logging out the browser session.
       warden.set_user(nil, store: false, run_callbacks: false)
-      # Accept Basic credentials only, without session persistence or browser timeout/activity callbacks.
-      @current_user = warden.authenticate(:shared_password_basic, store: false, run_callbacks: false)
+      scheme, strategy = warden_strategy
+      # Accept one strategy only, without session persistence or browser timeout/activity callbacks.
+      @current_user = warden.authenticate(strategy, store: false, run_callbacks: false)
       return if @current_user
 
       # Preserve this JSON 401 instead of invoking Warden's browser failure app.
       warden.custom_failure!
       self.status = 401
       response.headers['Content-Type'] = 'application/json'
-      response.headers['WWW-Authenticate'] = 'Basic realm="Dradis MCP"'
+      response.headers['WWW-Authenticate'] = "#{scheme} realm=\"Dradis MCP\""
       self.response_body = [{ error: 'Invalid credentials.' }.to_json]
+    end
+
+    def warden_strategy
+      defined?(Dradis::Pro) ? warden_strategy_pro : warden_strategy_ce
+    end
+
+    def warden_strategy_ce
+      ['Basic', :shared_password_basic]
+    end
+
+    def warden_strategy_pro
     end
   end
 end
