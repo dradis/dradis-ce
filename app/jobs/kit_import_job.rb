@@ -258,12 +258,10 @@ class KitImportJob < ApplicationJob
   def unzip(file)
     logger.info { 'Extracting zip file...' }
 
-    Dir.chdir(working_dir) do
-      Zip::File.open(file) do |zip_file|
-        zip_file.each do |entry|
-          logger.info "  - #{entry.name}"
-          zip_file.extract(entry, nil)
-        end
+    Zip::File.open(file) do |zip_file|
+      zip_file.each do |entry|
+        logger.info "  - #{entry.name}"
+        zip_file.extract(entry, destination_directory: working_dir)
       end
     end
   end

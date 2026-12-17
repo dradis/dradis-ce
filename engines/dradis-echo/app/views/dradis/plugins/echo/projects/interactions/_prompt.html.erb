@@ -9,7 +9,7 @@
   <div class="input-group">
     <%=
       f.text_area :prompt,
-        value: liquid_parse(prompt.prompt),
+        value: @rendered_prompt,
         class: 'form-control field-sizing-content',
         placeholder: 'Enter your prompt here...',
         rows: 6
