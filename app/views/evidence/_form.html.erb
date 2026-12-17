@@ -9,7 +9,7 @@
   <%= f.error_notification %>
 
   <div class="form-inputs">
-    <%= f.association :issue, collection: current_project.issues.sort, label_method: :title, include_blank: 'Auto-generate a new issue' %>
+    <%= f.association :issue, collection: current_project.issues.sort_by(&:title), label_method: :title, include_blank: 'Auto-generate a new issue' %>
 
     <%= label_tag :evidence_content, 'Evidence content', class: 'visually-hidden' %>
     <%=
