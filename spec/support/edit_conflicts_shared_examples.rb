@@ -62,18 +62,26 @@ shared_examples 'a page which handles edit conflicts' do
     it 'links to the previous versions' do
       submit_form
       all_versions = record.versions.order('created_at ASC')
-      my_version   = all_versions[-1]
-      conflict     = all_versions[-2]
+      my_version = all_versions[-1]
+      conflict = all_versions[-2]
       old_versions = all_versions - [my_version, conflict]
 
       expect(page).to have_link(
-        "Your update at #{my_version.created_at.strftime(RevisionsHelper::DATE_FORMAT)}",
+        'Your update at',
         href: record_revision_path(record, my_version),
+      )
+      expect(page).to have_css(
+        "a[href='#{record_revision_path(record, my_version)}'] " \
+        "time[datetime='#{my_version.created_at.utc.iso8601}']"
       )
 
       expect(page).to have_link(
-        "Update by #{email_1} at #{conflict.created_at.strftime(RevisionsHelper::DATE_FORMAT)}",
+        "Update by #{email_1} at",
         href: record_revision_path(record, conflict),
+      )
+      expect(page).to have_css(
+        "a[href='#{record_revision_path(record, conflict)}'] " \
+        "time[datetime='#{conflict.created_at.utc.iso8601}']"
       )
 
       old_versions.each do |version|
@@ -92,18 +100,18 @@ shared_examples 'a page which handles edit conflicts' do
       it 'links to them all' do
         submit_form
         all_versions = record.versions.order('created_at ASC')
-        my_version   = all_versions[-1]
-        conflicts    = all_versions[-3..-2]
+        my_version = all_versions[-1]
+        conflicts = all_versions[-3..-2]
         old_versions = all_versions - [my_version] - conflicts
 
         expect(page).to have_link(
-          "Your update at #{my_version.created_at.strftime(RevisionsHelper::DATE_FORMAT)}",
+          'Your update at',
           href: record_revision_path(record, my_version),
         )
 
         conflicts.each do |conflict|
           expect(page).to have_link(
-            "Update by #{conflict.whodunnit} at #{conflict.created_at.strftime(RevisionsHelper::DATE_FORMAT)}",
+            "Update by #{conflict.whodunnit} at",
             href: record_revision_path(record, conflict),
           )
         end

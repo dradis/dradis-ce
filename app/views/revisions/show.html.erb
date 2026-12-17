@@ -1,121 +1,74 @@
-<% content_for :title, "#{@record.class.model_name} ##{@record.id} - comparing revisions" %>
+<% content_for :title, "#{@record.model_name.human} ##{@record.id} - comparing revisions" %>
 
 <% content_for :breadcrumbs do %>
   <%= render partial: 'breadcrumbs', locals: { qa: @qa } %>
 <% end %>
 
 <% content_for :sidebar do %>
-  <% if @diffed_revision %>
-    <% if @revision.previous %>
-      <div class="header">
-        <div class="header-inner">
-          <h5 class="header-name">Previous revision</h5>
-          <div class="options">
-            <%= link_to '#prev', 
-            data: { bs_toggle: 'collapse', behavior: 'collapse-collection' } do %>
-              <i class="fa-solid fa-chevron-up" data-behavior="toggle-chevron"></i><span class="visually-hidden">Toggle previous revision</span>
-            <% end %>
-          </div>
-        </div>
-      </div>
-      <div id="prev" class="collapse show">
-        <ul class="p-0">
-          <li><strong>Author:</strong> <%= @diffed_revision.previous_author %></li>
-          <li><strong>Action:</strong> <%= @diffed_revision.previous_action.capitalize %></li>
-          <% if @diffed_revision.changed_state.any? %>
-            <li><strong>State:</strong> <del><%= @diffed_revision.changed_state[:before].humanize %></del></li>
-          <% elsif defined?(@record.state) && @record.state %>
-            <li><strong>State:</strong> <%= @record.state.humanize %></li>
-          <% end %>
-          <li><strong>When:</strong> <%= @diffed_revision.last_updated_at %></li>
-        </ul>
-      </div>
-    <% end %>
-    <div class="header">
-      <div class="header-inner">
-        <h5 class="header-name">This revision</h5>
-        <div class="options">
-          <%= link_to '#current', 
-            data: { bs_toggle: 'collapse', behavior: 'collapse-collection' } do %>
-            <i class="fa-solid fa-chevron-up" data-behavior="toggle-chevron"></i><span class="visually-hidden">Toggle current revision</span>
-          <% end %>
-        </div>
-      </div>
-    </div>
-    <div id="current" class="collapse show">
-      <ul class="p-0">
-        <li><strong>Author:</strong> <%= @diffed_revision.this_author %></li>
-        <li><strong>Action:</strong> Update</li>
-        <% if @diffed_revision.changed_state.any? %>
-          <li><strong>State:</strong> <ins><%= @diffed_revision.changed_state[:after].humanize %></ins></li>
-        <% elsif defined?(@record.state) && @record.state %>
-          <li><strong>State:</strong> <%= @record.state.humanize %></li>
-        <% end %>
-        <li><strong>When:</strong> <%= @diffed_revision.updated_at %></li>
-      </ul>
-    </div>
-  <% end %>
-  <%= render "nodes/sidebar" if @node %>
   <div class="header">
     <div class="header-inner">
-      <h5 class="header-name">Legend</h5>
+      <h5 class="header-name">History</h5>
       <div class="options">
-        <%= link_to '#legend', 
-            data: { bs_toggle: 'collapse', behavior: 'collapse-collection' }, class: 'collapsed' do %>
-          <i class="fa-solid fa-chevron-up" data-behavior="toggle-chevron"></i><span class="visually-hidden">Toggle legend</span>
+        <%= link_to '#history', data: { bs_toggle: 'collapse', behavior: 'collapse-collection' } do %>
+          <i class="fa-solid fa-chevron-up" data-behavior="toggle-chevron"></i><span class="visually-hidden">Toggle history list</span>
         <% end %>
       </div>
     </div>
   </div>
-  <div id="legend" class="collapse mb-3">
-    <p><del>removed text</del> <ins>added text</ins></p>
-  </div>
+  <ol id="history" class="collapse show list-unstyled d-flex flex-column">
+    <%= render partial: 'version', collection: @revisions, as: :revision %>
+  </ol>
 <% end %>
 
-<div class="row p-0">
-  <div class="col-12">
-    <% if @diffed_revision %>
-      <div class="content-container">
-        <div class="diff">
-          <h4 class="header-underline">Viewing changes from <%= @diffed_revision.updated_at %></h4>
-          <pre class="mt-3" data-behavior="revision-diff"><%= @diffed_revision.diff.format_as(:color) %></pre>
-        </div>
-      </div>
-    <% end %>
+<%# Adds the node's Notes and Evidence under History, through its own content_for %>
+<%= render 'nodes/sidebar' if @node %>
 
-    <div id="<%= dom_id(@record) %>_revisions" class="content-container revisions-table note-text-inner">
-      <h4 class="header-underline"><%= @record.class.name %> History</h4>
-
-      <table class="table mb-0">
-        <thead>
-          <tr>
-            <th>Action</th>
-            <th>When</th>
-            <th>By</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <% @revisions.each do |revision| %>
-            <tr class="<%= class_names(active: revision == @revision) %>">
-              <% present(revision, RevisionPresenter) do |revision_presenter| %>
-                <td><%= revision_presenter.action %></td>
-                <td><%= revision_presenter.created_at_ago %></td>
-                <td><%= revision_presenter.whodunnit %></td>
-                <td>
-                  <% unless revision == @revisions.last %>
-                    <% if revision == @revision %>
-                      Currently Viewing
-                    <% elsif revision.event == "update" %>
-                      <%= link_to "View Changes", record_revision_path(@record, revision, qa: @qa) %>
-                    <% end %>
-                  <% end %>
-                </td>
-              <% end %>
-            </tr>
+<% present(@revision, RevisionPresenter) do |revision_presenter| %>
+  <div class="content-container">
+    <div class="header-underline justify-content-between flex-wrap gap-2">
+      <h4 class="mb-0"><%= @record.model_name.human %> history</h4>
+      <nav class="d-flex align-items-center gap-3" aria-label="Versions">
+        <% if @revision.next %>
+          <%= link_to record_revision_path(@record, @revision.next, qa: @qa) do %>
+            <i class="fa-solid fa-chevron-left me-1" aria-hidden="true"></i>Newer
           <% end %>
-        </tbody>
-      </table>
+        <% else %>
+          <span class="text-muted">
+            <i class="fa-solid fa-chevron-left me-1" aria-hidden="true"></i>Newer
+          </span>
+        <% end %>
+
+        <span class="text-muted">Version <%= @revision.index + 1 %> of <%= @revisions.size %></span>
+
+        <% if @revision.previous %>
+          <%= link_to record_revision_path(@record, @revision.previous, qa: @qa) do %>
+            Older<i class="fa-solid fa-chevron-right ms-1" aria-hidden="true"></i>
+          <% end %>
+        <% else %>
+          <span class="text-muted">
+            Older<i class="fa-solid fa-chevron-right ms-1" aria-hidden="true"></i>
+          </span>
+        <% end %>
+      </nav>
     </div>
+
+    <p class="text-muted">
+      <%= revision_presenter.action %> by
+      <strong><%= revision_presenter.author_name %></strong>
+      on <%= revision_presenter.revision_time %>
+    </p>
+
+    <% if @diffed_revision %>
+      <% if @diffed_revision.changed_state.any? %>
+        <p>
+          <strong>State:</strong>
+          <del><%= @diffed_revision.changed_state[:before].humanize %></del>
+          <ins><%= @diffed_revision.changed_state[:after].humanize %></ins>
+        </p>
+      <% end %>
+      <div class="revision-diff" data-behavior="revision-diff"><%= @diffed_revision.diff.format_as(:color) %></div>
+    <% elsif @revision.previous.nil? %>
+      <p class="text-muted">First version. Nothing to compare with.</p>
+    <% end %>
   </div>
-</div>
+<% end %>
