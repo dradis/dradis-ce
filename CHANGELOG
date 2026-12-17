@@ -3,6 +3,7 @@
   - Events: add occurrence IDs and UTC timestamps to published event payloads
   - Forms: show errors next to their fields instead of at the top of the form
   - History: list versions in the sidebar and step through them with Newer and Older
+  - Issues: show each issue's state, tag and last update when choosing which one to keep in a merge
   - Methodologies: show task counts and last update, and tidy up the board layout
   - Nodes: make the sidebar section collapsible
   - Pills: restyle as one control that slides to the selected option

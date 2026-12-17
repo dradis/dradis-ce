@@ -18,7 +18,7 @@ describe 'issue pages' do
     context 'merge actions' do
       before do
         visit new_project_merge_path(current_project, ids: [@issue1.id, @issue2.id])
-        expect(page).to have_content /You're merging 2 Issues into a target Issue/i
+        expect(page).to have_content('Merge 2 issues')
       end
 
       # After the merge form submits, the redirect lands on Issues#show
@@ -26,7 +26,7 @@ describe 'issue pages' do
       # complete (spinner hidden) so it doesn't become a ghost request
       # after the transactional fixture rolls back.
       def submit_and_wait
-        click_button 'Merge issues'
+        click_button 'Merge 2 issues'
         expect(page).to have_css('[data-behavior~="liquid-spinner"].d-none', visible: :all)
       end
 
@@ -37,8 +37,8 @@ describe 'issue pages' do
       end
 
       it 'creates a new issue' do
-        choose('Merge into a new issue')
-        expect(page).to have_css('#preview_issue_new.show')
+        choose('Create a new issue')
+        expect(page).to have_css('.merge-option-editor')
         click_link 'Source'
 
         submit_and_wait
@@ -51,8 +51,8 @@ describe 'issue pages' do
       end
 
       it 'tags the new issue based on the #[Tags]#' do
-        choose('Merge into a new issue')
-        expect(page).to have_css('#preview_issue_new.show')
+        choose('Create a new issue')
+        expect(page).to have_css('.merge-option-editor')
 
         tag_name = '!2ca02c_info'
         click_link 'Source'

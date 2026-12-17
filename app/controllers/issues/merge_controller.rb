@@ -4,7 +4,7 @@ class Issues::MergeController < IssuesController
 
     if params[:ids]
       ids = params[:ids].split(',')
-      @issues = Issue.where(id: ids)
+      @issues = Issue.where(id: ids).includes(:tags).order(updated_at: :desc)
     end
 
     if @issues.count <= 1
@@ -47,4 +47,17 @@ class Issues::MergeController < IssuesController
 
   private
   def liquid_resource_assigns; {}; end
+
+  # The issue to keep comes from target_id. A blank one means "create a new
+  # issue" from the submitted text.
+  def set_or_initialize_issue
+    @issue =
+      if params[:target_id].present?
+        current_project.issues.find(params[:target_id])
+      elsif params[:issue]
+        Issue.new(issue_params.except(:tag_list)) { |issue| issue.node = @issuelib }
+      else
+        Issue.new(node: @issuelib)
+      end
+  end
 end

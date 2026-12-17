@@ -1,27 +1,91 @@
 body.issues-merge.new {
-  .issue-toggle {
-    margin-right: 15px;
-  }
+  .merge-option {
+    margin-bottom: 0;
+    padding: 0;
 
-  #preview_issue_new {
-    #new_issue {
-      padding: 1rem;
-      border-top: 1px solid var(--border-color);
+    // List groups turn link-coloured on hover; these rows aren't links
+    &:active,
+    &:focus,
+    &:hover {
+      color: var(--text-default);
+    }
+
+    // An outline paints above the row's contents, so the preview's top
+    // border can't cut through it the way it would an inset box-shadow.
+    &:has(.form-check-input:checked) {
+      outline: 2px solid var(--text-link);
+      outline-offset: -2px;
+    }
+
+    &:has(.merge-radio-new:checked) .merge-option-editor {
+      display: block;
     }
   }
 
-  .radio {
-    padding-left: 10px;
-    padding-top: 5px;
+  // Tag-coloured bug, then the title, as in the issues sidebar
+  .merge-option-body {
+    align-items: baseline;
+    display: flex;
+    gap: 0.5rem;
   }
 
-  .tab-content {
-    padding: 1rem;
+  .merge-option-editor {
+    display: none;
+    padding: 0 1.25rem 1rem 2.75rem;
+  }
 
-    .tab-pane {
-      border: 1px solid var(--border-color);
-      border-radius: 4px;
-      padding: 1rem;
+  .merge-option-header {
+    display: flex;
+  }
+
+  // The padding sits on the label and the toggle rather than the row, so
+  // every click in the row lands on one of them.
+  .merge-option-label {
+    cursor: pointer;
+    display: block;
+    flex: 1;
+    padding: 1rem 0 1rem 2.75rem;
+  }
+
+  .merge-option-meta {
+    color: var(--text-muted);
+    display: block;
+    font-size: $text-small;
+    margin-top: 0.25rem;
+  }
+
+  // Preview/Source switch at a smaller size, so it doesn't outweigh the
+  // content it switches.
+  .merge-option-preview {
+    border-top: 1px solid var(--border-color);
+    padding: 0.75rem 1.25rem 1rem 2.75rem;
+
+    .nav-pills {
+      font-size: $text-small;
+      margin-bottom: 0.75rem;
+      padding: 0.125rem;
+
+      .nav-link {
+        padding: 0.125rem 0.625rem;
+      }
+    }
+
+    pre {
+      margin: 0;
+    }
+  }
+
+  .merge-option-toggle {
+    flex: none;
+    font-size: $text-small;
+    padding: 1rem 1.25rem 1rem 1rem;
+
+    i {
+      transition: transform 0.15s;
+    }
+
+    &[aria-expanded='true'] i {
+      transform: rotate(180deg);
     }
   }
 }
