@@ -19,14 +19,15 @@ class UploadController < AuthenticatedController
   # TODO: this would overwrite an existing file with the same name.
   # See AttachmentsController#create
   def create
+    return head :unprocessable_entity if upload_params[:file].blank?
+
     filename = CGI::escape upload_params[:file].original_filename
     # add the file as an attachment
     @attachment = Attachment.new(filename, node_id: current_project.plugin_uploads_node.id)
     @attachment << upload_params[:file].read
     @attachment.save
 
-    @success = true
-    @item_id = Log.new.uid
+    @item_id = SecureRandom.uuid
     flash.now[:notice] = "Successfully uploaded #{ filename }"
   end
 
@@ -43,18 +44,18 @@ class UploadController < AuthenticatedController
     if Rails.env.production? || (File.size(attachment.fullpath) > 1024 * 1024)
       process_upload_background(attachment: attachment)
     else
-      process_upload_inline(attachment: attachment)
+      imported = process_upload_inline(attachment: attachment)
+      imported ? job_logger.complete! : job_logger.fail!
     end
 
-    # Nothing to do, the client-side JS will poll ./status for updates
-    # from now on
+    # Nothing to do, the job's output is broadcast to the upload console
     head :ok
   end
 
   private
 
   def job_logger
-    @job_logger ||= Log.new(uid: upload_params[:item_id])
+    @job_logger ||= ConsoleLogger.new(uid: upload_params[:item_id])
   end
 
   def upload_params

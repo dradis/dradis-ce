@@ -1,0 +1,15 @@
+<%= turbo_stream.update 'upload_filesize', "(#{ number_to_human_size(File.size(@attachment.fullpath)) })" %>
+
+<%= turbo_stream.update 'upload_console' do %>
+  <%= tag.div data: {
+    action: 'console:connected->upload#start console:finished->upload#finish',
+    params: { file: @attachment.filename, item_id: @item_id, state: @state, uploader: params[:uploader] }.compact,
+    upload_target: 'console',
+    url: project_upload_parse_path(current_project)
+  } do %>
+    <%# Read by plugins once the import finishes (e.g. CSV's column mapper) %>
+    <%= hidden_field_tag 'attachment', @attachment.filename, id: false, data: { behavior: 'attachment' } %>
+
+    <%= render 'consoles/console', state: :running, uid: @item_id %>
+  <% end %>
+<% end %>

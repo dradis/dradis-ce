@@ -1,0 +1,12 @@
+<%# locals: (state:) %>
+<% summary = {
+  completed: 'Complete.',
+  failed: 'Failed. See the log below for details.',
+  idle: 'Waiting to start',
+  running: 'Working…'
+}.fetch(state.to_sym) %>
+<%= tag.span class: "console-status-state console-status-#{state}",
+  data: { console_target: 'status', state: state } do %>
+  <span class="console-status-dot"></span>
+  <%= summary %>
+<% end %>
