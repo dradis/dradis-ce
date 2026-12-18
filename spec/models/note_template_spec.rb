@@ -55,8 +55,29 @@ describe NoteTemplate do
     nt.name = 'foo'
     expect(nt).to be_valid()
 
-    nt.name = 'bar.txt'
+    nt.name = 'bar/baz'
     expect(nt).to_not be_valid()
+
+    nt.name = '.hidden'
+    expect(nt).to_not be_valid()
+  end
+
+  it 'accepts dots in the name, e.g. for version numbers' do
+    nt = NoteTemplate.new(name: 'Basic.v1.0', content: 'foobar')
+    expect(nt).to be_valid()
+    expect(nt.filename).to eq('basic.v1.0')
+  end
+
+  it 'can be saved when it was loaded from a file with dots in its name' do
+    FileUtils.mkdir_p(NoteTemplate.pwd)
+    filename = NoteTemplate.pwd.join('basic.v1.0.txt')
+    File.write(filename, 'foo')
+
+    nt = NoteTemplate.find('basic.v1.0')
+    nt.content = 'bar'
+    expect(nt.save).to be true
+    expect(File.read(filename)).to eq('bar')
+    File.delete(filename)
   end
 
   it 'needs to be valid before it is saved on disk' do
