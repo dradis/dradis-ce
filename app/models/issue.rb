@@ -118,10 +118,6 @@ class Issue < Note
 
   # -- Instance Methods -----------------------------------------------------
 
-  def <=>(other)
-    self.title <=> other.title
-  end
-
   # This method groups the evidence associated with this Issue (optionally scoped by state)
   # into a Hash where the keys are
   # the nodes. E.g.:

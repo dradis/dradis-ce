@@ -190,7 +190,7 @@ class IssuesController < AuthenticatedController
       group('notes.id').
       includes(:affected, :tags)
 
-      @issues = @unsorted_issues.sort
+      @issues = @unsorted_issues.sort_by(&:title)
     end
   end
 

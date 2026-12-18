@@ -28,7 +28,7 @@ describe 'Issues API' do
 
     describe 'GET /api/issues' do
       before(:each) do
-        @issues = create_list(:issue, 20, node: current_project.issue_library).sort_by(&:title)
+        @issues = create_list(:issue, 20, node: current_project.issue_library)
         @issues += create_list(:issue, 10, text: "#[Title]#\nSearchable\n", node: current_project.issue_library)
 
         get path, env: @env
@@ -40,12 +40,12 @@ describe 'Issues API' do
       context 'without params' do
         let(:path) { '/api/issues' }
 
-        it 'retrieves all the issues' do
+        it 'retrieves all the issues in title order' do
           titles = @issues.map(&:title)
           retrieved_titles = @retrieved_issues.map { |json| json['title'] }
 
           expect(@retrieved_issues.count).to eq(@issues.count)
-          expect(retrieved_titles).to match_array(titles)
+          expect(retrieved_titles).to eq(titles.sort)
         end
 
         it 'includes fields' do
