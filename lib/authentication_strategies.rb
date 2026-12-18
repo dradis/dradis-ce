@@ -1,7 +1,9 @@
 class AuthenticationStrategies
-  @@strategies = [:shared_password_form]
-
   class << self
-    attr_accessor :strategies
+    attr_writer :strategies
+
+    def strategies
+      @strategies || [Dradis.authentication.default_strategy]
+    end
   end
 end
