@@ -30,8 +30,7 @@ module Dradis::CE::API
     def api_authentication_required
       # Clear only this request's cached user, without logging out the browser session.
       warden.set_user(nil, store: false, run_callbacks: false)
-      # Accept Basic credentials only, without session persistence or browser timeout/activity callbacks.
-      return if warden.authenticate(:shared_password_basic, store: false, run_callbacks: false)
+      return if warden.authenticate(:shared_password_basic, store: false, channel: :api)
 
       render_unauthorized
     end

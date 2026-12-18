@@ -19,5 +19,3 @@ module Dradis::CE::Strategies::SharedPassword
     end
   end
 end
-
-Warden::Strategies.add(:shared_password_basic, Dradis::CE::Strategies::SharedPassword::Basic)
