@@ -117,7 +117,7 @@ gem 'sqlite3', '~> 2.10.2'
 
 # --------------------------------------------------------- Dradis Professional
 # Authorisation
-gem 'cancancan', '~> 1.10'
+gem 'cancancan', '~> 3.0'
 
 # Redis-based background worker
 gem 'resque'
