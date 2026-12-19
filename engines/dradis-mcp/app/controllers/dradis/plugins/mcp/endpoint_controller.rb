@@ -4,7 +4,7 @@ module Dradis::Plugins::MCP
       server = ::MCP::Server.new(
         name: 'dradis',
         version: '0.1.0',
-        tools: [Tools::ListProjects, Tools::SearchProject, Tools::GetIssue].select { |tool| tool.permitted?(current_credential) },
+        tools: [Tools::ListProjects, Tools::SearchProject, Tools::GetIssue].select { |tool| current_ability.can?(:call, tool) },
         server_context: { credential: current_credential }
       )
       transport = ::MCP::Server::Transports::StreamableHTTPTransport.new(

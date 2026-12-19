@@ -26,7 +26,11 @@ module Dradis::Plugins::MCP
       self.response_body = [{ error: 'Invalid credentials.' }.to_json]
     end
 
-    # Passed to tools for authorization: the user in CE, the PAT in Pro.
+    def current_ability
+      @current_ability ||= AgentAbility.new(current_credential)
+    end
+
+    # Authorizes tool calls and narrows rows: the user in CE, the PAT in Pro.
     def current_credential
       defined?(Dradis::Pro) ? current_credential_pro : current_credential_ce
     end

@@ -29,17 +29,6 @@ module Dradis::Plugins::MCP
       def self.find_project_pro(credential, id)
       end
 
-      def self.permitted?(credential)
-        defined?(Dradis::Pro) ? permitted_pro?(credential) : permitted_ce?(credential)
-      end
-
-      def self.permitted_ce?(_credential)
-        true
-      end
-
-      def self.permitted_pro?(credential)
-      end
-
       def self.render(template, **locals)
         ActionController::Base.render(
           template: "dradis/plugins/mcp/tools/#{template}",
@@ -49,11 +38,7 @@ module Dradis::Plugins::MCP
         )
       end
 
-      def self.respond(server_context:)
-        unless permitted?(server_context[:credential])
-          return ::MCP::Tool::Response.new([{ type: 'text', text: 'Permission denied.' }], error: true)
-        end
-
+      def self.respond
         data = yield
         ::MCP::Tool::Response.new([{ type: 'text', text: data }])
       rescue ActiveRecord::RecordNotFound
