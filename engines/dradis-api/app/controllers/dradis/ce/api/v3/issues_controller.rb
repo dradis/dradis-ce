@@ -15,7 +15,7 @@ module Dradis::CE::API
           project: current_project
         ).results
 
-        @issues = @issues.sort
+        @issues = @issues.sort_by(&:title)
       end
 
       def show
@@ -23,9 +23,9 @@ module Dradis::CE::API
 
       def create
         @issue.assign_attributes(issue_params)
-        @issue.author   = current_user.email
+        @issue.author = current_user.email
         @issue.category = Category.issue
-        @issue.node     = current_project.issue_library
+        @issue.node = current_project.issue_library
 
         if @issue.save
           @issue.tag_from_field_content!

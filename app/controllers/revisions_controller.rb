@@ -11,9 +11,10 @@ class RevisionsController < AuthenticatedController
   end
 
   def show
-    # Use `reorder`, not `order`, to override Paper Trail's default scope
-    @revisions = @record.versions.includes(:item).reorder('created_at DESC')
-    @revision  = @revisions.find(params[:id])
+    # Use `reorder`, not `order`, to override Paper Trail's default scope. Sort
+    # by id like Paper Trail's #previous and #next, which the Newer/Older links use.
+    @revisions = @record.versions.includes(:item).reorder(id: :desc)
+    @revision = @revisions.find(params[:id])
     @qa = params[:qa] == 'true'
 
     if @revision.event == 'update'
@@ -41,8 +42,8 @@ class RevisionsController < AuthenticatedController
   private
 
   def load_list
-    @board        = current_project.boards.includes(:lists).find(params[:board_id])
-    @list         = @board.lists.includes(:cards).find(params[:list_id])
+    @board = current_project.boards.includes(:lists).find(params[:board_id])
+    @list = @board.lists.includes(:cards).find(params[:list_id])
     @sorted_cards = @list.ordered_cards.select(&:persisted?)
   end
 

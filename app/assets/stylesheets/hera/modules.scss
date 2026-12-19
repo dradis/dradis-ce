@@ -273,6 +273,7 @@
       }
 
       .nav-link {
+        background-color: var(--primary-bg);
         border: 1px solid var(--border-color);
         border-bottom: none;
         transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
