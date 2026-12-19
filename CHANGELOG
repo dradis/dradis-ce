@@ -25,6 +25,7 @@
       - [item]
   - Echo enhancements:
     - Prompts: trim surrounding whitespace from rendered prompt previews
+    - MCP: add an optional read-only endpoint for listing projects, searching issues, and reading issue evidence
     - [Echo entity]:
       - [future tense verb] [Echo enhancement]
   - New integrations:
