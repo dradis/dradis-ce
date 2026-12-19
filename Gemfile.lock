@@ -131,7 +131,7 @@ GEM
       bundler (>= 1.2.0)
       thor (~> 1.0)
     byebug (11.1.1)
-    cancancan (1.17.0)
+    cancancan (3.7.1)
     capybara (3.40.0)
       addressable
       matrix
@@ -643,7 +643,7 @@ DEPENDENCIES
   builder
   bundler-audit
   byebug
-  cancancan (~> 1.10)
+  cancancan (~> 3.0)
   capybara (~> 3.40)
   coffee-rails (~> 5.0)
   csv
