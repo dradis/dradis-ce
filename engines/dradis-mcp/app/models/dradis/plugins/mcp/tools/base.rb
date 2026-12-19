@@ -23,7 +23,7 @@ module Dradis::Plugins::MCP
       end
 
       def self.find_project_ce(_credential, id)
-        Project.find!(id)
+        Project.find(id)
       end
 
       def self.find_project_pro(credential, id)
