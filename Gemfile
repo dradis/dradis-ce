@@ -109,7 +109,7 @@ gem 'RedCloth', '~> 4.3.4', require: 'redcloth'
 gem 'rinku'
 
 # html-pipeline dependency for html sanitization
-gem 'sanitize', '7.0.2'
+gem 'sanitize', '7.0.4'
 
 # SQLite3 DB driver
 gem 'sqlite3', '~> 2.10.2'
@@ -117,7 +117,7 @@ gem 'sqlite3', '~> 2.10.2'
 
 # --------------------------------------------------------- Dradis Professional
 # Authorisation
-gem 'cancancan', '~> 1.10'
+gem 'cancancan', '~> 3.0'
 
 # Redis-based background worker
 gem 'resque'

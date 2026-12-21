@@ -10,7 +10,7 @@ module Dradis::CE::API
       def index
         @issues = current_project.issues.includes(:tags).order('updated_at desc')
         @issues = @issues.page(params[:page].to_i) if params[:page]
-        @issues = @issues.sort
+        @issues = @issues.sort_by(&:title)
       end
 
       def show
@@ -18,9 +18,9 @@ module Dradis::CE::API
 
       def create
         @issue.assign_attributes(issue_params)
-        @issue.author   = current_user.email
+        @issue.author = current_user.email
         @issue.category = Category.issue
-        @issue.node     = current_project.issue_library
+        @issue.node = current_project.issue_library
 
         if @issue.save
           track_created(@issue)
