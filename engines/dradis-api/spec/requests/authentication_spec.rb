@@ -29,6 +29,20 @@ describe 'CE API authentication', type: :request, if: Dradis.edition == :ce do
     expect(response.headers['Set-Cookie']).to be_nil
   end
 
+  it 'identifies browser and stateless API logins in authentication callbacks' do
+    # Register the observer on a copy so it only runs for this example.
+    allow(Warden::Manager).to receive(:_after_set_user).and_return(Warden::Manager._after_set_user.dup)
+    channels = []
+    Warden::Manager.after_authentication do |_user, _warden, options|
+      channels << options[:channel]
+    end
+
+    browser_login
+    get '/api/issues', headers: basic_header(password)
+
+    expect(channels).to eq([:browser, :api])
+  end
+
   it 'rejects cookie and form credentials without logging the browser out' do
     browser_login
     get '/api/issues', params: { login: api_user.email, password: password }

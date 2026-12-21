@@ -7,6 +7,10 @@ module Dradis
     end
   end
 
+  def self.authentication
+    CE::Authentication
+  end
+
   def self.edition
     :ce
   end
@@ -28,3 +32,6 @@ require 'authentication_strategies'
 require_relative 'ce/strategies/shared_password/base'
 require_relative 'ce/strategies/shared_password/basic'
 require_relative 'ce/strategies/shared_password/form'
+
+require_relative 'ce/hooks/session_timeout'
+require_relative 'ce/authentication'
