@@ -139,8 +139,8 @@
   --primary-bg: #{$white};
   --primary-bg-subtle: #{darken($white, 1%)}; // darken($primary-bg, 1%)
   --secondary-bg: #{$grey-100};
-  --secondary-bg-strong: #{darken($grey-100, 10%)}; // darken($secondary-bg, 10%)
-  --secondary-bg-subtle: #{darken($grey-100, 5%)}; // darken($secondary-bg, 5%)
+  --secondary-bg-strong: #{$grey-300};
+  --secondary-bg-subtle: #{$grey-200};
 
   // Borders & shadows
   --border-color: #{$grey-200};
@@ -168,7 +168,7 @@
   --revision-active-bg: #{$yellow-100};
 
   // Tables
-  --table-stripe-bg: rgba(0, 0, 0, 0.05);
+  --table-stripe-bg: #{$grey-100};
 
   // Text
   --badge-info-color: #{darken($green-700, 10%)};
