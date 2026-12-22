@@ -397,8 +397,8 @@ GEM
       nio4r (~> 2.0)
     racc (1.8.1)
     rack (2.2.26)
-    rack-mini-profiler (2.3.0)
-      rack (>= 1.2.0)
+    rack-mini-profiler (5.0.2)
+      rack (>= 2.1.0)
     rack-protection (2.2.3)
       rack
     rack-session (1.0.2)
@@ -516,7 +516,7 @@ GEM
     ruby2_keywords (0.0.5)
     ruby_audit (3.1.0)
       bundler-audit (~> 0.9.0)
-    rubyzip (3.6.0)
+    rubyzip (3.9.0)
     sanitize (7.0.4)
       crass (~> 1.0.9)
       nokogiri (>= 1.19.7)
@@ -689,7 +689,7 @@ DEPENDENCIES
   paper_trail (~> 16.0)
   parslet (~> 1.6.0)
   puma (~> 7.2.3)
-  rack-mini-profiler (~> 2.0)
+  rack-mini-profiler (~> 5.0)
   rails (~> 8.0.5.2)
   rails-html-sanitizer (~> 1.7.2)
   record_tag_helper
